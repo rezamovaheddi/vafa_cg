@@ -48,7 +48,7 @@ Tests cover dictionary keys, locale and direction, page layout from 320 to 2560 
 
 The brand narrative, editions, dimensions and tasting notes are illustrative. Replace the sample content in both dictionaries and the catalog fixtures with approved information. The address `hello@vafacigar.example` is intentionally non-deliverable. Set the actual contact address in `src/shared/constants/brand.ts`. Review the generated imagery and the tobacco notice with the brand owner.
 
-Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin before running the build. Its local default is `http://localhost:3000`. The metadata helper uses it for canonical, alternate-language and Open Graph URLs.
+Vercel builds use `VERCEL_PROJECT_PRODUCTION_URL` with `VERCEL_URL` as a fallback. Set `NEXT_PUBLIC_SITE_URL` before building to override the canonical origin for a custom domain. The local default is `http://localhost:3000`. The metadata helper uses it for canonical, alternate-language and Open Graph URLs.
 
 ## راه‌اندازی فارسی
 

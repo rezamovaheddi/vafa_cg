@@ -7,9 +7,12 @@ import { Navbar } from "@/features/navigation/navbar";
 import { Footer } from "@/widgets/footer";
 import { MotionProvider } from "@/providers/motion";
 import "@/shared/styles/globals.css";
+const vercelHost =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 export const metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (vercelHost ? `https://${vercelHost}` : "http://localhost:3000"),
   ),
 };
 export function generateStaticParams() {
