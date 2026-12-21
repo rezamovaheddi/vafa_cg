@@ -1,7 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Menu, LayoutGrid, ArrowLeftRight, House, Leaf } from "lucide-react";
+import {
+  UserRound,
+  Menu,
+  LayoutGrid,
+  ArrowLeftRight,
+  House,
+  Leaf,
+} from "lucide-react";
 import { Link, usePathname } from "@/config/routing";
 import { IconButton } from "@/shared/ui";
 import { Drawer } from "@/shared/ui/dialog";
@@ -30,6 +37,7 @@ export function Navbar() {
     return () => observer.disconnect();
   }, [path]);
   const shop = useTranslations("shop");
+  const account = useTranslations("account");
   const links = [
     {
       href: pages.home,
@@ -79,6 +87,14 @@ export function Navbar() {
           <div className="nav-actions">
             <ProductSearch />
             <Favourites />
+            <Link
+              href="/account"
+              className="icon-button"
+              aria-label={account("title")}
+              title={account("title")}
+            >
+              <UserRound />
+            </Link>
             <LanguageSwitcher />
             <IconButton
               aria-label={t("menu")}

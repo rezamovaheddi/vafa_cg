@@ -1,6 +1,6 @@
 # Vafa Cigar · وفا سیگار
 
-Phase 01 is a bilingual storefront for a sample range of loose tobacco built with Next.js App Router, React, strict TypeScript, Tailwind CSS, Motion, next-intl and Lucide. Pages are statically generated. There are no API credentials, database services, purchasing flows or backend processes to configure.
+Phase 01 is a bilingual storefront for a sample range of loose tobacco built with Next.js App Router, React, strict TypeScript, Tailwind CSS, Motion, next-intl and Lucide. Pages are statically generated. There are no API credentials, database services or payment providers to configure. The customer panel supports a browser-local sample checkout.
 
 ## Local development
 
@@ -15,6 +15,7 @@ Open [Persian](http://localhost:3000/fa) or [English](http://localhost:3000/en).
 
 | Page              | Persian             | English             |
 | ----------------- | ------------------- | ------------------- |
+| Customer panel    | `/fa/account`       | `/en/account`       |
 | Home              | `/fa`               | `/en`               |
 | Product cards     | `/fa#catalog`       | `/en#catalog`       |
 | Filterable shop   | `/fa/products`      | `/en/products`      |
@@ -50,7 +51,7 @@ Tests cover shop filters, sort order, deep links, image zoom, expandable product
 
 ## Before public release
 
-Ivory, Onyx and Garnet are placeholder tins. Leaf types, cuts, weights and brand history are illustrative. Replace the images, catalog fixtures and both dictionaries with approved content. Keep `sample: true` for unconfirmed products. The site has no prices, stock tracking or ordering. The address `hello@vafacigar.example` is intentionally non-deliverable. Set the actual contact address in `src/shared/constants/brand.ts`. Review the generated imagery and the tobacco notice with the brand owner.
+Ivory, Onyx and Garnet are placeholder tins. Leaf types, cuts, weights and brand history are illustrative. Replace the images, catalog fixtures and both dictionaries with approved content. Keep `sample: true` for unconfirmed products. The panel uses sample prices and stores demonstration orders locally. Live prices, stock tracking, customer authentication, payments and fulfilment require backend integration. The address `hello@vafacigar.example` is intentionally non-deliverable. Set the actual contact address in `src/shared/constants/brand.ts`. Review the generated imagery and the tobacco notice with the brand owner.
 
 Vercel builds use `VERCEL_PROJECT_PRODUCTION_URL` with `VERCEL_URL` as a fallback. Set `NEXT_PUBLIC_SITE_URL` before building to override the canonical origin for a custom domain. The local default is `http://localhost:3000`. The metadata helper uses it for canonical, alternate-language and Open Graph URLs.
 
@@ -58,4 +59,8 @@ Vercel builds use `VERCEL_PROJECT_PRODUCTION_URL` with `VERCEL_URL` as a fallbac
 
 برای اجرا، با Node.js نسخهٔ ۲۲ یا ۲۴ ابتدا `npm ci` و سپس `npm run dev` را اجرا کنید. نسخهٔ فارسی در مسیر `/fa` و محصولات در `/fa#catalog` قرار دارد. برای بررسی کد، ساخت نسخهٔ نهایی و تست مرورگر، مراحل بخش Verification and production را دنبال کنید.
 
-پیش از انتشار عمومی، تاریخچه، مشخصات نمونهٔ محصولات، تصاویر، ایمیل تماس و دامنهٔ اصلی را بررسی و جایگزین کنید. هر محصول صفحهٔ مستقلی مثل `/fa/products/onyx` دارد. علاقه‌مندی‌ها در مرورگر ذخیره می‌شوند. قیمت، ثبت سفارش و پرداخت در این فاز فعال نیستند.
+پیش از انتشار عمومی، تاریخچه، مشخصات نمونهٔ محصولات، تصاویر، ایمیل تماس و دامنهٔ اصلی را بررسی و جایگزین کنید. هر محصول صفحهٔ مستقلی مثل `/fa/products/onyx` دارد. علاقه‌مندی‌ها در مرورگر ذخیره می‌شوند. پنل مشتری در مسیر `/fa/account`، قیمت‌های نمونه و ثبت محلی سفارش آزمایشی دارد.
+
+## Customer panel
+
+Open `/fa/account` or `/en/account` after age confirmation, or use the account icon in the storefront header. The panel shares favourites with the shop. Product pages, quick views and dashboard cards add items to the same cart. Customers can review quantities, enter delivery details and record a sample order. The cart, recipient and order receipts are local to the browser. Amounts are illustrative toman values. Checkout does not charge a payment method or send an order for fulfilment.
