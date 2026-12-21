@@ -1,4 +1,5 @@
 "use client";
+import { AddToCart } from "@/features/account/add-to-cart";
 import { useState } from "react";
 import Image from "next/image";
 import { Eye, Plus } from "lucide-react";
@@ -62,10 +63,11 @@ export function QuickView({
             <Typography className="mb-5">{name}</Typography>
             <Specifications item={item} />
             {item.sample && <p className="sample-note">{t("sampleNote")}</p>}
-            <div className="flex items-center gap-3 mt-5">
+            <div className="flex flex-wrap items-center gap-3 mt-5">
               <ButtonLink href={productPath(item.id)} onClick={close}>
                 {t("details")}
               </ButtonLink>
+              <AddToCart id={item.id} />
               <SaveProduct id={item.id} />
             </div>
           </div>

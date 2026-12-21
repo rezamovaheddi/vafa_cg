@@ -1,3 +1,4 @@
+import { AddToCart } from "@/features/account/add-to-cart";
 import { DetailSections } from "@/features/catalog/detail-sections";
 import { RecordVisit } from "@/features/home/recent";
 import { notFound } from "next/navigation";
@@ -77,7 +78,8 @@ export default async function ProductPage({ params }: Props) {
           <p className="copy">{t(`${item.id}.leaf`)}</p>
           {item.sample && <p className="sample-note">{t("sampleNote")}</p>}
           <Specifications item={item} />
-          <div className="detail-actions">
+          <div className="detail-actions flex-wrap">
+            <AddToCart id={item.id} />
             <SaveProduct full id={item.id} />
             <Link
               className="icon-button"

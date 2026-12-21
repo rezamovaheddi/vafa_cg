@@ -30,6 +30,7 @@ export function Footer() {
           <Link href="/products">{t("shop.shop")}</Link>
           <Link href="/collection">{t("home.all")}</Link>
           <Link href="/#shelf">{t("store.shelf")}</Link>
+          <Link href="/account">{t("account.title")}</Link>
           <Link href="/about">{t("nav.about")}</Link>
           <Link href="/about#contact">{t("about.contact")}</Link>
         </nav>
