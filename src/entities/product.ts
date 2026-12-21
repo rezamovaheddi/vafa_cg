@@ -3,6 +3,7 @@ export interface Product {
   id: ProductId;
   image: string;
   cut: "fine" | "medium" | "coarse";
+  leaves: readonly ("virginia" | "burley")[];
   weightGrams: number;
   sample: boolean;
 }

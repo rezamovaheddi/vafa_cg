@@ -1,67 +1,20 @@
-import { useTranslations, useFormatter } from "next-intl";
-import {
-  ArrowUp,
-  BookOpen,
-  Leaf,
-  LayoutGrid,
-  ArrowLeftRight,
-} from "lucide-react";
+import { useLocale, useTranslations, useFormatter } from "next-intl";
+import { ArrowUp } from "lucide-react";
 import { Brand } from "@/features/navigation/brand";
-import { Container } from "@/shared/ui";
 import { Link } from "@/config/routing";
-import { pages, type Page } from "@/shared/constants/brand";
-import { products, productPath } from "@/features/catalog/data";
+import { Container } from "@/shared/ui";
 export function Footer() {
+  const locale = useLocale();
   const t = useTranslations(),
     fmt = useFormatter();
-  const links = [
-    { icon: LayoutGrid, label: t("store.categories"), href: pages.catalog },
-    { icon: BookOpen, label: t("store.book"), href: "/#guide" },
-    { icon: ArrowLeftRight, label: t("home.all"), href: pages.collection },
-    { icon: Leaf, label: t("store.leafTitle"), href: "/#leaf" },
-  ];
   return (
     <footer>
-      <Container>
-        <nav className="store-links" aria-label={t("store.guide")}>
-          {links.map(({ icon: Icon, label, href }) => (
-            <Link key={href} href={href}>
-              <span>
-                <Icon size={20} strokeWidth={1.6} />
-              </span>
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <div className="footer-grid">
+      <Container className="shop-shell">
+        <div className="footer-line">
           <div>
             <Brand />
-            <p>{t("store.brandLine")}</p>
+            <p>{t("footer.notice")}</p>
           </div>
-          <nav aria-label={t("nav.footer")}>
-            <h2>{t("store.shortcuts")}</h2>
-            {(Object.keys(pages) as Page[]).map((key) => (
-              <Link key={key} href={pages[key]}>
-                {t(`nav.${key}`)}
-              </Link>
-            ))}
-          </nav>
-          <div>
-            <h2>{t("home.title")}</h2>
-            {products.map(({ id }) => (
-              <Link key={id} href={productPath(id)}>
-                {t("catalog.title", { name: t(`catalog.${id}.name`) })}
-              </Link>
-            ))}
-          </div>
-          <div>
-            <h2>{t("store.about")}</h2>
-            <Link href="/about#identity">{t("about.identity")}</Link>
-            <Link href="/about#design">{t("about.design")}</Link>
-            <Link href="/about#contact">{t("about.contact")}</Link>
-          </div>
-        </div>
-        <div className="footer-bottom">
           <span>
             {t("footer.copyright", {
               year: fmt.number(new Date().getFullYear(), {
@@ -69,11 +22,19 @@ export function Footer() {
               }),
             })}
           </span>
-          <span>{t("footer.notice")}</span>
-          <a href="#top" className="icon-button" aria-label={t("nav.back")}>
-            <ArrowUp size={18} />
+          <a className="icon-button" href="#top" aria-label={t("nav.back")}>
+            <ArrowUp />
           </a>
         </div>
+        <nav aria-label={t("nav.footer")}>
+          <Link href="/">{t("nav.home")}</Link>
+          <Link href="/products">{t("shop.shop")}</Link>
+          <a href={`/${locale}#guide`}>{t("store.book")}</a>
+          <Link href="/collection">{t("home.all")}</Link>
+          <Link href="/#shelf">{t("store.shelf")}</Link>
+          <Link href="/about">{t("nav.about")}</Link>
+          <Link href="/about#contact">{t("about.contact")}</Link>
+        </nav>
       </Container>
     </footer>
   );

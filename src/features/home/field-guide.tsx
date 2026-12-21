@@ -24,7 +24,6 @@ export function FieldGuide() {
   const turn = (right: boolean) => step(right !== rtl ? 1 : -1);
   return (
     <section
-      id="guide"
       className="field-guide"
       aria-label={t("store.book")}
       onKeyDown={(e) => {

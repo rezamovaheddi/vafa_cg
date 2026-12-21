@@ -38,7 +38,7 @@ for (const lang of ["fa", "en"] as const) {
     test(`${lang} renders all pages at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ reducedMotion: "reduce" });
-      for (const route of ["", "/about", "/collection"]) {
+      for (const route of ["", "/products", "/about", "/collection"]) {
         const response = await page.goto("/" + lang + route);
         expect(response?.status()).toBe(200);
         await expect(page.locator("html")).toHaveAttribute("lang", lang);
@@ -73,14 +73,13 @@ for (const lang of ["fa", "en"] as const) {
           const action = await page.locator(".hero-action").boundingBox();
           const controls = await page.locator(".hero-controls").boundingBox();
           expect(action!.y + action!.height).toBeLessThan(controls!.y);
-          const leaf = await page.locator(".leaf-photo img").boundingBox();
-          expect(leaf!.x + leaf!.width).toBeCloseTo(width);
-          if (width >= 768) expect(leaf!.width).toBeCloseTo(width / 2);
+          await expect(page.locator(".catalog-switch a")).toHaveCount(2);
+          await expect(page.locator(".shelf-links a")).toHaveCount(4);
           const products = page.locator(".product-photo img");
           await expect(products).toHaveCount(3);
           // Visit the shelves in order so lazy images load even on tall pages.
           await page.locator(".catalog-grid").scrollIntoViewIfNeeded();
-          await page.locator(".compare-panel").scrollIntoViewIfNeeded();
+          await page.locator(".shelf-banner").scrollIntoViewIfNeeded();
           expect(
             await products.evaluateAll((images) =>
               images.every((image) => {
@@ -111,12 +110,19 @@ for (const lang of ["fa", "en"] as const) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/" + lang);
-    const book = page.locator("#guide");
-    await expect(page.locator(".showcase a")).toHaveCount(4);
+    const book = page.locator(".field-guide");
+    await expect(book).toBeHidden();
     await expect(book.locator("h3")).toHaveText(t.catalog.ivory.name);
-    await page.locator(".showcase").scrollIntoViewIfNeeded();
+    await page.locator(".catalog-grid").scrollIntoViewIfNeeded();
     await page
       .locator(".store-dock")
+      .getByRole("link", { name: t.store.book })
+      .click();
+    await expect(book).toBeInViewport();
+    await page.locator(".catalog-switch a").first().click();
+    await expect(book).toBeHidden();
+    await page
+      .locator("footer nav")
       .getByRole("link", { name: t.store.book })
       .click();
     await expect(book).toBeInViewport();
@@ -141,6 +147,42 @@ for (const lang of ["fa", "en"] as const) {
     await expect(
       page.getByRole("button", { name: t.store.openSaved }),
     ).toBeFocused();
+  });
+  test(`${lang} shop filters, sorting, zoom and product sections`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/" + lang);
+    await page.locator(".browse-link").click();
+    await expect(page).toHaveURL("/" + lang + "/products");
+    const cards = page.locator(".catalog-grid article");
+    await expect(cards).toHaveCount(3);
+    await page.locator(".result-bar select").selectOption("coarse");
+    await expect(cards.first()).toContainText(t.catalog.garnet.name);
+    await page
+      .getByRole("radio", { name: t.catalog.ivory.leaf, exact: true })
+      .check();
+    await expect(cards).toHaveCount(2);
+    await page.getByRole("radio", { name: t.catalog.garnet.cut }).check();
+    await expect(page.locator(".empty-list")).toHaveText(t.shop.empty);
+    await page.goBack();
+    await expect(cards).toHaveCount(2);
+    await page.reload();
+    await expect(cards.first()).toContainText(t.catalog.onyx.name);
+    await expect(cards).toHaveCount(2);
+    await page.getByRole("button", { name: t.shop.clear }).click();
+    await expect(page).toHaveURL("/" + lang + "/products");
+    await expect(cards).toHaveCount(3);
+    await cards.first().locator(".details-link").click();
+    await expect(page).toHaveURL("/" + lang + "/products/ivory");
+    await page.getByRole("button", { name: t.shop.zoom }).click();
+    await expect(page.getByRole("dialog").locator("img")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".zoom-trigger")).toBeFocused();
+    await page.locator(".detail-sections nav a").nth(1).click();
+    await expect(page.locator("details#design p")).toBeVisible();
+    await page.locator("details#design summary").click();
+    await expect(page.locator("details#design p")).toBeHidden();
   });
   test(`${lang} filter, preview and save from the storefront`, async ({
     page,

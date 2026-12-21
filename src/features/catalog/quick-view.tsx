@@ -40,7 +40,7 @@ export function QuickView({
         ) : (
           <>
             <Eye size={18} />
-            <span className="sr-only">{t("quick")}</span>
+            <span>{t("quick")}</span>
           </>
         )}
       </button>

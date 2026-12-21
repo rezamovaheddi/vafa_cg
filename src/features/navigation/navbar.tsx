@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Menu,
   BookOpen,
@@ -12,7 +12,7 @@ import {
 import { Link, usePathname } from "@/config/routing";
 import { IconButton } from "@/shared/ui";
 import { Drawer } from "@/shared/ui/dialog";
-import { pages, type Page } from "@/shared/constants/brand";
+import { pages } from "@/shared/constants/brand";
 import { useScrolled } from "@/shared/hooks/use-scrolled";
 import { LanguageSwitcher } from "../localization/language-switcher";
 import { ProductSearch } from "../catalog/search";
@@ -20,6 +20,7 @@ import { Favourites } from "../saved/favourites";
 import { Brand } from "./brand";
 
 export function Navbar() {
+  const locale = useLocale();
   const t = useTranslations("nav"),
     path = usePathname(),
     scrolled = useScrolled();
@@ -36,22 +37,39 @@ export function Navbar() {
     observer.observe(section);
     return () => observer.disconnect();
   }, [path]);
-  const links = (Object.keys(pages) as Page[]).map((key) => {
-    const active =
-      (path === "/" && scrolled && catalog) || path.startsWith("/products/")
-        ? key === "catalog"
-        : pages[key] === path;
-    return (
-      <Link
-        key={key}
-        href={pages[key]}
-        aria-current={active ? "location" : undefined}
-        onClick={() => setOpen(false)}
-      >
-        {t(key)}
-      </Link>
-    );
-  });
+  const shop = useTranslations("shop");
+  const links = [
+    {
+      href: pages.home,
+      label: t("home"),
+      active: path === "/" && !(scrolled && catalog),
+    },
+    {
+      href: pages.catalog,
+      label: t("catalog"),
+      active: path === "/" && scrolled && catalog,
+    },
+    {
+      href: "/products",
+      label: shop("shop"),
+      active: path.startsWith("/products"),
+    },
+    {
+      href: pages.collection,
+      label: t("collection"),
+      active: path === pages.collection,
+    },
+    { href: pages.about, label: t("about"), active: path === pages.about },
+  ].map(({ href, label, active }) => (
+    <Link
+      href={href}
+      key={href}
+      aria-current={active ? "location" : undefined}
+      onClick={() => setOpen(false)}
+    >
+      {label}
+    </Link>
+  ));
   return (
     <>
       <a href="#main" className="skip">
@@ -62,7 +80,7 @@ export function Navbar() {
           <Brand />
           <nav
             aria-label={t("menu")}
-            className="desktop-nav label hidden md:flex gap-[3vw]"
+            className="desktop-nav label hidden md:flex"
           >
             {links}
           </nav>
@@ -91,14 +109,14 @@ export function Navbar() {
           <House />
           {t("home")}
         </Link>
-        <Link href={pages.catalog}>
+        <Link href="/products">
           <LayoutGrid />
-          {t("catalog")}
+          {shop("shop")}
         </Link>
-        <Link href="/#guide">
+        <a href={`/${locale}#guide`}>
           <BookOpen />
           {store("book")}
-        </Link>
+        </a>
         <Link href={pages.collection}>
           <ArrowLeftRight />
           {t("collection")}

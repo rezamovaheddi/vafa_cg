@@ -2,7 +2,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import type { ProductId } from "@/entities/product";
-import { Container, Typography } from "@/shared/ui";
+import { Typography } from "@/shared/ui";
 import { products } from "../catalog/data";
 import { ProductStrip } from "./product-strip";
 
@@ -46,16 +46,14 @@ export function RecentlyViewed() {
     .flatMap((id) => products.filter((item) => item.id === id));
   if (!items.length) return null;
   return (
-    <Container>
-      <section className="recent">
-        <div>
-          <Typography>{t("recent")}</Typography>
-          <button type="button" onClick={() => write("")}>
-            {t("clear")}
-          </button>
-        </div>
-        <ProductStrip items={items} />
-      </section>
-    </Container>
+    <section className="recent">
+      <div>
+        <Typography>{t("recent")}</Typography>
+        <button type="button" onClick={() => write("")}>
+          {t("clear")}
+        </button>
+      </div>
+      <ProductStrip items={items} />
+    </section>
   );
 }

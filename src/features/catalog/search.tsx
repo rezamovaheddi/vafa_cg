@@ -21,6 +21,7 @@ export function ProductSearch() {
   const [query, setQuery] = useState("");
   const nav = useTranslations("nav"),
     t = useTranslations("catalog");
+  const shop = useTranslations("shop");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (open) input.current?.focus();
@@ -38,12 +39,14 @@ export function ProductSearch() {
   return (
     <>
       <IconButton
+        className="search-trigger"
         aria-label={nav("search")}
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
         <Search />
+        <span>{shop("search")}</span>
       </IconButton>
       <Drawer
         label={nav("search")}
