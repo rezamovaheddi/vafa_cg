@@ -54,7 +54,6 @@ export default async function About({ params }: PageProps) {
         <div>
           <Typography>{t("home.story")}</Typography>
           <p>{t("home.detail")}</p>
-          <a href={`/${locale}#guide`}>{t("shop.reading")}</a>
         </div>
       </section>
       <section className="contact-panel" id="contact">

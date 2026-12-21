@@ -21,30 +21,9 @@ footer :focus-visible {
 .boutique dialog {
   color: var(--color-deep);
 }
-.catalog-switch {
-  width: fit-content;
-  display: flex;
-  margin: 0 auto 2rem;
-  padding: 0.35rem;
-  border-radius: 2rem;
-  background: #0d0805ac;
-  border: 1px solid #ffe4ba40;
-}
-.catalog-switch a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  font-size: 0.93rem;
-  font-weight: 600;
-  padding: 0.65rem 1.35rem;
-  border-radius: 2rem;
-}
-.catalog-switch a:hover,
 footer a:hover {
   color: var(--color-honey);
 }
-.catalog-switch a[aria-current],
 .home-collection .quick-view,
 .shelf-actions > button.button,
 .detail-actions .button,
@@ -60,9 +39,8 @@ footer a:hover {
 .about-panel .button:hover {
   background: #ffe5b6;
 }
-.field-guide {
-  color: var(--color-brown);
-  border-radius: 1.6rem;
+.shelf-links a:last-child {
+  grid-column: 1/-1;
 }
 .shelf-banner {
   display: grid;
@@ -236,10 +214,6 @@ footer nav a {
   }
   .shelf-actions > * {
     width: 100%;
-  }
-  .catalog-switch a {
-    font-size: 0.82rem;
-    padding: 0.6rem 0.8rem;
   }
   .footer-line {
     flex-wrap: wrap;

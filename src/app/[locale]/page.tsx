@@ -1,8 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeftRight, BookOpen, LayoutGrid, Leaf } from "lucide-react";
+import { ArrowLeftRight, LayoutGrid, Leaf } from "lucide-react";
 import { Link } from "@/config/routing";
 import { Hero } from "@/features/home/hero";
-import { CatalogSwitch } from "@/features/home/catalog-switch";
+import { Catalog } from "@/features/catalog/catalog";
 import { RecentlyViewed } from "@/features/home/recent";
 import { Favourites } from "@/features/saved/favourites";
 import { Container, Typography } from "@/shared/ui";
@@ -28,12 +28,6 @@ export default async function Home({ params }: PageProps) {
       href: "/collection",
     },
     {
-      icon: BookOpen,
-      label: t("store.book"),
-      hint: t("shop.guideHint"),
-      href: "#guide",
-    },
-    {
       icon: Leaf,
       label: t("nav.about"),
       hint: t("shop.aboutHint"),
@@ -45,7 +39,9 @@ export default async function Home({ params }: PageProps) {
       <Hero />
       <div className="boutique">
         <Container className="shop-shell">
-          <CatalogSwitch />
+          <div id="catalog">
+            <Catalog />
+          </div>
           <RecentlyViewed />
           <section className="shelf-banner" id="shelf">
             <div>
@@ -54,20 +50,18 @@ export default async function Home({ params }: PageProps) {
               <p>{t("store.shelfInfo")}</p>
               <div className="shelf-actions">
                 <Favourites banner />
-                <a href="#guide">{t("shop.reading")}</a>
               </div>
             </div>
             <div className="shelf-links">
               {links.map(({ icon: Icon, label, hint, href }) => {
-                const Entry = href.startsWith("#") ? "a" : Link;
                 return (
-                  <Entry key={href} href={href}>
+                  <Link key={href} href={href}>
                     <strong>
                       <Icon size={17} />
                       {label}
                     </strong>
                     <span>{hint}</span>
-                  </Entry>
+                  </Link>
                 );
               })}
             </div>

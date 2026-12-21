@@ -205,7 +205,7 @@ nav [aria-current],
     inset-inline: 0;
     z-index: var(--z-header);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     background: #fffefaf7;
     border-top: var(--border);
     box-shadow: 0 -4px 20px #3524190a;
@@ -227,10 +227,5 @@ nav [aria-current],
     width: 1.35rem;
     height: 1.35rem;
     stroke-width: 1.6;
-  }
-  .store-dock a:nth-child(3) {
-    background: var(--color-ivory);
-    color: var(--color-gold);
-    border-radius: 0.9rem;
   }
 }

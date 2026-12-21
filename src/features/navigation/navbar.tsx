@@ -1,14 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import {
-  Menu,
-  BookOpen,
-  LayoutGrid,
-  ArrowLeftRight,
-  House,
-  Leaf,
-} from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Menu, LayoutGrid, ArrowLeftRight, House, Leaf } from "lucide-react";
 import { Link, usePathname } from "@/config/routing";
 import { IconButton } from "@/shared/ui";
 import { Drawer } from "@/shared/ui/dialog";
@@ -20,7 +13,6 @@ import { Favourites } from "../saved/favourites";
 import { Brand } from "./brand";
 
 export function Navbar() {
-  const locale = useLocale();
   const t = useTranslations("nav"),
     path = usePathname(),
     scrolled = useScrolled();
@@ -113,10 +105,6 @@ export function Navbar() {
           <LayoutGrid />
           {shop("shop")}
         </Link>
-        <a href={`/${locale}#guide`}>
-          <BookOpen />
-          {store("book")}
-        </a>
         <Link href={pages.collection}>
           <ArrowLeftRight />
           {t("collection")}

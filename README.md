@@ -16,7 +16,6 @@ Open [Persian](http://localhost:3000/fa) or [English](http://localhost:3000/en).
 | Page              | Persian             | English             |
 | ----------------- | ------------------- | ------------------- |
 | Home              | `/fa`               | `/en`               |
-| Leaf guide        | `/fa#guide`         | `/en#guide`         |
 | Product cards     | `/fa#catalog`       | `/en#catalog`       |
 | Filterable shop   | `/fa/products`      | `/en/products`      |
 | Product example   | `/fa/products/onyx` | `/en/products/onyx` |
@@ -35,13 +34,13 @@ npm start
 
 The check script runs Next route type generation, TypeScript, ESLint and Prettier. Use `npm run format` to apply formatting. Playwright starts the production build on port 3100. With an existing Chromium installation, skip the browser download and run `CHROMIUM_PATH=/usr/bin/chromium npm test` with the correct path for your machine.
 
-Tests cover the illustrated catalogue, shop filters, sort order, deep links, image zoom, expandable product sections, mobile shortcuts, recent history, storefront search, cut filters, quick views, product routes, comparison links, saved items after reload, dictionary keys, locale and direction, page layout from 320 to 2560 pixels, loaded images, product framing, keyboard interaction, mobile and desktop navigation, locale persistence, animated smoke, glass navigation and reduced motion. The suite also checks for HTTP errors, browser exceptions and console errors.
+Tests cover shop filters, sort order, deep links, image zoom, expandable product sections, mobile shortcuts, recent history, storefront search, cut filters, quick views, product routes, comparison links, saved items after reload, dictionary keys, locale and direction, page layout from 320 to 2560 pixels, loaded images, product framing, keyboard interaction, mobile and desktop navigation, locale persistence, animated smoke, glass navigation and reduced motion. The suite also checks for HTTP errors, browser exceptions and console errors.
 
 ## Project map
 
 - `src/app/[locale]` contains route layouts, metadata and server-rendered pages. The template handles page entrance transitions.
 - `src/features` groups home, catalog, collection, saved products, navigation and localization. The header searches local names, leaf varieties and cuts. The home catalog filters by cut and opens a quick view from the cards or the featured Onyx photo. Favourites use browser storage shared by both languages. If storage is unavailable, the list stays in memory until a full reload.
-- `src/features/home` contains the collection switcher, a leaf guide with swipe and arrow-key navigation, and product strips. Product pages store the most recent blend IDs in the browser under `vafa.recent`. Clearing recent history leaves favourites intact. The history shelf stays hidden when storage is unavailable.
+- `src/features/home` contains the hero and recently viewed products. Product pages store the most recent blend IDs in the browser under `vafa.recent`. Clearing recent history leaves favourites intact. The history shelf stays hidden when storage is unavailable.
 - `src/features/catalog` renders the home and shop grids from the same blends. The shop stores cut, leaf and sort choices in the URL so visitors can share filtered results or return with the browser back button. For example, `/fa/products?leaf=virginia&sort=coarse` lists the Virginia blends starting with the coarser cut.
 - `src/entities/product.ts` defines the record shape. The catalog uses local fixtures in `src/features/catalog/data.ts`.
 - `src/config` and `src/proxy.ts` configure fonts, routing, request locale and next-intl middleware. Add matching keys to `src/messages/fa.json` and `src/messages/en.json`.
@@ -57,6 +56,6 @@ Vercel builds use `VERCEL_PROJECT_PRODUCTION_URL` with `VERCEL_URL` as a fallbac
 
 ## راه‌اندازی فارسی
 
-برای اجرا، با Node.js نسخهٔ ۲۲ یا ۲۴ ابتدا `npm ci` و سپس `npm run dev` را اجرا کنید. نسخهٔ فارسی در مسیر `/fa` و کاتالوگ در `/fa#catalog` قرار دارد. برای بررسی کد، ساخت نسخهٔ نهایی و تست مرورگر، مراحل بخش Verification and production را دنبال کنید.
+برای اجرا، با Node.js نسخهٔ ۲۲ یا ۲۴ ابتدا `npm ci` و سپس `npm run dev` را اجرا کنید. نسخهٔ فارسی در مسیر `/fa` و محصولات در `/fa#catalog` قرار دارد. برای بررسی کد، ساخت نسخهٔ نهایی و تست مرورگر، مراحل بخش Verification and production را دنبال کنید.
 
 پیش از انتشار عمومی، تاریخچه، مشخصات نمونهٔ محصولات، تصاویر، ایمیل تماس و دامنهٔ اصلی را بررسی و جایگزین کنید. هر محصول صفحهٔ مستقلی مثل `/fa/products/onyx` دارد. علاقه‌مندی‌ها در مرورگر ذخیره می‌شوند. قیمت، ثبت سفارش و پرداخت در این فاز فعال نیستند.

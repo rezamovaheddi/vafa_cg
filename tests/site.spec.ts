@@ -73,8 +73,7 @@ for (const lang of ["fa", "en"] as const) {
           const action = await page.locator(".hero-action").boundingBox();
           const controls = await page.locator(".hero-controls").boundingBox();
           expect(action!.y + action!.height).toBeLessThan(controls!.y);
-          await expect(page.locator(".catalog-switch a")).toHaveCount(2);
-          await expect(page.locator(".shelf-links a")).toHaveCount(4);
+          await expect(page.locator(".shelf-links a")).toHaveCount(3);
           const products = page.locator(".product-photo img");
           await expect(products).toHaveCount(3);
           // Visit the shelves in order so lazy images load even on tall pages.
@@ -104,36 +103,15 @@ for (const lang of ["fa", "en"] as const) {
       }
     });
   }
-  test(`${lang} illustrated catalogue, product history and shelf`, async ({
-    page,
-  }) => {
+  test(`${lang} products without book, history and shelf`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/" + lang);
-    const book = page.locator(".field-guide");
-    await expect(book).toBeHidden();
-    await expect(book.locator("h3")).toHaveText(t.catalog.ivory.name);
-    await page.locator(".catalog-grid").scrollIntoViewIfNeeded();
-    await page
-      .locator(".store-dock")
-      .getByRole("link", { name: t.store.book })
-      .click();
-    await expect(book).toBeInViewport();
-    await page.locator(".catalog-switch a").first().click();
-    await expect(book).toBeHidden();
-    await page
-      .locator("footer nav")
-      .getByRole("link", { name: t.store.book })
-      .click();
-    await expect(book).toBeInViewport();
-    await book.getByRole("button", { name: t.store.next }).click();
-    await expect(book.locator("h3")).toHaveText(t.catalog.onyx.name);
-    await page.keyboard.press(lang === "fa" ? "ArrowLeft" : "ArrowRight");
-    await expect(book.locator("h3")).toHaveText(t.catalog.garnet.name);
-    await book.getByRole("button", { name: t.store.next }).click();
-    await expect(book.locator("h3")).toHaveText(t.catalog.ivory.name);
-    await book.getByRole("button", { name: t.catalog.onyx.name }).click();
-    await book.getByRole("link").click();
+    await page.goto("/" + lang + "#guide");
+    await expect(
+      page.locator('.field-guide, .catalog-switch, a[href*="#guide"]'),
+    ).toHaveCount(0);
+    await expect(page.locator("#catalog article")).toHaveCount(3);
+    await page.locator("#catalog .product-link").nth(1).click();
     await expect(page).toHaveURL("/" + lang + "/products/onyx");
     await page.locator(".product-detail .save-product").click();
     await page.locator("header .brand").click();
