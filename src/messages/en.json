@@ -26,26 +26,29 @@
     "active": "EN",
     "skip": "Skip to content",
     "back": "Back to top",
-    "footer": "Footer navigation"
+    "footer": "Footer navigation",
+    "search": "Search products",
+    "placeholder": "Product name, leaf or cut",
+    "noResults": "No matches. Try a different name or cut."
   },
   "hero": {
     "region": "Highlights",
-    "explore": "View products",
-    "collection": "The Range",
+    "explore": "Explore blends",
+    "collection": "Three colours",
     "collectionLink": "Compare products",
     "craft": "The Leaf",
     "craftLink": "About Vafa",
-    "collectionKicker": "Ivory, Onyx and Garnet",
-    "craftKicker": "From leaf selection to the tin",
-    "scroll": "Scroll",
+    "collectionKicker": "See Ivory, Onyx and Garnet side by side.",
+    "craftKicker": "The story behind the colours and the Vafa mark.",
     "previous": "Previous slide",
     "next": "Next slide",
-    "position": "Slide {current} of {total}"
+    "position": "Slide {current} of {total}",
+    "eyebrow": "Loose tobacco",
+    "intro": "Three tobacco blends, from fine to coarse cut."
   },
   "home": {
-    "title": "Vafa Tobacco",
-    "description": "The tin colour tells you the cut. Ivory holds the finest ribbons, black the medium cut and burgundy the broadest pieces.",
-    "all": "Compare products",
+    "title": "Our blends",
+    "all": "Compare blends",
     "heritage": "About Vafa",
     "story": "Held to the light",
     "detail": "Hold a tobacco leaf up to the light and its veins stand out against the thinner patches. Those differences in thickness help a grower sort the leaves.",
@@ -84,7 +87,10 @@
       "cut": "Coarse cut",
       "pack": "Burgundy metal tin",
       "detail": "Garnet has the darkest leaves and widest cut. On the larger pieces of Burley you can still see the veins."
-    }
+    },
+    "all": "All",
+    "quick": "Quick view",
+    "quickLabel": "Quick view of {name}"
   },
   "collection": {
     "sampleNote": "These images and specifications are illustrative. Prices and availability have yet to be confirmed.",

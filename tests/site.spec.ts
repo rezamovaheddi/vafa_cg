@@ -32,6 +32,7 @@ for (const lang of ["fa", "en"] as const) {
     [844, 390],
     [1024, 768],
     [1440, 900],
+    [1920, 830],
     [2560, 1080],
   ]) {
     test(`${lang} renders all pages at ${width}px`, async ({ page }) => {
@@ -69,6 +70,9 @@ for (const lang of ["fa", "en"] as const) {
           const rect = await page.locator("h1").boundingBox();
           expect(rect!.x).toBeGreaterThan(0);
           expect(rect!.x + rect!.width).toBeLessThan(width);
+          const action = await page.locator(".hero-action").boundingBox();
+          const controls = await page.locator(".hero-controls").boundingBox();
+          expect(action!.y + action!.height).toBeLessThan(controls!.y);
           const leaf = await page.locator(".leaf-photo img").boundingBox();
           expect(leaf!.x + leaf!.width).toBeCloseTo(width);
           if (width >= 768) expect(leaf!.width).toBeCloseTo(width / 2);
@@ -98,6 +102,61 @@ for (const lang of ["fa", "en"] as const) {
       }
     });
   }
+  test(`${lang} filter, preview and save from the storefront`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto("/" + lang);
+    const dialog = page.getByRole("dialog");
+    await page.locator(".hotspot").click();
+    await expect(dialog).toContainText(t.catalog.onyx.name);
+    await page.keyboard.press("Escape");
+    const filters = page.getByRole("group", { name: t.catalog.cut });
+    const cards = page.locator("#catalog article");
+    for (const id of ["ivory", "onyx", "garnet"] as const) {
+      const filter = filters.getByRole("button", { name: t.catalog[id].cut });
+      await filter.click();
+      await expect(filter).toHaveAttribute("aria-pressed", "true");
+      await expect(cards).toHaveCount(1);
+      await expect(cards).toContainText(t.catalog[id].name);
+    }
+    await cards.locator(".quick-view").click();
+    await expect(dialog).toContainText(t.catalog.garnet.leaf);
+    await dialog.locator(".save-product").click();
+    await page.keyboard.press("Escape");
+    await expect(cards.locator(".quick-view")).toBeFocused();
+    await filters.getByRole("button", { name: t.catalog.all }).click();
+    await expect(cards).toHaveCount(3);
+    await expect(cards.last().locator(".save-product")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await cards.first().locator(".quick-view").click();
+    await dialog.getByRole("link", { name: t.catalog.details }).click();
+    await expect(page).toHaveURL("/" + lang + "/products/ivory");
+  });
+
+  test(`${lang} search by leaf, cut and name on mobile`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/" + lang + "/about");
+    await page.getByRole("button", { name: t.nav.search }).click();
+    const search = page.getByRole("searchbox");
+    const dialog = page.getByRole("dialog");
+    const results = dialog.getByRole("link");
+    await expect(search).toBeFocused();
+    await search.fill("xyz");
+    await expect(dialog).toContainText(t.nav.noResults);
+    await search.fill(t.catalog.ivory.leaf);
+    await expect(results).toHaveCount(2);
+    await search.fill(t.catalog.garnet.cut);
+    await expect(results).toHaveCount(1);
+    await expect(results).toContainText(t.catalog.garnet.name);
+    await search.fill(lang === "fa" ? "اونيكس" : " ONYX ");
+    await results.click();
+    await expect(page).toHaveURL("/" + lang + "/products/onyx");
+    await expect(dialog).toHaveCount(0);
+  });
+
   test(`${lang} carousel, scroll and details`, async ({ page }) => {
     await page.goto("/" + lang);
     await expect(page.locator(".hero-frame img")).toHaveCSS(
@@ -120,7 +179,7 @@ for (const lang of ["fa", "en"] as const) {
     await next.click();
     await expect(page.locator("h1")).toHaveText(t.hero.craft);
     await next.click();
-    await expect(page.locator("h1")).toHaveText(t.brand.latin);
+    await expect(page.locator("h1")).toHaveText(t.brand.name);
     await page.getByRole("link", { name: t.hero.explore }).click();
     await expect(page.locator("#catalog")).toBeInViewport();
     await expect(page.locator("header")).toHaveAttribute(

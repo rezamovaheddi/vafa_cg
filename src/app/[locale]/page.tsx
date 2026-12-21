@@ -1,7 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { Link } from "@/config/routing";
 import { Hero } from "@/features/home/hero";
 import { Catalog } from "@/features/catalog/catalog";
 import { Reveal } from "@/shared/components/reveal";
@@ -19,18 +17,6 @@ export default async function Home({ params }: PageProps) {
       <Hero />
       <Container>
         <Section id="catalog">
-          <Reveal>
-            <div id="introduction" className="range-heading">
-              <div>
-                <Typography>{t("title")}</Typography>
-                <p className="copy mt-3">{t("description")}</p>
-              </div>
-              <Link href="/collection" className="compare-link label">
-                {t("all")}
-                <ArrowRight size={19} className="rtl:rotate-180" />
-              </Link>
-            </div>
-          </Reveal>
           <Catalog />
         </Section>
       </Container>

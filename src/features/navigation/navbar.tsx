@@ -8,6 +8,7 @@ import { Drawer } from "@/shared/ui/dialog";
 import { pages, type Page } from "@/shared/constants/brand";
 import { useScrolled } from "@/shared/hooks/use-scrolled";
 import { LanguageSwitcher } from "../localization/language-switcher";
+import { ProductSearch } from "../catalog/search";
 import { Favourites } from "../saved/favourites";
 import { Brand } from "./brand";
 
@@ -29,7 +30,7 @@ export function Navbar() {
   }, [path]);
   const links = (Object.keys(pages) as Page[]).map((key) => {
     const active =
-      (path === "/" && catalog) || path.startsWith("/products/")
+      (path === "/" && scrolled && catalog) || path.startsWith("/products/")
         ? key === "catalog"
         : pages[key] === path;
     return (
@@ -49,7 +50,7 @@ export function Navbar() {
         {t("skip")}
       </a>
       <header className="site-header" data-scrolled={scrolled || path !== "/"}>
-        <div className="glass-bar">
+        <div className="glass-bar shell">
           <Brand />
           <nav
             aria-label={t("menu")}
@@ -58,6 +59,7 @@ export function Navbar() {
             {links}
           </nav>
           <div className="nav-actions">
+            <ProductSearch />
             <Favourites />
             <LanguageSwitcher />
             <IconButton

@@ -8,23 +8,23 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header) + 1rem);
-    background: var(--color-ink);
-    color: var(--color-ivory);
-    color-scheme: dark;
+    background: var(--color-paper);
+    color: var(--color-deep);
+    color-scheme: light;
   }
   html:has(dialog[open]) {
     overflow: hidden;
   }
   body {
     font-family: var(--body-font);
-    background: var(--color-night) url("/textures/grain.svg");
+    background: var(--color-paper);
     font-size: var(--text-base);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
     background: var(--color-gold);
-    color: var(--color-deep);
+    color: white;
   }
   button,
   a {
@@ -65,7 +65,7 @@
 }
 .display {
   font-family: var(--heading-font);
-  font-weight: 400;
+  font-weight: 600;
   font-size: var(--title);
   line-height: 1.1;
   text-wrap: balance;
@@ -77,12 +77,11 @@ h3.display {
   font-size: var(--sub-title);
 }
 :lang(fa).display {
-  font-weight: 450;
+  font-weight: 750;
   line-height: 1.45;
 }
 .label {
   font-size: var(--label-size);
-  text-transform: uppercase;
   letter-spacing: var(--tracking);
   font-weight: 600;
   line-height: 1.5;
@@ -106,7 +105,10 @@ h3.display {
   gap: 1.6rem;
   min-height: 3.5rem;
   padding: 0.8rem 1.8rem;
-  border-color: var(--color-gold);
+  border-radius: 999px;
+  border-color: var(--color-brown);
+  color: var(--color-paper);
+  background: var(--color-brown);
 }
 .icon-button {
   width: 2.9rem;
@@ -121,14 +123,14 @@ h3.display {
 .button:hover,
 .icon-button:hover,
 .group:has(.icon-button:hover) .icon-button {
-  color: var(--color-ink);
+  color: white;
   background: var(--color-gold);
   border-color: var(--color-gold);
 }
 dialog {
   margin: auto;
   box-shadow: var(--shadow-panel);
-  background: var(--color-deep);
+  background: var(--color-paper);
   color: inherit;
   border: var(--border);
   max-height: 92dvh;
@@ -138,7 +140,8 @@ dialog::backdrop {
   background: #080401bd;
 }
 .modal {
-  width: min(90%, 49rem);
+  width: min(92%, 49rem);
+  border-radius: 1.5rem;
 }
 .drawer {
   width: min(92%, 26rem);
@@ -183,4 +186,14 @@ dialog[open]::backdrop {
     opacity: 1 !important;
     clip-path: none !important;
   }
+}
+
+footer {
+  --color-gold: var(--color-honey);
+  --color-line: #f0bc7144;
+  color: var(--color-ivory);
+}
+.inner-page .relative:has(> img) {
+  border-radius: 1.5rem;
+  overflow: hidden;
 }

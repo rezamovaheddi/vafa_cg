@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { Heart } from "lucide-react";
 import { Link } from "@/config/routing";
 import { pages } from "@/shared/constants/brand";
@@ -44,6 +44,7 @@ export function Favourites() {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const { items } = useSaved();
+  const fmt = useFormatter();
   const close = () => setOpen(false);
   return (
     <>
@@ -55,7 +56,7 @@ export function Favourites() {
         onClick={() => setOpen(true)}
       >
         <Heart />
-        {items.length > 0 && <span />}
+        {items.length > 0 && <span>{fmt.number(items.length)}</span>}
       </IconButton>
       <Drawer
         label={t("saved.title")}
@@ -89,7 +90,13 @@ export function Favourites() {
                     className="flex items-center gap-4 grow"
                     onClick={close}
                   >
-                    <Image src={item.image} width={78} height={78} alt="" />
+                    <Image
+                      src={item.image}
+                      className="rounded-xl"
+                      width={78}
+                      height={78}
+                      alt=""
+                    />
                     <span>
                       {t(`catalog.${item.id}.name`)}
                       <small className="block text-muted">
