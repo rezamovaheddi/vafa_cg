@@ -1,3 +1,4 @@
+import { RecordVisit } from "@/features/home/recent";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
@@ -42,6 +43,7 @@ export default async function ProductPage({ params }: Props) {
   const name = t(`${item.id}.name`);
   return (
     <Container className="inner-page product-page">
+      <RecordVisit id={item.id} />
       <Link
         className="inline-flex items-center gap-3 text-gold py-6"
         href={pages.catalog}
@@ -61,7 +63,7 @@ export default async function ProductPage({ params }: Props) {
           />
           {item.sample && <span className="sample">{t("sample")}</span>}
         </div>
-        <div>
+        <div className="detail-panel">
           <Badge>{t(`${item.id}.cut`)}</Badge>
           <Typography as="h1" className="my-3">
             {t("title", { name })}
@@ -81,7 +83,9 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </article>
       <Section>
-        <Typography className="mb-9">{t("other")}</Typography>
+        <div className="store-title">
+          <Typography>{t("other")}</Typography>
+        </div>
         <Catalog exclude={item.id} />
       </Section>
     </Container>

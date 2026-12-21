@@ -78,6 +78,9 @@ for (const lang of ["fa", "en"] as const) {
           if (width >= 768) expect(leaf!.width).toBeCloseTo(width / 2);
           const products = page.locator(".product-photo img");
           await expect(products).toHaveCount(3);
+          // Visit the shelves in order so lazy images load even on tall pages.
+          await page.locator(".catalog-grid").scrollIntoViewIfNeeded();
+          await page.locator(".compare-panel").scrollIntoViewIfNeeded();
           expect(
             await products.evaluateAll((images) =>
               images.every((image) => {
@@ -102,6 +105,43 @@ for (const lang of ["fa", "en"] as const) {
       }
     });
   }
+  test(`${lang} illustrated catalogue, product history and shelf`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/" + lang);
+    const book = page.locator("#guide");
+    await expect(page.locator(".showcase a")).toHaveCount(4);
+    await expect(book.locator("h3")).toHaveText(t.catalog.ivory.name);
+    await page.locator(".showcase").scrollIntoViewIfNeeded();
+    await page
+      .locator(".store-dock")
+      .getByRole("link", { name: t.store.book })
+      .click();
+    await expect(book).toBeInViewport();
+    await book.getByRole("button", { name: t.store.next }).click();
+    await expect(book.locator("h3")).toHaveText(t.catalog.onyx.name);
+    await page.keyboard.press(lang === "fa" ? "ArrowLeft" : "ArrowRight");
+    await expect(book.locator("h3")).toHaveText(t.catalog.garnet.name);
+    await book.getByRole("button", { name: t.store.next }).click();
+    await expect(book.locator("h3")).toHaveText(t.catalog.ivory.name);
+    await book.getByRole("button", { name: t.catalog.onyx.name }).click();
+    await book.getByRole("link").click();
+    await expect(page).toHaveURL("/" + lang + "/products/onyx");
+    await page.locator(".product-detail .save-product").click();
+    await page.locator("header .brand").click();
+    await expect(page.locator(".recent a")).toHaveCount(1);
+    await expect(page.locator(".recent a")).toContainText(t.catalog.onyx.name);
+    await page.getByRole("button", { name: t.store.clear }).click();
+    await expect(page.locator(".recent")).toHaveCount(0);
+    await page.getByRole("button", { name: t.store.openSaved }).click();
+    await expect(page.getByRole("dialog")).toContainText(t.catalog.onyx.name);
+    await page.keyboard.press("Escape");
+    await expect(
+      page.getByRole("button", { name: t.store.openSaved }),
+    ).toBeFocused();
+  });
   test(`${lang} filter, preview and save from the storefront`, async ({
     page,
   }) => {

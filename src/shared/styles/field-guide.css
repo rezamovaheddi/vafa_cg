@@ -1,0 +1,259 @@
+.field-guide {
+  padding-block: clamp(2rem, 4vw, 4.5rem);
+  background:
+    radial-gradient(ellipse at 50% 30%, #fffefa 15%, transparent 75%),
+    var(--color-ivory);
+  border-block: var(--border);
+}
+.field-guide .shell {
+  max-width: 72rem;
+}
+.book-head,
+.book-head .display,
+.guide-tabs,
+.book-copy a {
+  display: flex;
+  align-items: center;
+}
+.book-head {
+  justify-content: space-between;
+  margin-bottom: clamp(1.6rem, 3vw, 3.5rem);
+}
+.book-head .display {
+  gap: 0.75rem;
+  font-size: clamp(1.3rem, 2.1vw, 2rem);
+}
+.book-head .display svg {
+  color: var(--color-gold);
+}
+.book-head span {
+  font-size: 0.92rem;
+  color: var(--color-muted);
+}
+.book-reader {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3vw;
+}
+.book-reader .icon-button {
+  border-color: var(--color-line);
+  background: #fffefa;
+  box-shadow: 0 6px 12px #35241910;
+}
+.book-reader .icon-button:hover {
+  color: var(--color-paper);
+  background: var(--color-brown);
+}
+.book {
+  width: 100%;
+  max-width: 52rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  padding: clamp(0.24rem, 0.55vw, 0.65rem);
+  background: var(--color-brown);
+  border-radius: 0.8rem;
+  box-shadow:
+    0 2px 0 var(--color-umber),
+    0 15px 15px -10px #301b1066,
+    0 30px 45px -20px #301b1033;
+  container-type: inline-size;
+  touch-action: pan-y pinch-zoom;
+}
+.book-illustration,
+.book-copy {
+  --direction: to right;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.9rem, 5cqi, 3rem);
+  background:
+    linear-gradient(
+      var(--direction),
+      #a0784526,
+      transparent 4%,
+      #fff5 27%,
+      transparent 86%,
+      #5f391c42
+    ),
+    url("/textures/grain.svg"), #f8efdb;
+  border-radius: 0.37rem;
+  border-bottom: 4px double #c2ac8b;
+}
+.book-copy,
+.book-illustration:dir(rtl) {
+  --direction: to left;
+}
+.book-copy:dir(rtl) {
+  --direction: to right;
+}
+.book-illustration::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border: 1px solid #946d3844;
+  outline: 1px solid #946d3844;
+  outline-offset: 3px;
+}
+.book-illustration > div {
+  width: 100%;
+  text-align: center;
+}
+.book-illustration em {
+  font: italic 600 clamp(0.9rem, 3.5cqi, 1.9rem) var(--cormorant);
+  color: var(--color-umber);
+}
+.leaf-plate {
+  width: 100%;
+  color: var(--color-umber);
+}
+.ribbon {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 11%;
+  width: 10%;
+  padding: 2% 1% 5%;
+  background: var(--color-brown);
+  color: var(--color-honey);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+.book-copy small {
+  color: var(--color-gold);
+  font-size: clamp(0.78rem, 2cqi, 1rem);
+}
+.book-copy .display {
+  font-size: clamp(1.5rem, 5cqi, 2.8rem);
+  margin-block: 0.45rem 0.8rem;
+}
+.book-copy p {
+  font-size: clamp(0.9rem, 2.2cqi, 1.08rem);
+  line-height: 2;
+  color: var(--color-brown);
+}
+.book-copy a {
+  color: var(--color-gold);
+  gap: 0.65rem;
+  font-weight: 650;
+  font-size: clamp(0.85rem, 2cqi, 1rem);
+  margin-top: 1.5rem;
+  border-top: var(--border);
+  padding-top: 1rem;
+}
+.book-copy a:hover {
+  color: var(--color-brown);
+}
+.guide-tabs {
+  width: max-content;
+  margin: clamp(1.7rem, 3.2vw, 3.5rem) auto 0;
+  padding: 0.35rem;
+  background: #fffefa;
+  border: var(--border);
+  box-shadow: var(--store-shadow);
+  border-radius: 1rem;
+}
+.guide-tabs button {
+  min-width: 5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.4rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+.guide-tabs button:hover {
+  background: var(--color-ivory);
+}
+.guide-tabs button[aria-pressed="true"] {
+  background: var(--color-brown);
+  color: var(--color-paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .book-copy > div,
+  .book-illustration > div {
+    animation: open-page 0.48s var(--ease-brand);
+    transform-origin: left;
+  }
+  .book-copy > div:dir(rtl),
+  .book-illustration > div:dir(ltr) {
+    transform-origin: right;
+  }
+  @keyframes open-page {
+    from {
+      transform: perspective(70rem) rotateY(38deg);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 48rem) {
+  .book-reader {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3rem;
+  }
+  .book {
+    grid-area: 1/1/2/-1;
+  }
+  .field-guide .shell {
+    position: relative;
+  }
+  .book-reader > .icon-button:last-child {
+    justify-self: end;
+  }
+  .guide-tabs {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 0.15rem;
+  }
+  .guide-tabs button {
+    font-size: 0.85rem;
+    min-width: 0;
+    padding-inline: 0.9rem;
+    min-height: 2.5rem;
+  }
+  .book-copy {
+    padding-block: 2.45rem 1.65rem;
+  }
+  .book-copy p {
+    font-size: 0.84rem;
+    line-height: 1.8;
+  }
+  .book-copy a {
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+  }
+}
+@media (max-width: 31rem) {
+  .book {
+    grid-template-columns: 42% 1fr;
+  }
+  .book-illustration {
+    padding: 0.6rem;
+  }
+  .book-copy {
+    padding-inline: 0.65rem;
+  }
+  .book-copy .display {
+    margin-block: 0.3rem;
+  }
+  .book-head span {
+    font-size: 0.75rem;
+  }
+  .book-head .display {
+    gap: 0.4rem;
+    font-size: 1.1rem;
+  }
+  .book-copy p {
+    font-size: 0.77rem;
+    min-height: 8.5em;
+  }
+  .book-copy a {
+    font-size: 0.75rem;
+    gap: 0.25rem;
+  }
+  .guide-tabs button {
+    padding-inline: clamp(0.42rem, 2vw, 0.8rem);
+    font-size: 0.78rem;
+  }
+}

@@ -16,6 +16,7 @@ Open [Persian](http://localhost:3000/fa) or [English](http://localhost:3000/en).
 | Page              | Persian             | English             |
 | ----------------- | ------------------- | ------------------- |
 | Home              | `/fa`               | `/en`               |
+| Leaf guide        | `/fa#guide`         | `/en#guide`         |
 | Product cards     | `/fa#catalog`       | `/en#catalog`       |
 | Product example   | `/fa/products/onyx` | `/en/products/onyx` |
 | Compare products  | `/fa/collection`    | `/en/collection`    |
@@ -33,12 +34,13 @@ npm start
 
 The check script runs Next route type generation, TypeScript, ESLint and Prettier. Use `npm run format` to apply formatting. Playwright starts the production build on port 3100. With an existing Chromium installation, skip the browser download and run `CHROMIUM_PATH=/usr/bin/chromium npm test` with the correct path for your machine.
 
-Tests cover storefront search, cut filters, quick views, product routes, comparison links, saved items after reload, dictionary keys, locale and direction, page layout from 320 to 2560 pixels, loaded images, product framing, keyboard interaction, mobile and desktop navigation, locale persistence, animated smoke, glass navigation and reduced motion. The suite also checks for HTTP errors, browser exceptions and console errors.
+Tests cover the illustrated catalogue, mobile shortcuts, recent history, storefront search, cut filters, quick views, product routes, comparison links, saved items after reload, dictionary keys, locale and direction, page layout from 320 to 2560 pixels, loaded images, product framing, keyboard interaction, mobile and desktop navigation, locale persistence, animated smoke, glass navigation and reduced motion. The suite also checks for HTTP errors, browser exceptions and console errors.
 
 ## Project map
 
 - `src/app/[locale]` contains route layouts, metadata and server-rendered pages. The template handles page entrance transitions.
 - `src/features` groups home, catalog, collection, saved products, navigation and localization. The header searches local names, leaf varieties and cuts. The home catalog filters by cut and opens a quick view from the cards or the featured Onyx photo. Favourites use browser storage shared by both languages. If storage is unavailable, the list stays in memory until a full reload.
+- `src/features/home` contains the image showcase, a leaf guide with swipe and arrow-key navigation, and product strips. Product pages store the most recent blend IDs in the browser under `vafa.recent`. Clearing recent history leaves favourites intact. The history shelf stays hidden when storage is unavailable.
 - `src/entities/product.ts` defines the record shape. The catalog uses local fixtures in `src/features/catalog/data.ts`.
 - `src/config` and `src/proxy.ts` configure fonts, routing, request locale and next-intl middleware. Add matching keys to `src/messages/fa.json` and `src/messages/en.json`.
 - `src/shared` contains UI primitives, hooks, type declarations, metadata helpers and design tokens. Adjust Tailwind theme colors, breakpoints, spacing and type scales in `styles/tokens.css`. Motion transitions live in `constants/motion.ts`.

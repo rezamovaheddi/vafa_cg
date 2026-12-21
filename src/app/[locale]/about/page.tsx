@@ -33,7 +33,7 @@ export default async function About({ params }: PageProps) {
         <div className="grid md:grid-cols-2 items-center gap-12 md:gap-[9vw]">
           <div className="grid gap-12">
             {(["history", "identity", "design"] as const).map((key) => (
-              <section key={key}>
+              <section key={key} id={key}>
                 <Typography className="mb-4">{t(key)}</Typography>
                 <p className="copy">{t(`${key}Text`)}</p>
               </section>
@@ -52,7 +52,7 @@ export default async function About({ params }: PageProps) {
       </Reveal>
       <Section className="text-center">
         <Reveal>
-          <Typography>{t("contact")}</Typography>
+          <Typography id="contact">{t("contact")}</Typography>
           <p className="copy my-5">{t("contactText")}</p>
           <a
             dir="ltr"

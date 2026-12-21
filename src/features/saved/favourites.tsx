@@ -40,7 +40,7 @@ export function SaveProduct({
   );
 }
 
-export function Favourites() {
+export function Favourites({ banner = false }: { banner?: boolean }) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const { items } = useSaved();
@@ -48,16 +48,29 @@ export function Favourites() {
   const close = () => setOpen(false);
   return (
     <>
-      <IconButton
-        aria-label={t("saved.title")}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        className="saved-toggle"
-        onClick={() => setOpen(true)}
-      >
-        <Heart />
-        {items.length > 0 && <span>{fmt.number(items.length)}</span>}
-      </IconButton>
+      {banner ? (
+        <button
+          type="button"
+          className="button label"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={() => setOpen(true)}
+        >
+          <Heart size={18} />
+          {t("store.openSaved")}
+        </button>
+      ) : (
+        <IconButton
+          aria-label={t("saved.title")}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          className="saved-toggle"
+          onClick={() => setOpen(true)}
+        >
+          <Heart />
+          {items.length > 0 && <span>{fmt.number(items.length)}</span>}
+        </IconButton>
+      )}
       <Drawer
         label={t("saved.title")}
         closeLabel={t("nav.close")}

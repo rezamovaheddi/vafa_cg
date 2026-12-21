@@ -28,6 +28,7 @@ export function QuickView({
         type="button"
         className={hotspot ? "hotspot" : "quick-view"}
         aria-label={t("quickLabel", { name })}
+        title={hotspot ? undefined : t("quick")}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
@@ -39,7 +40,7 @@ export function QuickView({
         ) : (
           <>
             <Eye size={18} />
-            {t("quick")}
+            <span className="sr-only">{t("quick")}</span>
           </>
         )}
       </button>

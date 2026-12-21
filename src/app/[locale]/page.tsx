@@ -1,5 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
+import { Showcase } from "@/features/home/showcase";
+import { FieldGuide } from "@/features/home/field-guide";
+import { ProductStrip } from "@/features/home/product-strip";
+import { RecentlyViewed } from "@/features/home/recent";
+import { products } from "@/features/catalog/data";
+import { Favourites } from "@/features/saved/favourites";
+import { Mark } from "@/shared/components/mark";
+import { ArrowLeftRight } from "lucide-react";
 import { Hero } from "@/features/home/hero";
 import { Catalog } from "@/features/catalog/catalog";
 import { Reveal } from "@/shared/components/reveal";
@@ -12,15 +20,33 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function Home({ params }: PageProps) {
   setRequestLocale((await params).locale);
   const t = await getTranslations("home");
+  const store = await getTranslations("store");
+  const collection = await getTranslations("collection");
   return (
     <>
       <Hero />
+      <Showcase />
+      <FieldGuide />
       <Container>
         <Section id="catalog">
           <Catalog />
         </Section>
       </Container>
-      <section className="leaf-story">
+      <Container>
+        <section className="compare-panel">
+          <div>
+            <Badge>
+              <ArrowLeftRight size={18} />
+              {t("all")}
+            </Badge>
+            <Typography>{store("compare")}</Typography>
+            <p className="copy">{collection("description")}</p>
+          </div>
+          <ProductStrip items={products} />
+          <ButtonLink href="/collection">{t("all")}</ButtonLink>
+        </section>
+      </Container>
+      <section className="leaf-story" id="leaf">
         <div className="leaf-photo">
           <Image
             src="/images/tobacco/craft.webp"
@@ -39,6 +65,17 @@ export default async function Home({ params }: PageProps) {
           </Reveal>
         </div>
       </section>
+      <RecentlyViewed />
+      <Container>
+        <section className="shelf-banner">
+          <div>
+            <Typography>{store("shelf")}</Typography>
+            <p>{store("shelfInfo")}</p>
+            <Favourites banner />
+          </div>
+          <Mark />
+        </section>
+      </Container>
     </>
   );
 }

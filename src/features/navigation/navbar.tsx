@@ -1,7 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Menu } from "lucide-react";
+import {
+  Menu,
+  BookOpen,
+  LayoutGrid,
+  ArrowLeftRight,
+  House,
+  Leaf,
+} from "lucide-react";
 import { Link, usePathname } from "@/config/routing";
 import { IconButton } from "@/shared/ui";
 import { Drawer } from "@/shared/ui/dialog";
@@ -16,6 +23,7 @@ export function Navbar() {
   const t = useTranslations("nav"),
     path = usePathname(),
     scrolled = useScrolled();
+  const store = useTranslations("store");
   const [open, setOpen] = useState(false);
   const [catalog, setCatalog] = useState(false);
   useEffect(() => {
@@ -74,6 +82,32 @@ export function Navbar() {
           </div>
         </div>
       </header>
+      <nav
+        className="store-dock"
+        aria-label={store("shortcuts")}
+        data-visible={scrolled || path !== "/"}
+      >
+        <Link href="/">
+          <House />
+          {t("home")}
+        </Link>
+        <Link href={pages.catalog}>
+          <LayoutGrid />
+          {t("catalog")}
+        </Link>
+        <Link href="/#guide">
+          <BookOpen />
+          {store("book")}
+        </Link>
+        <Link href={pages.collection}>
+          <ArrowLeftRight />
+          {t("collection")}
+        </Link>
+        <Link href={pages.about}>
+          <Leaf />
+          {t("about")}
+        </Link>
+      </nav>
       <Drawer
         label={t("menu")}
         closeLabel={t("close")}
