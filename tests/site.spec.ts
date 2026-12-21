@@ -56,6 +56,7 @@ for (const lang of ["fa", "en"] as const) {
             "none",
           );
           await expect(page.locator("h1")).toHaveCSS("opacity", "1");
+          await expect(page.locator(".hero-smoke")).toBeHidden();
           if (height < 576 && width >= 640 && width > height) {
             await expect(page.locator(".ornament")).toBeHidden();
           } else {
@@ -68,8 +69,9 @@ for (const lang of ["fa", "en"] as const) {
           const rect = await page.locator("h1").boundingBox();
           expect(rect!.x).toBeGreaterThan(0);
           expect(rect!.x + rect!.width).toBeLessThan(width);
-        }
-        if (route !== "/about") {
+          const leaf = await page.locator(".leaf-photo img").boundingBox();
+          expect(leaf!.x + leaf!.width).toBeCloseTo(width);
+          if (width >= 768) expect(leaf!.width).toBeCloseTo(width / 2);
           const products = page.locator(".product-photo img");
           await expect(products).toHaveCount(3);
           expect(
@@ -107,6 +109,11 @@ for (const lang of ["fa", "en"] as const) {
       "transform",
       "none",
     );
+    const smoke = page.locator(".hero-smoke");
+    const frame = () =>
+      smoke.evaluate((el) => (el as HTMLCanvasElement).toDataURL());
+    const first = await frame();
+    await expect.poll(async () => (await frame()) !== first).toBe(true);
     const next = page.getByRole("button", { name: t.hero.next });
     await next.click();
     await expect(page.locator("h1")).toHaveText(t.hero.collection);
@@ -116,24 +123,71 @@ for (const lang of ["fa", "en"] as const) {
     await expect(page.locator("h1")).toHaveText(t.brand.latin);
     await page.getByRole("link", { name: t.hero.explore }).click();
     await expect(page.locator("#catalog")).toBeInViewport();
-    await expect(page.locator("header")).toHaveAttribute("data-solid", "true");
+    await expect(page.locator("header")).toHaveAttribute(
+      "data-scrolled",
+      "true",
+    );
     await expect(page.locator(".hero-background")).not.toHaveCSS(
       "transform",
       "none",
     );
-    const details = page.locator("#catalog button").nth(1);
-    await details.click();
-    await expect(page.getByRole("dialog")).toContainText(
-      t.catalog.onyx.wrapper,
+    await expect(page.locator(".glass-bar")).toHaveCSS("box-shadow", "none");
+    await expect(page.locator(".glass-bar")).not.toHaveCSS(
+      "backdrop-filter",
+      "none",
     );
+    const details = page.locator("#catalog .product-link").nth(1);
+    await details.click();
+    await expect(page).toHaveURL("/" + lang + "/products/onyx");
+    await expect(page.locator("article dl")).toContainText(t.catalog.onyx.leaf);
+    await page.locator(".product-detail .save-product").click();
+    await page.reload();
+    await expect(page.locator(".product-detail .save-product")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page
+      .getByRole("button", { name: t.saved.title, exact: true })
+      .click();
+    const drawer = page.getByRole("dialog");
+    await expect(drawer).toContainText(t.catalog.onyx.name);
+    await drawer.locator(".save-product").click();
+    await expect(drawer).toContainText(t.saved.empty);
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(details).toBeFocused();
+    await expect(page.locator(".saved-toggle")).toBeFocused();
+  });
+  test(`${lang} product pages, comparison and alternate language`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    for (const id of ["ivory", "onyx", "garnet"] as const) {
+      await page.goto("/" + lang + "/collection");
+      await page
+        .getByRole("link", { name: t.catalog[id].name, exact: true })
+        .click();
+      await expect(page).toHaveURL("/" + lang + "/products/" + id);
+      await expect(page.locator("h1")).toContainText(t.catalog[id].name);
+      await expect(page.locator(".product-detail")).toContainText(
+        t.catalog[id].cut,
+      );
+      await expect(page.locator(".product-detail")).toContainText(
+        t.catalog.sampleNote,
+      );
+      await expect(page.locator(".catalog-grid article")).toHaveCount(2);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(375);
+      const other = lang === "fa" ? "en" : "fa";
+      await page.getByRole("combobox").selectOption(other);
+      await expect(page).toHaveURL("/" + other + "/products/" + id);
+      await expect(page.locator("html")).toHaveAttribute("lang", other);
+    }
   });
   test(`${lang} desktop navigation and language change`, async ({ page }) => {
     await page.goto("/" + lang);
     const nav = page.locator("header nav");
     await nav.getByText(t.nav.about).click();
+    await expect(page).toHaveURL("/" + lang + "/about");
     await expect(page.locator("h1")).toHaveText(t.about.title);
     await expect(page.getByRole("link", { name: /@/ })).toHaveAttribute(
       "href",
@@ -146,6 +200,7 @@ for (const lang of ["fa", "en"] as const) {
     await nav.getByText(t.nav.home).click();
     await expect(page.locator(".hero")).toBeInViewport();
     await nav.getByText(t.nav.about).click();
+    await expect(page).toHaveURL("/" + lang + "/about");
     const other = lang === "en" ? "fa" : "en";
     await page.getByRole("combobox").selectOption(other);
     await expect(page).toHaveURL("/" + other + "/about");

@@ -1,0 +1,233 @@
+.section#catalog {
+  padding-top: calc(var(--header) + 2.25rem);
+  scroll-margin-top: calc(-1 * var(--header) - 1rem);
+}
+.range-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+.range-heading .copy {
+  max-width: 40rem;
+  text-wrap: balance;
+}
+.compare-link,
+.details-link {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  color: var(--color-gold);
+}
+.compare-link {
+  border-bottom: 1px solid var(--color-antique);
+  padding-bottom: 0.55rem;
+}
+.catalog-grid {
+  display: grid;
+  gap: clamp(1.35rem, 2.2vw, 2.8rem);
+}
+.product-card {
+  background: #1b120d;
+  border: var(--border);
+  overflow: hidden;
+  border-radius: 0.9rem;
+  transition: border-color var(--normal);
+}
+.product-link {
+  display: block;
+  color: var(--color-ivory);
+}
+.product-link:focus-visible {
+  outline-offset: -3px;
+}
+.product-card:has(.product-link:is(:hover, :focus-visible)) {
+  border-color: var(--color-antique);
+}
+.product-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-deep);
+  aspect-ratio: 1;
+}
+.product-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: scale var(--slow) var(--ease-brand);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-link:hover img {
+    scale: 1.045;
+  }
+}
+.save-product,
+.sample {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  color: var(--color-gold);
+}
+.product-card .save-product,
+.sample {
+  position: absolute;
+  top: clamp(0.8rem, 1.2vw, 1.5rem);
+  border: 1px solid #eed39b47;
+  color: var(--color-ivory);
+  backdrop-filter: blur(10px);
+  background: #130d0975;
+  border-radius: 999px;
+}
+.product-card .save-product {
+  inset-inline-end: clamp(0.8rem, 1.2vw, 1.5rem);
+}
+.save-product[aria-pressed="true"]:not(.button),
+.product-card .save-product:hover {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+.sample {
+  inset-inline-start: clamp(0.8rem, 1.2vw, 1.5rem);
+  min-height: 1.8rem;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.8rem;
+}
+.saved-title.display {
+  font-size: var(--sub-title);
+}
+.product-info {
+  padding: clamp(1.05rem, 2vw, 2rem);
+}
+.details-link {
+  margin-top: 1.25rem;
+  border-top: var(--border);
+  padding-top: 1.2rem;
+  justify-content: space-between;
+}
+.product-page {
+  padding-top: calc(var(--header) + 1.5rem);
+}
+.product-detail {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+.product-detail .product-photo {
+  border: var(--border);
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 42rem;
+  justify-self: center;
+}
+.product-detail h1.display {
+  font-size: clamp(2rem, 4.6vw, 5rem);
+  line-height: 1.3;
+}
+.product-detail .save-product {
+  min-height: 3.4rem;
+  gap: 0.8rem;
+}
+.sample-note {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.9;
+  margin-top: 1.6rem;
+}
+.comparison {
+  width: 100%;
+  table-layout: fixed;
+  margin: auto;
+  max-width: 70rem;
+  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+  overflow-wrap: anywhere;
+}
+.comparison thead td {
+  width: 20%;
+}
+.comparison th {
+  font-weight: 500;
+  color: var(--color-gold);
+}
+.comparison th img {
+  width: 92%;
+  margin: auto;
+  border-radius: 0.5rem;
+}
+.comparison th span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-block: 1rem;
+  font-family: var(--heading-font);
+  font-size: clamp(1rem, 2.3vw, 2.3rem);
+}
+.comparison tbody tr {
+  border-top: var(--border);
+}
+.comparison tbody :is(td, th) {
+  padding: 1.2rem 0.2rem;
+}
+.comparison tbody th {
+  text-align: start;
+}
+.comparison a:hover {
+  color: var(--color-ivory);
+}
+.leaf-story {
+  display: grid;
+  background: var(--color-deep);
+  border-block: var(--border);
+}
+.leaf-photo {
+  position: relative;
+  min-height: clamp(18rem, 65vw, 28rem);
+}
+.leaf-copy {
+  padding: var(--section-space) var(--gutter);
+}
+@media (min-width: 40rem) {
+  .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .product-page .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 64rem;
+  }
+}
+@media (min-width: 48rem) {
+  .leaf-story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .leaf-photo {
+    grid-area: 1/2;
+  }
+  [dir="rtl"] .leaf-photo {
+    grid-area: 1/1;
+  }
+  .leaf-copy {
+    align-self: center;
+    max-width: 54rem;
+  }
+  .leaf-photo {
+    min-height: clamp(26rem, 38vw, 45rem);
+  }
+  .product-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 6vw, 7.5rem);
+  }
+}
+@media (max-width: 26rem) {
+  .comparison th svg {
+    display: none;
+  }
+  .nav-actions {
+    gap: 0.25rem;
+  }
+  .nav-actions .language::before {
+    display: none;
+  }
+}

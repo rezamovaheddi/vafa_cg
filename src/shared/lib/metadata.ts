@@ -8,19 +8,28 @@ export async function pageMetadata(
 ): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "metadata" });
   const path = pages[page] === "/" ? "" : pages[page];
+  return localizedMetadata(locale, path, t(page), t(`${page}Description`));
+}
+export function localizedMetadata(
+  locale: Locale,
+  path: string,
+  title: string,
+  description: string,
+  image = "/images/tobacco/signature.webp",
+): Metadata {
   const url = (lang: Locale) => `/${lang}${path}`;
   return {
-    title: t(page),
-    description: t(`${page}Description`),
+    title,
+    description,
     alternates: {
       canonical: url(locale),
       languages: { en: url("en"), fa: url("fa") },
     },
     openGraph: {
-      title: t(page),
-      description: t(`${page}Description`),
+      title,
+      description,
       locale: locale === "fa" ? "fa_IR" : "en_US",
-      images: ["/images/signature.webp"],
+      images: [image],
     },
   };
 }

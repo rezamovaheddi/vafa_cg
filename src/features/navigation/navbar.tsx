@@ -3,11 +3,12 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Menu } from "lucide-react";
 import { Link, usePathname } from "@/config/routing";
-import { Container, IconButton } from "@/shared/ui";
+import { IconButton } from "@/shared/ui";
 import { Drawer } from "@/shared/ui/dialog";
 import { pages, type Page } from "@/shared/constants/brand";
 import { useScrolled } from "@/shared/hooks/use-scrolled";
 import { LanguageSwitcher } from "../localization/language-switcher";
+import { Favourites } from "../saved/favourites";
 import { Brand } from "./brand";
 
 export function Navbar() {
@@ -28,7 +29,9 @@ export function Navbar() {
   }, [path]);
   const links = (Object.keys(pages) as Page[]).map((key) => {
     const active =
-      path === "/" && catalog ? key === "catalog" : pages[key] === path;
+      (path === "/" && catalog) || path.startsWith("/products/")
+        ? key === "catalog"
+        : pages[key] === path;
     return (
       <Link
         key={key}
@@ -45,8 +48,8 @@ export function Navbar() {
       <a href="#main" className="skip">
         {t("skip")}
       </a>
-      <header className="site-header" data-solid={scrolled || path !== "/"}>
-        <Container className="flex items-center justify-between h-full">
+      <header className="site-header" data-scrolled={scrolled || path !== "/"}>
+        <div className="glass-bar">
           <Brand />
           <nav
             aria-label={t("menu")}
@@ -54,7 +57,8 @@ export function Navbar() {
           >
             {links}
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="nav-actions">
+            <Favourites />
             <LanguageSwitcher />
             <IconButton
               aria-label={t("menu")}
@@ -66,7 +70,7 @@ export function Navbar() {
               <Menu strokeWidth={1.4} />
             </IconButton>
           </div>
-        </Container>
+        </div>
       </header>
       <Drawer
         label={t("menu")}

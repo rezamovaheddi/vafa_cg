@@ -1,16 +1,11 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { Link } from "@/config/routing";
 import { Hero } from "@/features/home/hero";
 import { Catalog } from "@/features/catalog/catalog";
 import { Reveal } from "@/shared/components/reveal";
-import {
-  Container,
-  Section,
-  Badge,
-  Typography,
-  ButtonLink,
-  Divider,
-} from "@/shared/ui";
+import { Container, Section, Badge, Typography, ButtonLink } from "@/shared/ui";
 import { pageMetadata } from "@/shared/lib/metadata";
 import type { PageProps } from "@/shared/types/i18n";
 export async function generateMetadata({ params }: PageProps) {
@@ -23,46 +18,41 @@ export default async function Home({ params }: PageProps) {
     <>
       <Hero />
       <Container>
-        <Section id="introduction" className="text-center">
-          <Reveal>
-            <Badge>{t("intro")}</Badge>
-            <Typography className="my-6">{t("title")}</Typography>
-            <p className="copy mx-auto max-w-2xl">{t("description")}</p>
-          </Reveal>
-        </Section>
-        <Divider />
         <Section id="catalog">
-          <div className="flex flex-wrap gap-6 justify-between items-end mb-10">
-            <div>
-              <Badge>{t("label")}</Badge>
-              <Typography className="mt-4">{t("catalog")}</Typography>
+          <Reveal>
+            <div id="introduction" className="range-heading">
+              <div>
+                <Typography>{t("title")}</Typography>
+                <p className="copy mt-3">{t("description")}</p>
+              </div>
+              <Link href="/collection" className="compare-link label">
+                {t("all")}
+                <ArrowRight size={19} className="rtl:rotate-180" />
+              </Link>
             </div>
-            <ButtonLink href="/collection">{t("all")}</ButtonLink>
-          </div>
+          </Reveal>
           <Catalog />
         </Section>
       </Container>
-      <div className="bg-deep">
-        <Container className="grid md:grid-cols-2 items-center gap-[7vw]">
-          <div className="relative min-h-72 h-full">
-            <Image
-              src="/images/craft.webp"
-              fill
-              sizes="(max-width:768px) 100vw, 50vw"
-              alt=""
-              className="object-cover object-[76%_center]"
-            />
-          </div>
-          <Section>
-            <Reveal>
-              <Badge>{t("heritage")}</Badge>
-              <Typography className="my-6">{t("story")}</Typography>
-              <p className="copy mb-9">{t("detail")}</p>
-              <ButtonLink href="/about">{t("about")}</ButtonLink>
-            </Reveal>
-          </Section>
-        </Container>
-      </div>
+      <section className="leaf-story">
+        <div className="leaf-photo">
+          <Image
+            src="/images/tobacco/craft.webp"
+            fill
+            sizes="(max-width:767px) 100vw, 50vw"
+            alt=""
+            className="object-cover object-[77%_center]"
+          />
+        </div>
+        <div className="leaf-copy">
+          <Reveal>
+            <Badge>{t("heritage")}</Badge>
+            <Typography className="my-5">{t("story")}</Typography>
+            <p className="copy mb-9">{t("detail")}</p>
+            <ButtonLink href="/about">{t("about")}</ButtonLink>
+          </Reveal>
+        </div>
+      </section>
     </>
   );
 }

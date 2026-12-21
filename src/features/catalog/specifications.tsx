@@ -1,24 +1,31 @@
 import { useFormatter, useTranslations } from "next-intl";
-import type { Cigar } from "@/entities/cigar";
-export function Specifications({ item }: { item: Cigar }) {
+import type { Product } from "@/entities/product";
+
+export function useSpecifications() {
   const t = useTranslations("catalog"),
     fmt = useFormatter();
-  const values = {
-    format: t(`${item.id}.format`),
-    length: t("mm", { value: fmt.number(item.lengthMm) }),
-    gauge: fmt.number(item.ringGauge),
-    wrapper: t(`${item.id}.wrapper`),
-    profile: t(`${item.id}.profile`),
-  };
+  return [
+    { label: t("leaf"), value: (item: Product) => t(`${item.id}.leaf`) },
+    { label: t("cut"), value: (item: Product) => t(`${item.id}.cut`) },
+    {
+      label: t("weight"),
+      value: (item: Product) =>
+        t("grams", { value: fmt.number(item.weightGrams) }),
+    },
+    { label: t("pack"), value: (item: Product) => t(`${item.id}.pack`) },
+  ];
+}
+export function Specifications({ item }: { item: Product }) {
+  const specs = useSpecifications();
   return (
     <dl>
-      {(Object.keys(values) as (keyof typeof values)[]).map((key) => (
+      {specs.map(({ label, value }) => (
         <div
-          key={key}
-          className="flex gap-6 justify-between border-t border-line py-3 text-sm"
+          key={label}
+          className="flex justify-between gap-5 py-3 border-t border-line"
         >
-          <dt className="text-ivory/70 shrink-0">{t(key)}</dt>
-          <dd className="text-end">{values[key]}</dd>
+          <dt className="text-muted">{label}</dt>
+          <dd className="text-end">{value(item)}</dd>
         </div>
       ))}
     </dl>

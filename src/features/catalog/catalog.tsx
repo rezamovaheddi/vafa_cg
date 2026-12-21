@@ -1,80 +1,58 @@
-"use client";
-import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useFormatter } from "next-intl";
 import Image from "next/image";
-import { Plus } from "lucide-react";
-import { Card, Typography, Badge } from "@/shared/ui";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "@/config/routing";
+import { Card, Typography } from "@/shared/ui";
 import { Reveal } from "@/shared/components/reveal";
-import { Modal } from "@/shared/ui/dialog";
-import { cigars } from "./data";
-import { Specifications } from "./specifications";
-import type { Cigar } from "@/entities/cigar";
-export function Catalog() {
-  const t = useTranslations("catalog");
-  const [selected, select] = useState<Cigar | null>(null);
+import { SaveProduct } from "@/features/saved/favourites";
+import { products, productPath } from "./data";
+import type { ProductId } from "@/entities/product";
+
+export function Catalog({ exclude }: { exclude?: ProductId }) {
+  const t = useTranslations("catalog"),
+    fmt = useFormatter();
   return (
-    <>
-      <div className="grid gap-10 sm:grid-cols-3 sm:gap-5 lg:gap-8">
-        {cigars.map((item, i) => (
+    <div className="catalog-grid">
+      {products
+        .filter((item) => item.id !== exclude)
+        .map((item, i) => (
           <Reveal key={item.id} delay={i * 0.08}>
-            <Card>
-              <div className="product-photo">
-                <Image
-                  src={item.image}
-                  alt=""
-                  width={480}
-                  height={1024}
-                  sizes="(max-width:640px) 90vw, 30vw"
-                />
-              </div>
-              <div className="flex justify-between items-center py-5 border-b border-line">
-                <div>
-                  <Badge>{t(`${item.id}.format`)}</Badge>
-                  <Typography as="h3" className="mt-1">
-                    {t(`${item.id}.name`)}
-                  </Typography>
+            <Card className="product-card">
+              <Link className="product-link" href={productPath(item.id)}>
+                <div className="product-photo">
+                  <Image
+                    src={item.image}
+                    alt={t("image", { name: t(`${item.id}.name`) })}
+                    width={696}
+                    height={696}
+                    sizes="(max-width:640px) 90vw, 30vw"
+                  />
+                  {item.sample && <span className="sample">{t("sample")}</span>}
                 </div>
-                <button
-                  type="button"
-                  className="icon-button after:absolute after:inset-0"
-                  aria-label={`${t("details")} — ${t(`${item.id}.name`)}`}
-                  aria-haspopup="dialog"
-                  onClick={() => select(item)}
-                >
-                  <Plus />
-                </button>
-              </div>
+                <div className="product-info">
+                  <div className="flex items-center justify-between gap-3">
+                    <Typography as="h3">{t(`${item.id}.name`)}</Typography>
+                    <span className="text-sm text-muted">
+                      {t("grams", { value: fmt.number(item.weightGrams) })}
+                    </span>
+                  </div>
+                  <p className="text-muted mt-2 text-sm">
+                    {t(`${item.id}.leaf`)} · {t(`${item.id}.cut`)}
+                  </p>
+                  <span className="details-link label">
+                    {t("details")}
+                    <ArrowUpRight
+                      className="rtl:-scale-x-100"
+                      size={20}
+                      strokeWidth={1.5}
+                    />
+                  </span>
+                </div>
+              </Link>
+              <SaveProduct id={item.id} />
             </Card>
           </Reveal>
         ))}
-      </div>
-      <Modal
-        label={selected ? t(`${selected.id}.name`) : t("details")}
-        open={!!selected}
-        onClose={() => select(null)}
-        closeLabel={t("close")}
-      >
-        {selected && (
-          <div className="grid sm:grid-cols-[32%_1fr]">
-            <div className="product-photo h-48! sm:h-full!">
-              <Image
-                src={selected.image}
-                width={480}
-                height={1024}
-                sizes="260px"
-                alt=""
-              />
-            </div>
-            <div className="p-6 sm:p-10">
-              <Typography className="pe-8">
-                {t(`${selected.id}.name`)}
-              </Typography>
-              <p className="copy my-6">{t(`${selected.id}.detail`)}</p>
-              <Specifications item={selected} />
-            </div>
-          </div>
-        )}
-      </Modal>
-    </>
+    </div>
   );
 }

@@ -2,11 +2,12 @@
 @import "./tokens.css";
 @import "./navigation.css";
 @import "./hero.css";
+@import "./products.css";
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--header);
+    scroll-padding-top: calc(var(--header) + 1rem);
     background: var(--color-ink);
     color: var(--color-ivory);
     color-scheme: dark;
@@ -123,29 +124,6 @@ h3.display {
   color: var(--color-ink);
   background: var(--color-gold);
   border-color: var(--color-gold);
-}
-.product-photo {
-  position: relative;
-  background: radial-gradient(ellipse at center, #1c110b, #100905);
-  overflow: hidden;
-  height: clamp(21rem, 36vw, 37rem);
-}
-.product-photo img {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  object-fit: contain;
-  width: auto;
-  height: 89%;
-  max-width: 100%;
-  mask-image:
-    linear-gradient(to right, transparent, #000 25% 75%, transparent),
-    linear-gradient(to bottom, transparent, #000 2% 98%, transparent);
-  mask-composite: intersect;
-  transition: transform var(--slow) var(--ease-brand);
-}
-.group:hover .product-photo img {
-  transform: scale(1.055);
 }
 dialog {
   margin: auto;

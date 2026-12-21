@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { Smoke } from "./smoke";
 import { useRef, useState } from "react";
 import { useLocale, useTranslations, useFormatter } from "next-intl";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -18,7 +19,7 @@ import { ease, reveal } from "@/shared/constants/motion";
 const slides = [
   { photo: "signature", action: "explore", href: pages.catalog },
   {
-    photo: "humidor",
+    photo: "collection",
     title: "collection",
     subtitle: "collectionKicker",
     action: "collectionLink",
@@ -69,7 +70,7 @@ export function Hero() {
             transition={{ duration: reduce ? 0 : 0.75, ease }}
           >
             <Image
-              src={`/images/${slide.photo}.webp`}
+              src={`/images/tobacco/${slide.photo}.webp`}
               alt=""
               fill
               sizes="(orientation: portrait) 112vh, 100vw"
@@ -78,6 +79,7 @@ export function Hero() {
             />
           </m.div>
         </AnimatePresence>
+        <Smoke />
       </m.div>
       <Container className="hero-stage">
         <div className="hero-copy" key={slide.photo} aria-live="polite">
@@ -122,7 +124,7 @@ export function Hero() {
           </span>
           <span aria-hidden>{number(slides.length)}</span>
         </div>
-        <a className="scroll-cue label" href="#introduction">
+        <a className="scroll-cue label" href="#catalog">
           {t("scroll")}
           <span />
         </a>

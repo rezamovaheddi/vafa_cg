@@ -6,16 +6,17 @@
   },
   "metadata": {
     "home": "Vafa Cigar | وفا سیگار",
-    "homeDescription": "Explore Vafa Cigar through its signature collection, the craft of rolling and the story behind the V monogram.",
-    "collection": "The Collection | Vafa Cigar",
-    "collectionDescription": "Compare the wrappers, dimensions and tasting notes of the three Vafa Cigar editions.",
+    "homeDescription": "Browse Vafa’s loose tobacco and compare leaf varieties, cuts and pack sizes.",
+    "collection": "Compare tobacco | Vafa Cigar",
+    "collectionDescription": "See the leaf, cut and pack size of Ivory, Onyx and Garnet side by side.",
     "about": "About the House | Vafa Cigar",
-    "aboutDescription": "Discover the origins, visual identity and design philosophy of Vafa Cigar, and contact the house."
+    "aboutDescription": "The story behind Vafa’s name, monogram and tobacco tins.",
+    "product": "{name} tobacco | Vafa Cigar"
   },
   "nav": {
     "home": "Home",
-    "catalog": "Catalog",
-    "collection": "Collection",
+    "catalog": "Products",
+    "collection": "Compare",
     "about": "About",
     "menu": "Menu",
     "close": "Close",
@@ -29,84 +30,93 @@
   },
   "hero": {
     "region": "Highlights",
-    "explore": "Explore catalog",
-    "collection": "The Collection",
-    "collectionLink": "View collection",
-    "craft": "Our Heritage",
-    "craftLink": "About the house",
-    "collectionKicker": "Three expressions",
-    "craftKicker": "The art of hand rolling",
+    "explore": "View products",
+    "collection": "The Range",
+    "collectionLink": "Compare products",
+    "craft": "The Leaf",
+    "craftLink": "About Vafa",
+    "collectionKicker": "Ivory, Onyx and Garnet",
+    "craftKicker": "From leaf selection to the tin",
     "scroll": "Scroll",
     "previous": "Previous slide",
     "next": "Next slide",
     "position": "Slide {current} of {total}"
   },
   "home": {
-    "intro": "The house of Vafa",
-    "title": "A signature in every leaf",
-    "description": "Look closely at a Vafa cigar and the first thing you see is the gold V. Just beneath it, a fine spiral seam traces the movement of the hands that rolled the leaf.",
-    "catalog": "The Catalog",
-    "label": "Signature series",
-    "all": "View collection",
-    "heritage": "Our heritage",
-    "story": "The roller’s touch",
-    "detail": "A roller follows the veins of each leaf, feeling for changes in thickness with the fingertips. That quiet judgment shapes the final curve of the cap and the line of the wrapper.",
-    "about": "Discover our story"
+    "title": "Vafa Tobacco",
+    "description": "The tin colour tells you the cut. Ivory holds the finest ribbons, black the medium cut and burgundy the broadest pieces.",
+    "all": "Compare products",
+    "heritage": "About Vafa",
+    "story": "Held to the light",
+    "detail": "Hold a tobacco leaf up to the light and its veins stand out against the thinner patches. Those differences in thickness help a grower sort the leaves.",
+    "about": "More about Vafa"
   },
   "catalog": {
-    "length": "Length",
-    "gauge": "Ring gauge",
-    "wrapper": "Wrapper",
-    "profile": "Tasting notes",
-    "format": "Format",
-    "mm": "{value} mm",
+    "leaf": "Leaf",
+    "cut": "Cut",
+    "weight": "Net weight",
+    "pack": "Packaging",
+    "grams": "{value} g",
     "details": "View details",
-    "edition": "Edition {number}",
-    "close": "Close details",
+    "sample": "Sample",
+    "back": "All products",
+    "other": "Other blends",
+    "title": "{name} tobacco",
+    "image": "Vafa {name} tobacco tin",
+    "sampleNote": "This image and these specifications are illustrative. Pricing and availability have yet to be confirmed.",
     "ivory": {
       "name": "Ivory",
-      "format": "Robusto",
-      "wrapper": "Connecticut Shade",
-      "profile": "Cedar, almond and cream",
-      "detail": "A short, broad shape wrapped in a pale leaf. Soft almond gives way to dry cedar, with a creamy finish."
+      "leaf": "Virginia",
+      "cut": "Fine cut",
+      "pack": "Ivory metal tin",
+      "detail": "Light Virginia leaf gives Ivory its golden colour. It has the narrowest ribbons of the three blends."
     },
     "onyx": {
       "name": "Onyx",
-      "format": "Toro",
-      "wrapper": "Habano",
-      "profile": "Cocoa, leather and black pepper",
-      "detail": "A copper-brown leaf with pronounced veins. Dry cocoa and leather sit beneath a fine layer of black pepper."
+      "leaf": "Virginia and Burley",
+      "cut": "Medium cut",
+      "pack": "Black metal tin",
+      "detail": "Pale Virginia ribbons sit alongside darker strands of Burley. The cut falls between Ivory and Garnet."
     },
     "garnet": {
       "name": "Garnet",
-      "format": "Churchill",
-      "wrapper": "Maduro",
-      "profile": "Dark cherry, walnut and coffee",
-      "detail": "A long, slender silhouette with a deep mahogany wrapper. Dark cherry warms into roasted walnut and coffee."
+      "leaf": "Burley",
+      "cut": "Coarse cut",
+      "pack": "Burgundy metal tin",
+      "detail": "Garnet has the darkest leaves and widest cut. On the larger pieces of Burley you can still see the veins."
     }
   },
   "collection": {
-    "title": "The Collection",
-    "eyebrow": "Signature series",
-    "description": "From the pale wrapper of Ivory to the deep mahogany of Garnet, explore three interpretations of the Vafa signature.",
-    "image": "Cigars with gilded V bands in a cedar humidor"
+    "sampleNote": "These images and specifications are illustrative. Prices and availability have yet to be confirmed.",
+    "title": "Compare blends",
+    "eyebrow": "Vafa Tobacco",
+    "description": "Compare leaf varieties, cuts and tin sizes side by side."
   },
   "about": {
     "title": "About Vafa",
-    "eyebrow": "The house",
-    "history": "Our beginnings",
-    "historyText": "Vafa began with a small notebook. Its pages held drawings of cigar bands alongside observations on the colour, grain and feel of tobacco leaves. Those early studies became the starting point for our first three editions.",
-    "identity": "The mark of Vafa",
-    "identityText": "In Persian, Vafa means faithfulness. The letter V sits between two branches on every band. A change of colour from ivory to black to garnet identifies the edition.",
-    "design": "A study in proportion",
-    "designText": "The width of the band follows the ring gauge. Fine lines of gold frame the surface of the leaf, leaving the natural veins and colour in view.",
-    "contact": "Contact the house",
-    "contactText": "For editorial enquiries and questions about the catalog, write to us.",
-    "image": "A roller shaping a tobacco leaf by hand",
-    "band": "The V monogram embossed in gold on a black band"
+    "eyebrow": "Vafa Cigar",
+    "history": "The first decision",
+    "historyText": "When we started sketching the tins, we picked the colours first. We wanted each blend to be easy to spot on a shelf, even from across the room.",
+    "identity": "The Vafa mark",
+    "identityText": "Vafa means faithfulness in Persian. The initial V sits between two branches on the lid. That gold stamp stays the same across all three tins.",
+    "design": "The colours",
+    "designText": "We chose ivory for the light, finely cut Virginia. Black marks the medium cut of Onyx, and burgundy the darker, broad leaves of Garnet.",
+    "contact": "Contact us",
+    "contactText": "Email us with questions about the Vafa range.",
+    "image": "Inspecting a tobacco leaf in daylight",
+    "band": "A raised gold V on a black tobacco tin"
   },
   "footer": {
     "copyright": "© {year} Vafa Cigar",
     "notice": "For adults only. Tobacco use is harmful to health."
+  },
+  "saved": {
+    "title": "Favourites",
+    "add": "Save {name}",
+    "remove": "Remove {name} from favourites",
+    "save": "Add to favourites",
+    "saved": "Saved",
+    "empty": "No saved products yet.",
+    "hint": "Tap the heart on a product to save it here."
   }
 }

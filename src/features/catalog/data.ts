@@ -1,6 +1,24 @@
-import type { Cigar } from "@/entities/cigar";
-export const cigars: readonly Cigar[] = [
-  { id: "ivory", lengthMm: 127, ringGauge: 50, image: "/images/ivory.webp" },
-  { id: "onyx", lengthMm: 152, ringGauge: 52, image: "/images/onyx.webp" },
-  { id: "garnet", lengthMm: 178, ringGauge: 47, image: "/images/garnet.webp" },
+import type { Product, ProductId } from "@/entities/product";
+
+export const products: readonly Product[] = [
+  {
+    id: "ivory",
+    image: "/images/tobacco/ivory.webp",
+    weightGrams: 50,
+    sample: true,
+  },
+  {
+    id: "onyx",
+    image: "/images/tobacco/onyx.webp",
+    weightGrams: 50,
+    sample: true,
+  },
+  {
+    id: "garnet",
+    image: "/images/tobacco/garnet.webp",
+    weightGrams: 50,
+    sample: true,
+  },
 ];
+
+export const productPath = (id: ProductId) => `/products/${id}`;

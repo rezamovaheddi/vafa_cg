@@ -20,7 +20,7 @@ export default async function About({ params }: PageProps) {
         </Typography>
         <div className="relative h-[52svh] min-h-72">
           <Image
-            src="/images/craft.webp"
+            src="/images/tobacco/craft.webp"
             alt={t("image")}
             fill
             sizes="90vw"
@@ -41,7 +41,7 @@ export default async function About({ params }: PageProps) {
           </div>
           <div className="relative aspect-[4/5]">
             <Image
-              src="/images/signature.webp"
+              src="/images/tobacco/signature.webp"
               fill
               alt={t("band")}
               sizes="(max-width:768px) 90vw, 42vw"
