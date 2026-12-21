@@ -1,0 +1,82 @@
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--header);
+  z-index: var(--z-header);
+  transition:
+    background-color var(--normal),
+    height var(--normal),
+    border-color var(--normal);
+  border-bottom: 1px solid transparent;
+}
+.site-header[data-solid="true"] {
+  background: var(--color-ink);
+  height: min(5rem, var(--header));
+  border-color: var(--color-line);
+}
+.brand {
+  font-family: var(--cormorant), serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  font-size: clamp(1.15rem, 1.5vw, 1.65rem);
+  white-space: nowrap;
+}
+.desktop-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.desktop-nav a {
+  position: relative;
+  padding: 1rem 0;
+}
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 5px;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transition: transform var(--normal) var(--ease-brand);
+}
+.desktop-nav a:is(:hover, [aria-current])::after {
+  transform: scaleX(1);
+}
+nav [aria-current],
+.language:hover {
+  color: var(--color-gold);
+}
+.language svg {
+  color: var(--color-gold);
+}
+.skip {
+  position: fixed;
+  inset-block-start: -10rem;
+  inset-inline-start: 1rem;
+  z-index: var(--z-skip);
+  background: var(--color-ink);
+  padding: 1rem;
+}
+.skip:focus {
+  inset-block-start: 1rem;
+}
+.mobile-nav a {
+  font-family: var(--heading-font);
+  font-size: var(--sub-title);
+  padding-block: 1rem;
+  border-bottom: var(--border);
+}
+@media (max-width: 59rem) and (min-width: 48rem), (max-width: 23rem) {
+  .site-header .brand span {
+    display: none;
+  }
+}
+.site-header .menu-toggle {
+  border: 0;
+  width: 2.3rem;
+}
+.site-header .menu-toggle svg {
+  width: 1.6rem;
+}

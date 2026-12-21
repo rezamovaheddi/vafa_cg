@@ -1,0 +1,112 @@
+{
+  "brand": {
+    "name": "Vafa Cigar",
+    "latin": "VAFA CIGAR",
+    "persian": "وفا سیگار"
+  },
+  "metadata": {
+    "home": "Vafa Cigar | وفا سیگار",
+    "homeDescription": "Explore Vafa Cigar through its signature collection, the craft of rolling and the story behind the V monogram.",
+    "collection": "The Collection | Vafa Cigar",
+    "collectionDescription": "Compare the wrappers, dimensions and tasting notes of the three Vafa Cigar editions.",
+    "about": "About the House | Vafa Cigar",
+    "aboutDescription": "Discover the origins, visual identity and design philosophy of Vafa Cigar, and contact the house."
+  },
+  "nav": {
+    "home": "Home",
+    "catalog": "Catalog",
+    "collection": "Collection",
+    "about": "About",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "fa": "فارسی",
+    "en": "English",
+    "active": "EN",
+    "skip": "Skip to content",
+    "back": "Back to top",
+    "footer": "Footer navigation"
+  },
+  "hero": {
+    "region": "Highlights",
+    "explore": "Explore catalog",
+    "collection": "The Collection",
+    "collectionLink": "View collection",
+    "craft": "Our Heritage",
+    "craftLink": "About the house",
+    "collectionKicker": "Three expressions",
+    "craftKicker": "The art of hand rolling",
+    "scroll": "Scroll",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "position": "Slide {current} of {total}"
+  },
+  "home": {
+    "intro": "The house of Vafa",
+    "title": "A signature in every leaf",
+    "description": "Look closely at a Vafa cigar and the first thing you see is the gold V. Just beneath it, a fine spiral seam traces the movement of the hands that rolled the leaf.",
+    "catalog": "The Catalog",
+    "label": "Signature series",
+    "all": "View collection",
+    "heritage": "Our heritage",
+    "story": "The roller’s touch",
+    "detail": "A roller follows the veins of each leaf, feeling for changes in thickness with the fingertips. That quiet judgment shapes the final curve of the cap and the line of the wrapper.",
+    "about": "Discover our story"
+  },
+  "catalog": {
+    "length": "Length",
+    "gauge": "Ring gauge",
+    "wrapper": "Wrapper",
+    "profile": "Tasting notes",
+    "format": "Format",
+    "mm": "{value} mm",
+    "details": "View details",
+    "edition": "Edition {number}",
+    "close": "Close details",
+    "ivory": {
+      "name": "Ivory",
+      "format": "Robusto",
+      "wrapper": "Connecticut Shade",
+      "profile": "Cedar, almond and cream",
+      "detail": "A short, broad shape wrapped in a pale leaf. Soft almond gives way to dry cedar, with a creamy finish."
+    },
+    "onyx": {
+      "name": "Onyx",
+      "format": "Toro",
+      "wrapper": "Habano",
+      "profile": "Cocoa, leather and black pepper",
+      "detail": "A copper-brown leaf with pronounced veins. Dry cocoa and leather sit beneath a fine layer of black pepper."
+    },
+    "garnet": {
+      "name": "Garnet",
+      "format": "Churchill",
+      "wrapper": "Maduro",
+      "profile": "Dark cherry, walnut and coffee",
+      "detail": "A long, slender silhouette with a deep mahogany wrapper. Dark cherry warms into roasted walnut and coffee."
+    }
+  },
+  "collection": {
+    "title": "The Collection",
+    "eyebrow": "Signature series",
+    "description": "From the pale wrapper of Ivory to the deep mahogany of Garnet, explore three interpretations of the Vafa signature.",
+    "image": "Cigars with gilded V bands in a cedar humidor"
+  },
+  "about": {
+    "title": "About Vafa",
+    "eyebrow": "The house",
+    "history": "Our beginnings",
+    "historyText": "Vafa began with a small notebook. Its pages held drawings of cigar bands alongside observations on the colour, grain and feel of tobacco leaves. Those early studies became the starting point for our first three editions.",
+    "identity": "The mark of Vafa",
+    "identityText": "In Persian, Vafa means faithfulness. The letter V sits between two branches on every band. A change of colour from ivory to black to garnet identifies the edition.",
+    "design": "A study in proportion",
+    "designText": "The width of the band follows the ring gauge. Fine lines of gold frame the surface of the leaf, leaving the natural veins and colour in view.",
+    "contact": "Contact the house",
+    "contactText": "For editorial enquiries and questions about the catalog, write to us.",
+    "image": "A roller shaping a tobacco leaf by hand",
+    "band": "The V monogram embossed in gold on a black band"
+  },
+  "footer": {
+    "copyright": "© {year} Vafa Cigar",
+    "notice": "For adults only. Tobacco use is harmful to health."
+  }
+}

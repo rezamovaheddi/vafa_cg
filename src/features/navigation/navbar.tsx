@@ -1,0 +1,89 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Menu } from "lucide-react";
+import { Link, usePathname } from "@/config/routing";
+import { Container, IconButton } from "@/shared/ui";
+import { Drawer } from "@/shared/ui/dialog";
+import { pages, type Page } from "@/shared/constants/brand";
+import { useScrolled } from "@/shared/hooks/use-scrolled";
+import { LanguageSwitcher } from "../localization/language-switcher";
+import { Brand } from "./brand";
+
+export function Navbar() {
+  const t = useTranslations("nav"),
+    path = usePathname(),
+    scrolled = useScrolled();
+  const [open, setOpen] = useState(false);
+  const [catalog, setCatalog] = useState(false);
+  useEffect(() => {
+    const section = document.getElementById("catalog");
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setCatalog(entry.isIntersecting),
+      { rootMargin: "-20% 0px -45%" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [path]);
+  const links = (Object.keys(pages) as Page[]).map((key) => {
+    const active =
+      path === "/" && catalog ? key === "catalog" : pages[key] === path;
+    return (
+      <Link
+        key={key}
+        href={pages[key]}
+        aria-current={active ? "location" : undefined}
+        onClick={() => setOpen(false)}
+      >
+        {t(key)}
+      </Link>
+    );
+  });
+  return (
+    <>
+      <a href="#main" className="skip">
+        {t("skip")}
+      </a>
+      <header className="site-header" data-solid={scrolled || path !== "/"}>
+        <Container className="flex items-center justify-between h-full">
+          <Brand />
+          <nav
+            aria-label={t("menu")}
+            className="desktop-nav label hidden md:flex gap-[3vw]"
+          >
+            {links}
+          </nav>
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher />
+            <IconButton
+              aria-label={t("menu")}
+              aria-expanded={open}
+              aria-haspopup="dialog"
+              className="menu-toggle md:hidden!"
+              onClick={() => setOpen(true)}
+            >
+              <Menu strokeWidth={1.4} />
+            </IconButton>
+          </div>
+        </Container>
+      </header>
+      <Drawer
+        label={t("menu")}
+        closeLabel={t("close")}
+        open={open}
+        onClose={() => setOpen(false)}
+      >
+        <div className="p-7">
+          <Brand onClick={() => setOpen(false)} />
+          <nav
+            className="mobile-nav flex flex-col mt-14"
+            aria-label={t("menu")}
+          >
+            {links}
+          </nav>
+        </div>
+      </Drawer>
+    </>
+  );
+}

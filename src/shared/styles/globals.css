@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./navigation.css";
+@import "./hero.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header);
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    color-scheme: dark;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--body-font);
+    background: var(--color-night) url("/textures/grain.svg");
+    font-size: var(--text-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-deep);
+  }
+  button,
+  a {
+    cursor: pointer;
+    transition:
+      color var(--fast),
+      background var(--fast),
+      border-color var(--fast);
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  a:hover {
+    color: var(--color-gold);
+  }
+  :focus-visible,
+  .language:focus-within {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 5px;
+  }
+  main:focus {
+    outline: none;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+}
+.shell {
+  width: min(calc(100% - var(--gutter) * 2), var(--max));
+  margin-inline: auto;
+}
+.section {
+  padding-block: var(--section-space);
+}
+.inner-page {
+  padding-top: var(--header);
+}
+.display {
+  font-family: var(--heading-font);
+  font-weight: 400;
+  font-size: var(--title);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1.display {
+  font-size: var(--page-title);
+}
+h3.display {
+  font-size: var(--sub-title);
+}
+:lang(fa).display {
+  font-weight: 450;
+  line-height: 1.45;
+}
+.label {
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.copy {
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.15vw, 1.16rem);
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+.button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: var(--border);
+  color: var(--color-gold);
+}
+.button {
+  gap: 1.6rem;
+  min-height: 3.5rem;
+  padding: 0.8rem 1.8rem;
+  border-color: var(--color-gold);
+}
+.icon-button {
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  border-color: color-mix(in srgb, var(--color-gold) 65%, transparent);
+}
+.icon-button svg {
+  stroke-width: 1.3;
+  width: 1.3rem;
+}
+.button:hover,
+.icon-button:hover,
+.group:has(.icon-button:hover) .icon-button {
+  color: var(--color-ink);
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+.product-photo {
+  position: relative;
+  background: radial-gradient(ellipse at center, #1c110b, #100905);
+  overflow: hidden;
+  height: clamp(21rem, 36vw, 37rem);
+}
+.product-photo img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  object-fit: contain;
+  width: auto;
+  height: 89%;
+  max-width: 100%;
+  mask-image:
+    linear-gradient(to right, transparent, #000 25% 75%, transparent),
+    linear-gradient(to bottom, transparent, #000 2% 98%, transparent);
+  mask-composite: intersect;
+  transition: transform var(--slow) var(--ease-brand);
+}
+.group:hover .product-photo img {
+  transform: scale(1.055);
+}
+dialog {
+  margin: auto;
+  box-shadow: var(--shadow-panel);
+  background: var(--color-deep);
+  color: inherit;
+  border: var(--border);
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #080401bd;
+}
+.modal {
+  width: min(90%, 49rem);
+}
+.drawer {
+  width: min(92%, 26rem);
+  height: 100dvh;
+  max-height: none;
+  margin-inline-end: 0;
+  --from: 100%;
+}
+[dir="rtl"] .drawer {
+  --from: -100%;
+}
+.drawer[open] {
+  animation: slide-in var(--normal) var(--ease-brand);
+}
+.modal[open],
+.page-enter,
+dialog[open]::backdrop {
+  animation: appear var(--normal) var(--ease-brand);
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(var(--from));
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-background,
+  .reveal,
+  .hero-copy > * {
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
