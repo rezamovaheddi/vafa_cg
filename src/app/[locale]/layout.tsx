@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { AgeGate } from "@/features/age/age-gate";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -25,6 +27,7 @@ export default async function Layout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const denied = (await cookies()).get("vafa_age")?.value === "no";
   return (
     <html
       data-scroll-behavior="smooth"
@@ -34,13 +37,17 @@ export default async function Layout({
     >
       <body id="top">
         <NextIntlClientProvider>
-          <MotionProvider>
-            <Navbar />
-            <main id="main" tabIndex={-1}>
-              {children}
-            </main>
-            <Footer />
-          </MotionProvider>
+          <AgeGate denied={denied}>
+            {!denied && (
+              <MotionProvider>
+                <Navbar />
+                <main id="main" tabIndex={-1}>
+                  {children}
+                </main>
+                <Footer />
+              </MotionProvider>
+            )}
+          </AgeGate>
         </NextIntlClientProvider>
         <noscript>
           <style>

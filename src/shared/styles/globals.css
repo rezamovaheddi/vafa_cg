@@ -194,3 +194,54 @@ dialog[open]::backdrop {
   border-radius: 1.5rem;
   overflow: hidden;
 }
+
+.age-screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background:
+    linear-gradient(110deg, #150c09b8, #382214a3),
+    url("/images/tobacco/signature.webp") center / cover;
+}
+.age-glass {
+  width: min(100%, 32rem);
+  padding: clamp(2rem, 6vw, 4rem) 1.4rem;
+  text-align: center;
+  border-radius: 1.75rem;
+  color: var(--color-paper);
+  background: linear-gradient(120deg, #fff3d922, #ffebd30d);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.age-glass h1 {
+  font-family: var(--heading-font);
+  font-weight: 650;
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  line-height: 1.55;
+  outline: none;
+}
+.age-options {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+.age-options button {
+  min-width: 6rem;
+  min-height: 2.9rem;
+  border-radius: 2rem;
+  color: var(--color-paper);
+  background: #fff8ea21;
+  font-weight: 650;
+}
+.age-options button:first-child {
+  background: var(--color-honey);
+  color: var(--color-deep);
+}
+.age-options button:hover {
+  filter: brightness(1.16);
+}
+.age-options button:focus-visible {
+  outline-color: var(--color-honey);
+}

@@ -3,7 +3,10 @@ import en from "../src/messages/en.json";
 import fa from "../src/messages/fa.json";
 
 const errors = new WeakMap<object, string[]>();
-test.beforeEach(({ page }) => {
+test.beforeEach(async ({ page }) => {
+  await page.context().addInitScript(() => {
+    localStorage.setItem("vafa_age", "yes");
+  });
   const issues: string[] = [];
   errors.set(page, issues);
   page.on("pageerror", (error) => issues.push(error.message));

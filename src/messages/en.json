@@ -165,5 +165,11 @@
     "mix": "Leaf blend",
     "search": "Search products…",
     "cutGuide": "A guide to cuts"
+  },
+  "age": {
+    "question": "Are you over 18?",
+    "yes": "Yes",
+    "no": "No",
+    "denied": "Sorry, you cannot visit this site."
   }
 }
