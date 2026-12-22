@@ -1,5 +1,5 @@
 import { AddToCart } from "@/features/cart/actions";
-import { DetailSections } from "@/features/catalog/detail-sections";
+import { phone } from "@/shared/constants/brand";
 import { RecordVisit } from "@/features/home/recent";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props) {
     locale,
     productPath(item.id),
     t("metadata.product", { name: t(`catalog.${item.id}.name`) }),
-    t(`catalog.${item.id}.detail`),
+    t(`catalog.${item.id}.pack`),
     item.image,
   );
 }
@@ -44,60 +44,50 @@ export default async function ProductPage({ params }: Props) {
   const t = await getTranslations("catalog");
   const home = await getTranslations("home");
   const name = t(`${item.id}.name`);
-  const shop = await getTranslations("shop");
-  const more = await getTranslations();
-  const sections = [
-    { id: "overview", title: shop("overview"), body: t(`${item.id}.detail`) },
-    {
-      id: "design",
-      title: shop("packaging"),
-      body: t(`${item.id}.pack`) + ". " + more("about.identityText"),
-    },
-    {
-      id: "cut",
-      title: shop("cutGuide"),
-      body: products
-        .map((p) => t(`${p.id}.name`) + " · " + t(`${p.id}.cut`))
-        .join(" / "),
-    },
-    {
-      id: "notice",
-      title: shop("notice"),
-      body: more("footer.notice") + " " + t("sampleNote"),
-    },
-  ];
+  const related = products.filter(
+    (p) => p.id !== item.id && p.category === item.category,
+  );
+  const suggestions = related.length
+    ? related
+    : products.filter((p) => p.category === "filters");
   return (
     <Container className="inner-page shop-page product-page">
       <RecordVisit id={item.id} />
       <Breadcrumbs product current={name} />
       <article className="product-detail">
-        <Zoom item={item} />
+        <Zoom key={item.id} item={item} />
         <div className="detail-panel">
-          <Badge>{t(`${item.id}.cut`)}</Badge>
+          <Badge>{t(`categories.${item.category}`)}</Badge>
           <Typography as="h1">{t("title", { name })}</Typography>
-          <p className="copy">{t(`${item.id}.leaf`)}</p>
-          {item.sample && <p className="sample-note">{t("sampleNote")}</p>}
+          <p className="sample-note">
+            {t("sampleNote")}{" "}
+            <a href={`tel:${phone}`} dir="ltr">
+              {phone}
+            </a>
+          </p>
           <Specifications item={item} />
           <div className="detail-actions">
             <AddToCart item={item} />
             <SaveProduct id={item.id} />
-            <Link
-              className="icon-button"
-              aria-label={home("all")}
-              title={home("all")}
-              href={pages.collection}
-            >
-              <ArrowLeftRight />
-            </Link>
+            {item.gallery && (
+              <Link
+                className="icon-button"
+                aria-label={home("all")}
+                title={home("all")}
+                href={pages.collection}
+              >
+                <ArrowLeftRight />
+              </Link>
+            )}
           </div>
         </div>
       </article>
-      <DetailSections sections={sections} />
+
       <Section>
         <div className="store-title">
           <Typography>{t("other")}</Typography>
         </div>
-        <ProductGrid items={products.filter((p) => p.id !== item.id)} />
+        <ProductGrid items={suggestions} />
       </Section>
     </Container>
   );

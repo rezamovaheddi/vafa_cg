@@ -13,7 +13,7 @@ function normalize(text: string) {
     .toLowerCase()
     .replaceAll("ي", "ی")
     .replaceAll("ك", "ک")
-    .replace(/[\s\u200c]/g, "");
+    .replace(/[\s\u200c\u064b-\u065f]/g, "");
 }
 
 export function ProductSearch() {
@@ -27,9 +27,9 @@ export function ProductSearch() {
     if (open) input.current?.focus();
   }, [open]);
   const term = normalize(query);
-  const results = products.filter(({ id }) =>
-    [id, t(`${id}.name`), t(`${id}.leaf`), t(`${id}.cut`)].some((value) =>
-      normalize(value).includes(term),
+  const results = products.filter(({ id, category }) =>
+    [id, t(`${id}.name`), t(`categories.${category}`), t(`${id}.pack`)].some(
+      (value) => normalize(value).includes(term),
     ),
   );
   const close = () => {
@@ -69,7 +69,7 @@ export function ProductSearch() {
           />
           {results.length ? (
             <ul>
-              {results.map(({ id, image }) => (
+              {results.map(({ id, image, category }) => (
                 <li key={id}>
                   <Link
                     href={productPath(id)}
@@ -86,7 +86,7 @@ export function ProductSearch() {
                     <span className="grow">
                       {t(`${id}.name`)}
                       <small className="block text-muted">
-                        {t(`${id}.leaf`)} · {t(`${id}.cut`)}
+                        {t(`categories.${category}`)} · {t(`${id}.pack`)}
                       </small>
                     </span>
                     <ArrowUpRight size={18} className="rtl:-scale-x-100" />

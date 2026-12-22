@@ -2,7 +2,7 @@
 import { AddToCart } from "@/features/cart/actions";
 import { useState } from "react";
 import Image from "next/image";
-import { Eye, Plus } from "lucide-react";
+import { Eye } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ButtonLink, Typography } from "@/shared/ui";
 import { Modal } from "@/shared/ui/dialog";
@@ -11,13 +11,7 @@ import type { Product } from "@/entities/product";
 import { Specifications } from "./specifications";
 import { productPath } from "./data";
 
-export function QuickView({
-  item,
-  hotspot = false,
-}: {
-  item: Product;
-  hotspot?: boolean;
-}) {
+export function QuickView({ item }: { item: Product }) {
   const t = useTranslations("catalog");
   const nav = useTranslations("nav");
   const [open, setOpen] = useState(false);
@@ -27,23 +21,14 @@ export function QuickView({
     <>
       <button
         type="button"
-        className={hotspot ? "hotspot" : "quick-view"}
+        className="quick-view"
         aria-label={t("quickLabel", { name })}
-        title={hotspot ? undefined : t("quick")}
+        title={t("quick")}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        {hotspot ? (
-          <>
-            <Plus size={19} />
-            {name}
-          </>
-        ) : (
-          <>
-            <Eye size={18} />
-            <span>{t("quick")}</span>
-          </>
-        )}
+        <Eye size={18} />
+        <span>{t("quick")}</span>
       </button>
       <Modal
         open={open}
@@ -62,7 +47,7 @@ export function QuickView({
           <div>
             <Typography className="mb-5">{name}</Typography>
             <Specifications item={item} />
-            {item.sample && <p className="sample-note">{t("sampleNote")}</p>}
+            <p className="sample-note">{t("sampleNote")}</p>
             <AddToCart item={item} onAdd={close} />
             <div className="flex items-center gap-3 mt-5">
               <ButtonLink href={productPath(item.id)} onClick={close}>

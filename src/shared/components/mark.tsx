@@ -24,23 +24,3 @@ export function Mark({ className = "" }: { className?: string }) {
     </svg>
   );
 }
-export function Flourish() {
-  return (
-    <svg
-      aria-hidden
-      width="62"
-      height="32"
-      viewBox="0 0 62 32"
-      fill="currentColor"
-    >
-      <path d="M31 28C28 19 24 12 31 1c7 11 3 18 0 27" />
-      {[false, true].map((flip) => (
-        <path
-          key={String(flip)}
-          transform={flip ? "translate(62) scale(-1 1)" : undefined}
-          d="M29 28C20 22 17 19 15 9c9 2 12 10 14 19M28 29C15 29 9 27 3 20c9-1 16 3 25 9"
-        />
-      ))}
-    </svg>
-  );
-}

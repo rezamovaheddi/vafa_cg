@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/config/routing";
-import { products, productPath } from "../catalog/data";
+import { Money } from "@/features/cart/actions";
+import { featured, productPath } from "../catalog/data";
 import { useSpecifications } from "../catalog/specifications";
 import { ArrowUpRight } from "lucide-react";
 export function Comparison() {
@@ -15,7 +16,7 @@ export function Comparison() {
         <thead>
           <tr>
             <td />
-            {products.map((item) => (
+            {featured.map((item) => (
               <th key={item.id} scope="col">
                 <Link href={productPath(item.id)}>
                   <Image
@@ -38,16 +39,22 @@ export function Comparison() {
           {specs.map(({ label, value }) => (
             <tr key={label}>
               <th scope="row">{label}</th>
-              {products.map((item) => (
+              {featured.map((item) => (
                 <td key={item.id}>{value(item)}</td>
               ))}
             </tr>
           ))}
+          <tr>
+            <th scope="row">{t("price")}</th>
+            {featured.map((item) => (
+              <td key={item.id}>
+                <Money amount={item.priceToman} />
+              </td>
+            ))}
+          </tr>
         </tbody>
       </table>
-      {products.some((item) => item.sample) && (
-        <p className="sample-note">{collection("sampleNote")}</p>
-      )}
+      <p className="sample-note">{collection("sampleNote")}</p>
     </>
   );
 }

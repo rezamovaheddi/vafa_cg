@@ -1,16 +1,12 @@
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { Product } from "@/entities/product";
 
 export function useSpecifications() {
-  const t = useTranslations("catalog"),
-    fmt = useFormatter();
+  const t = useTranslations("catalog");
   return [
-    { label: t("leaf"), value: (item: Product) => t(`${item.id}.leaf`) },
-    { label: t("cut"), value: (item: Product) => t(`${item.id}.cut`) },
     {
-      label: t("weight"),
-      value: (item: Product) =>
-        t("grams", { value: fmt.number(item.weightGrams) }),
+      label: t("category"),
+      value: (item: Product) => t(`categories.${item.category}`),
     },
     { label: t("pack"), value: (item: Product) => t(`${item.id}.pack`) },
   ];

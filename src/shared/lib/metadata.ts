@@ -15,7 +15,7 @@ export function localizedMetadata(
   path: string,
   title: string,
   description: string,
-  image = "/images/tobacco/signature.webp",
+  image = "/images/tobacco/hero-tobacco-classic.webp",
 ): Metadata {
   const url = (lang: Locale) => `/${lang}${path}`;
   return {

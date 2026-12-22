@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
 import { Heart } from "lucide-react";
 import { Link } from "@/config/routing";
-import { pages } from "@/shared/constants/brand";
+
 import { Drawer } from "@/shared/ui/dialog";
 import { EmptyState, IconButton, Typography, ButtonLink } from "@/shared/ui";
 import { productPath } from "@/features/catalog/data";
@@ -40,7 +40,7 @@ export function SaveProduct({
   );
 }
 
-export function Favourites({ banner = false }: { banner?: boolean }) {
+export function Favourites() {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const { items } = useSaved();
@@ -48,29 +48,16 @@ export function Favourites({ banner = false }: { banner?: boolean }) {
   const close = () => setOpen(false);
   return (
     <>
-      {banner ? (
-        <button
-          type="button"
-          className="button label"
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          onClick={() => setOpen(true)}
-        >
-          <Heart size={18} />
-          {t("store.openSaved")}
-        </button>
-      ) : (
-        <IconButton
-          aria-label={t("saved.title")}
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          className="saved-toggle"
-          onClick={() => setOpen(true)}
-        >
-          <Heart />
-          {items.length > 0 && <span>{fmt.number(items.length)}</span>}
-        </IconButton>
-      )}
+      <IconButton
+        aria-label={t("saved.title")}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        className="saved-toggle"
+        onClick={() => setOpen(true)}
+      >
+        <Heart />
+        {items.length > 0 && <span>{fmt.number(items.length)}</span>}
+      </IconButton>
       <Drawer
         label={t("saved.title")}
         closeLabel={t("nav.close")}
@@ -113,7 +100,7 @@ export function Favourites({ banner = false }: { banner?: boolean }) {
                     <span>
                       {t(`catalog.${item.id}.name`)}
                       <small className="block text-muted">
-                        {t(`catalog.${item.id}.cut`)}
+                        {t(`catalog.${item.id}.pack`)}
                       </small>
                     </span>
                   </Link>
@@ -122,11 +109,7 @@ export function Favourites({ banner = false }: { banner?: boolean }) {
               ))}
             </ul>
           )}
-          <ButtonLink
-            className="w-full mt-6"
-            href={pages.catalog}
-            onClick={close}
-          >
+          <ButtonLink className="w-full mt-6" href="/products" onClick={close}>
             {t("hero.explore")}
           </ButtonLink>
         </div>

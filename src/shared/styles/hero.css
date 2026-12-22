@@ -1,237 +1,92 @@
-.hero {
-  --inset: clamp(2.5rem, 5.4vw, 6.5rem);
+.hero-banner,
+.farm-cta {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  border-radius: clamp(1.4rem, 2.2vw, 2.8rem);
-  background: #130a06;
-  color: var(--color-paper);
-  margin-top: var(--header);
-  min-height: clamp(25rem, clamp(31vw, 55svh, 36vw), 43rem);
-  display: flex;
-  align-items: center;
-  padding: 3.4rem var(--inset) clamp(5.5rem, calc(4.1rem + 2.2vw), 6.6rem);
+  color: #fffdf6;
+  text-align: center;
 }
-.hero-background,
-.hero-frame {
+.hero-banner {
+  margin-top: var(--header);
+  display: grid;
+  place-items: center;
+  min-height: clamp(29rem, 72svh, 49rem);
+}
+.hero-banner img {
+  object-fit: cover;
+  object-position: center 58%;
+  z-index: -2;
+}
+.hero-banner::before,
+.farm-cta::before {
+  content: "";
   position: absolute;
   inset: 0;
+  background: linear-gradient(90deg, #1a110b73, #1a110b99 45%, #1a110b40);
   z-index: -1;
 }
-.hero-background {
-  inset-inline-start: auto;
-  width: clamp(64%, max(48rem, 107svh), 79%);
-  mask-image: linear-gradient(90deg, transparent, #000 45%);
+.hero-banner-content {
+  padding: 3rem 1rem;
 }
-[dir="rtl"] .hero-background {
-  scale: -1 1;
+.hero-banner h1 {
+  font: 700 clamp(3.5rem, 7.4vw, 7.1rem)/1.32 var(--heading-font);
 }
-.hero-frame img {
-  object-fit: cover;
-  object-position: 76% center;
-  animation: breathe 18s ease-in-out infinite alternate;
+.hero-banner p {
+  margin: 0.6rem 0 2.2rem;
+  font-size: clamp(1.05rem, 1.65vw, 1.55rem);
 }
-.hero-smoke {
-  position: absolute;
-  pointer-events: none;
-  inset: 0 auto 0 6%;
-  height: 100%;
-  width: 70%;
-  mix-blend-mode: screen;
-  mask-image: linear-gradient(to right, transparent, #000 22% 78%, transparent);
-}
-.hero-copy {
-  width: 53%;
-}
-.ornament {
+.hero-banner-actions {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  color: var(--color-honey);
-  margin-bottom: 1rem;
-  font:
-    600 clamp(0.7rem, 0.95vw, 1rem) var(--manrope),
-    sans-serif;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
 }
-.ornament svg {
-  width: 2rem;
-  height: auto;
+.hero-banner-actions .browse-link.button {
+  background: var(--color-paper);
+  color: var(--color-brown);
+  border: none;
 }
-.slide-title {
-  font-family: var(--heading-font);
-  font-size: clamp(3.5rem, 7.4vw, 9rem);
-  letter-spacing: -0.035em;
-  line-height: 1.06;
-  font-weight: 500;
+.hero-banner-actions .browse-link.button:hover {
+  background: #ecd6a5;
 }
-.slide-title:lang(fa) {
-  font-weight: 800;
-  font-size: clamp(2.7rem, 5.7vw, 7.25rem);
-  line-height: 1.35;
-  letter-spacing: normal;
-}
-.hero-subtitle {
-  margin-top: 0.8rem;
-  line-height: 1.8;
-  color: #e7d8c8;
-  font-size: clamp(0.98rem, 1.3vw, 1.45rem);
-  text-wrap: balance;
-}
-.hero-action {
-  margin-top: clamp(1.5rem, 2.4vw, 2.8rem);
-}
-.hero-action .button {
-  background: var(--color-honey);
-  border: 0;
-  color: var(--color-deep);
-  min-height: clamp(3rem, 4vw, 4rem);
-  font-weight: 700;
-}
-.hero-action .button:hover {
-  background: var(--color-ivory);
-}
-.hero-action .button svg {
-  transition: translate var(--fast);
-  stroke-width: 2;
-}
-.hero-action .button:hover svg {
-  translate: 4px;
-}
-[dir="rtl"] .hero-action .button:hover svg {
-  translate: -4px;
-}
-.hero-controls,
-.pagination {
-  display: flex;
-  align-items: center;
-}
-.hero-controls {
-  position: absolute;
-  inset-inline-start: var(--inset);
-  bottom: clamp(1.2rem, 2.2vw, 2.5rem);
-  gap: 0.65rem;
-}
-.hero-controls .icon-button {
-  color: var(--color-ivory);
-  width: 2.7rem;
-  height: 2.7rem;
-  border-color: #fff5e85c;
-}
-.hero-controls .icon-button:hover {
-  color: var(--color-deep);
-  background: var(--color-honey);
-}
-.pagination {
-  margin-inline-start: 0.65rem;
-}
-.pagination button {
-  padding: 1rem 0.5rem;
-}
-.pagination button::after {
-  display: block;
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 99px;
-  background: #fff7;
-  transition:
-    width var(--normal) var(--ease-brand),
-    background var(--normal);
-}
-.pagination button[aria-current]::after {
-  background: var(--color-honey);
-  width: 2rem;
-}
-.hotspot {
-  position: absolute;
-  inset-inline-end: 8%;
-  bottom: 17%;
-  display: flex;
+.hero-banner-actions a[dir] {
+  display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.42rem;
-  padding-inline-end: 1rem;
-  background: #231508a8;
-  border: 1px solid #fff4ea63;
+  font-size: 1.15rem;
   color: white;
-  border-radius: 99px;
-  backdrop-filter: blur(16px);
-  font-size: 0.92rem;
-  font-weight: 600;
 }
-.hotspot svg {
-  background: var(--color-paper);
-  color: var(--color-deep);
-  padding: 0.35rem;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 100%;
-  transition: rotate var(--normal);
+.farm-cta {
+  background: url("/images/tobacco/tobacco-farm-banner.webp") center 53% / cover;
+  padding: clamp(4rem, 9vw, 8.5rem) 1rem;
 }
-.hotspot:hover {
-  background: #241408;
+.farm-cta::before {
+  background: #12210cc2;
 }
-.hotspot:hover svg {
-  rotate: 90deg;
+.farm-cta h2 {
+  font: 650 clamp(1.75rem, 3.8vw, 3rem)/1.6 var(--heading-font);
 }
-@keyframes breathe {
-  to {
-    transform: scale(1.035);
+.farm-cta a {
+  display: inline-block;
+  margin: 1.2rem 1rem 0;
+  border-bottom: 1px solid currentColor;
+  font-size: 1.1rem;
+}
+.farm-cta a:hover {
+  color: var(--color-honey);
+}
+@media (max-width: 40rem) {
+  .hero-banner {
+    min-height: clamp(23rem, 62svh, 36rem);
   }
-}
-@media (max-width: 47.99rem) {
-  .hero {
-    --inset: 1.25rem;
+  .hero-banner-actions {
     flex-direction: column;
-    justify-content: flex-end;
-    padding: clamp(14.5rem, 69vw, 21rem) var(--inset) 1.25rem;
+    gap: 1.25rem;
   }
-  .hero-background {
-    width: 100%;
-    height: clamp(16rem, 76vw, 24rem);
-    mask-image: linear-gradient(#000 72%, transparent);
+  .hero-banner h1 {
+    font-size: clamp(2.6rem, 12vw, 4rem);
   }
-  .hero-frame img {
-    object-position: right center;
-  }
-  .hero-copy {
-    width: 100%;
-    text-align: center;
-  }
-  .ornament {
-    justify-content: center;
-    margin-bottom: 0.45rem;
-  }
-  .ornament svg {
-    width: 1.6rem;
-  }
-  .hero-subtitle {
-    margin-top: 0.4rem;
-    font-size: 0.95rem;
-  }
-  .hero-action {
-    margin-top: 1.15rem;
-  }
-  .hero-controls {
-    position: static;
-    margin-top: 1rem;
-  }
-
-  .hotspot {
-    top: clamp(10rem, 49vw, 15rem);
-    bottom: auto;
-    inset-inline-end: 5%;
-  }
-}
-@media (max-height: 36rem) and (min-width: 40rem) and (orientation: landscape) {
-  .ornament {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-smoke {
-    display: none;
+  .hero-banner p {
+    font-size: 1rem;
   }
 }

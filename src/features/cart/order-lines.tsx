@@ -39,10 +39,7 @@ export function OrderLines({
               ) : (
                 <strong>{name}</strong>
               )}
-              <p>
-                {t(`catalog.${id}.cut`)} ·{" "}
-                {t("catalog.grams", { value: fmt.number(item.weightGrams) })}
-              </p>
+              <p>{t(`catalog.${id}.pack`)}</p>
               {!editable && (
                 <p>{t("cart.quantity", { count: fmt.number(quantity) })}</p>
               )}

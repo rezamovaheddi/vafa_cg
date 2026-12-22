@@ -49,13 +49,6 @@ export default async function Layout({
             )}
           </AgeGate>
         </NextIntlClientProvider>
-        <noscript>
-          <style>
-            {
-              ".reveal, .hero-copy > * {opacity:1!important;transform:none!important;clip-path:none!important}"
-            }
-          </style>
-        </noscript>
       </body>
     </html>
   );

@@ -6,16 +6,16 @@
   },
   "metadata": {
     "home": "Vafa Cigar | وفا سیگار",
-    "homeDescription": "Browse Vafa’s loose tobacco and compare leaf varieties, cuts and pack sizes.",
+    "homeDescription": "Browse Vafa tobacco, rolling papers, filters and accessories.",
     "collection": "Compare tobacco | Vafa Cigar",
-    "collectionDescription": "See the leaf, cut and pack size of Ivory, Onyx and Garnet side by side.",
+    "collectionDescription": "Compare Sepid, Siah and Kahar packaging and prices.",
     "about": "About the House | Vafa Cigar",
-    "aboutDescription": "The story behind Vafa’s name, monogram and tobacco tins.",
-    "product": "{name} tobacco | Vafa Cigar"
+    "aboutDescription": "Contact Vafa Cigar by phone, email or WhatsApp.",
+    "product": "{name} | Vafa Cigar"
   },
   "nav": {
     "home": "Home",
-    "catalog": "Products",
+    "catalog": "Vafa picks",
     "collection": "Compare",
     "about": "About",
     "menu": "Menu",
@@ -28,89 +28,95 @@
     "back": "Back to top",
     "footer": "Footer navigation",
     "search": "Search products",
-    "placeholder": "Product name, leaf or cut",
-    "noResults": "No matches. Try a different name or cut."
+    "placeholder": "Product or category",
+    "noResults": "No products found."
   },
   "hero": {
-    "region": "Highlights",
-    "explore": "Explore blends",
-    "collection": "Three colours",
-    "collectionLink": "Compare products",
-    "craft": "The Leaf",
-    "craftLink": "About Vafa",
-    "collectionKicker": "See Ivory, Onyx and Garnet side by side.",
-    "craftKicker": "The story behind the colours and the Vafa mark.",
-    "previous": "Previous slide",
-    "next": "Next slide",
-    "position": "Slide {current} of {total}",
-    "eyebrow": "Loose tobacco",
-    "intro": "Three tobacco blends, from fine to coarse cut."
+    "intro": "Tobacco, rolling papers and accessories",
+    "explore": "Shop all products"
   },
   "home": {
-    "title": "Our blends",
-    "all": "Compare blends",
-    "heritage": "About Vafa",
-    "story": "Held to the light",
-    "detail": "Hold a tobacco leaf up to the light and its veins stand out against the thinner patches. Those differences in thickness help a grower sort the leaves.",
-    "about": "More about Vafa"
+    "all": "Compare products",
+    "latest": "New arrivals",
+    "offers": "Papers, filters and accessories"
   },
   "catalog": {
-    "leaf": "Leaf",
-    "cut": "Cut",
-    "weight": "Net weight",
     "pack": "Packaging",
-    "grams": "{value} g",
     "details": "View details",
-    "sample": "Sample",
-    "back": "All products",
-    "other": "Other blends",
-    "title": "{name} tobacco",
-    "image": "Vafa {name} tobacco tin",
-    "sampleNote": "Product details and prices are examples. Checkout is for testing only.",
-    "ivory": {
-      "name": "Ivory",
-      "leaf": "Virginia",
-      "cut": "Fine cut",
-      "pack": "Ivory metal tin",
-      "detail": "Light Virginia leaf gives Ivory its golden colour. It has the narrowest ribbons of the three blends."
-    },
-    "onyx": {
-      "name": "Onyx",
-      "leaf": "Virginia and Burley",
-      "cut": "Medium cut",
-      "pack": "Black metal tin",
-      "detail": "Pale Virginia ribbons sit alongside darker strands of Burley. The cut falls between Ivory and Garnet."
-    },
-    "garnet": {
-      "name": "Garnet",
-      "leaf": "Burley",
-      "cut": "Coarse cut",
-      "pack": "Burgundy metal tin",
-      "detail": "Garnet has the darkest leaves and widest cut. On the larger pieces of Burley you can still see the veins."
-    },
     "all": "All",
     "quick": "Quick view",
-    "quickLabel": "Quick view of {name}"
+    "quickLabel": "Quick view of {name}",
+    "title": "{name}",
+    "image": "Photo of {name}",
+    "category": "Category",
+    "other": "Related products",
+    "sampleNote": "Prices are for demonstration. Contact us for current prices and availability.",
+    "price": "Sample price",
+    "photo": "Photo {number} of {name}",
+    "categories": {
+      "tobacco": "Tobacco",
+      "papers": "Rolling papers",
+      "filters": "Filters",
+      "tools": "Accessories"
+    },
+    "ivory": {
+      "name": "Vafa Sepid",
+      "pack": "Kraft box"
+    },
+    "onyx": {
+      "name": "Vafa Siah",
+      "pack": "Kraft box"
+    },
+    "garnet": {
+      "name": "Vafa Kahar",
+      "pack": "Kraft box"
+    },
+    "special": {
+      "name": "Vafa Special",
+      "pack": "Navy pouch"
+    },
+    "classic": {
+      "name": "Gizeh Classic",
+      "pack": "Booklet"
+    },
+    "blue": {
+      "name": "Gizeh Original Blue",
+      "pack": "Booklet"
+    },
+    "red": {
+      "name": "Gizeh Fine Red",
+      "pack": "Booklet"
+    },
+    "green": {
+      "name": "Gizeh Super Fine Green",
+      "pack": "Booklet"
+    },
+    "regular": {
+      "name": "Smoking Regular Filters",
+      "pack": "Pack of 100"
+    },
+    "slim": {
+      "name": "Smoking Slim Filters",
+      "pack": "Pack of 120"
+    },
+    "roller": {
+      "name": "Rolling Machine",
+      "pack": "Single unit"
+    }
   },
   "collection": {
-    "sampleNote": "Images, specifications and prices are illustrative.",
+    "sampleNote": "Prices are for demonstration. Contact us for current prices and availability.",
     "title": "Compare blends",
     "eyebrow": "Vafa Tobacco",
-    "description": "Compare leaf varieties, cuts and tin sizes side by side."
+    "description": "Compare Sepid, Siah and Kahar packaging and prices."
   },
   "about": {
     "title": "About Vafa",
-    "eyebrow": "Vafa Cigar",
-    "history": "The first decision",
-    "historyText": "When we started sketching the tins, we picked the colours first. We wanted each blend to be easy to spot on a shelf, even from across the room.",
-    "identity": "The Vafa mark",
-    "identityText": "Vafa means faithfulness in Persian. The initial V sits between two branches on the lid. That gold stamp stays the same across all three tins.",
-    "design": "The colours",
-    "designText": "We chose ivory for the light, finely cut Virginia. Black marks the medium cut of Onyx, and burgundy the darker, broad leaves of Garnet.",
-    "contact": "Contact us",
-    "contactText": "Email us with questions about the Vafa range.",
-    "image": "Inspecting a tobacco leaf in daylight",
-    "band": "A raised gold V on a black tobacco tin"
+    "contact": "Contact Vafa Cigar",
+    "intro": "Our shop carries Vafa tobacco, Gizeh papers, Smoking filters and rolling accessories. Call us for stock enquiries or help with an order.",
+    "phone": "0930 548 5308",
+    "chat": "Chat on WhatsApp",
+    "image": "Tobacco field"
   },
   "footer": {
     "copyright": "© {year} Vafa Cigar",
@@ -126,45 +132,29 @@
     "hint": "Tap the heart on a product to save it here."
   },
   "store": {
-    "showcase": "Vafa collection",
-    "compare": "Side by side",
     "recent": "Recently viewed",
     "clear": "Clear history",
-    "shortcuts": "Quick links",
-    "shelf": "Your shelf",
-    "shelfInfo": "Use the heart on a blend to keep it on this browser for your next visit.",
-    "openSaved": "View favourites",
-    "about": "Discover Vafa",
-    "brandLine": "Three Vafa blends made with Virginia and Burley leaves, from fine to coarse cut."
+    "shortcuts": "Quick links"
   },
   "shop": {
     "shop": "Shop",
-    "selection": "The Vafa collection",
-    "intro": "Explore the three Vafa blends by leaf, tin colour and cut.",
     "browse": "Browse all products",
     "filters": "Filter products",
     "clear": "Clear filters",
-    "total": "{count} of {total} blends",
     "sort": "Sort by",
     "default": "Featured",
     "name": "Name",
-    "coarse": "Coarsest first",
-    "fine": "Finest first",
-    "empty": "No blends match these filters.",
     "zoom": "Zoom in",
-    "overview": "Overview",
-    "packaging": "Tin design",
     "notice": "Product information and warnings",
-    "more": "Explore the range",
-    "browseHint": "Filter and sort",
-    "compareHint": "Leaf, cut and weight",
-    "aboutHint": "The mark and its colours",
     "breadcrumbs": "Breadcrumbs",
-    "aboutIntro": "From leaf to lid",
-    "shopIntro": "Find a blend by leaf variety or cut size.",
-    "mix": "Leaf blend",
     "search": "Search products…",
-    "cutGuide": "A guide to cuts"
+    "selection": "Vafa shop",
+    "total": "{count} of {total} products",
+    "cheap": "Lowest price",
+    "expensive": "Highest price",
+    "shopIntro": "Browse Vafa tobacco, rolling papers, filters and accessories.",
+    "more": "Product information",
+    "gallery": "Product photos"
   },
   "age": {
     "question": "Are you over 18?",
@@ -248,6 +238,7 @@
       "10": "Dey",
       "11": "Bahman",
       "12": "Esfand"
-    }
+    },
+    "sample": "Demo"
   }
 }

@@ -15,11 +15,10 @@ export default async function Products({ params }: PageProps) {
   const t = await getTranslations();
   return (
     <Container className="inner-page shop-page">
-      <Breadcrumbs current={t("nav.catalog")} />
+      <Breadcrumbs current={t("shop.shop")} />
       <div className="shop-heading">
-        <small lang="en">Vafa Collection</small>
         <Typography as="h1">{t("shop.selection")}</Typography>
-        <p className="copy">{t("shop.shopIntro")}</p>
+        <p className="copy">{t("catalog.sampleNote")}</p>
       </div>
       <Listing />
     </Container>

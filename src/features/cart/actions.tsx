@@ -27,7 +27,8 @@ export function Money({ amount }: { amount: number }) {
   const fmt = useFormatter();
   return (
     <span className="money">
-      <bdi>{fmt.number(amount)}</bdi> <small>{t("currency")}</small>
+      <bdi>{fmt.number(amount)}</bdi> <small>{t("currency")}</small>{" "}
+      <small className="trial">{t("sample")}</small>
     </span>
   );
 }

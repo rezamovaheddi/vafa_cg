@@ -1,5 +1,6 @@
 import { useTranslations, useFormatter } from "next-intl";
 import { ArrowUp } from "lucide-react";
+import { phone, whatsapp } from "@/shared/constants/brand";
 import { Brand } from "@/features/navigation/brand";
 import { Link } from "@/config/routing";
 import { Container } from "@/shared/ui";
@@ -29,9 +30,11 @@ export function Footer() {
           <Link href="/">{t("nav.home")}</Link>
           <Link href="/products">{t("shop.shop")}</Link>
           <Link href="/collection">{t("home.all")}</Link>
-          <Link href="/#shelf">{t("store.shelf")}</Link>
+          <a dir="ltr" href={`tel:${phone}`}>
+            {t("about.phone")}
+          </a>
           <Link href="/about">{t("nav.about")}</Link>
-          <Link href="/about#contact">{t("about.contact")}</Link>
+          <a href={whatsapp}>{t("about.chat")}</a>
         </nav>
       </Container>
     </footer>

@@ -14,9 +14,7 @@ export function ProductStrip({ items }: { items: readonly Product[] }) {
           <Image src={image} alt="" width={74} height={74} />
           <span>
             <strong>{t(`${id}.name`)}</strong>
-            <small>
-              {t(`${id}.cut`)} · {t(`${id}.leaf`)}
-            </small>
+            <small>{t(`${id}.pack`)}</small>
           </span>
           <ArrowUpRight size={18} className="rtl:-scale-x-100" />
         </Link>

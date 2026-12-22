@@ -89,7 +89,7 @@ export function Navbar() {
         {t("skip")}
       </a>
       <header className="site-header" data-scrolled={scrolled || path !== "/"}>
-        <div className="glass-bar shell">
+        <div className="header-bar shell">
           <Brand />
           <nav
             aria-label={t("menu")}

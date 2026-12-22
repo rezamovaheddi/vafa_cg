@@ -55,42 +55,25 @@ for (const lang of ["fa", "en"] as const) {
           await page.evaluate(() => document.documentElement.scrollWidth),
         ).toBe(width);
         if (!route) {
-          await expect(page.locator(".hero-frame img")).toHaveCSS(
-            "animation-name",
-            "none",
+          await expect(page.locator(".hero-banner img")).toBeVisible();
+          await expect(page.locator(".hero-banner h1")).toHaveText(
+            t.brand.name,
           );
-          await expect(page.locator("h1")).toHaveCSS("opacity", "1");
-          await expect(page.locator(".hero-smoke")).toBeHidden();
-          if (height < 576 && width >= 640 && width > height) {
-            await expect(page.locator(".ornament")).toBeHidden();
-          } else {
-            await expect(page.locator(".ornament")).toBeVisible();
-            await expect(page.locator(".ornament path").last()).not.toHaveCSS(
-              "transform",
-              "none",
-            );
-          }
-          const rect = await page.locator("h1").boundingBox();
-          expect(rect!.x).toBeGreaterThan(0);
-          expect(rect!.x + rect!.width).toBeLessThan(width);
-          const action = await page.locator(".hero-action").boundingBox();
-          const controls = await page.locator(".hero-controls").boundingBox();
-          expect(action!.y + action!.height).toBeLessThan(controls!.y);
-          await expect(page.locator(".shelf-links a")).toHaveCount(3);
-          const products = page.locator(".product-photo img");
-          await expect(products).toHaveCount(3);
-          // Visit the shelves in order so lazy images load even on tall pages.
-          await page.locator(".catalog-grid").scrollIntoViewIfNeeded();
-          await page.locator(".shelf-banner").scrollIntoViewIfNeeded();
-          expect(
-            await products.evaluateAll((images) =>
-              images.every((image) => {
-                const frame = image.parentElement!.getBoundingClientRect();
-                const bounds = image.getBoundingClientRect();
-                return bounds.top >= frame.top && bounds.bottom <= frame.bottom;
-              }),
-            ),
-          ).toBe(true);
+          await expect(page.locator(".hero-banner a[dir]")).toHaveAttribute(
+            "href",
+            "tel:09305485308",
+          );
+          await expect(page.locator(".farm-cta a").last()).toHaveAttribute(
+            "href",
+            "https://wa.me/989305485308",
+          );
+          await expect(page.locator(".product-photo img")).toHaveCount(11);
+          await expect(page.locator(".card-bottom .trial").first()).toHaveText(
+            t.cart.sample,
+          );
+        }
+        for (const img of await page.locator("main img").all()) {
+          await img.scrollIntoViewIfNeeded();
         }
         await page.locator("footer").scrollIntoViewIfNeeded();
         await expect(page.locator("footer")).toBeVisible();
@@ -106,7 +89,7 @@ for (const lang of ["fa", "en"] as const) {
       }
     });
   }
-  test(`${lang} products without book, history and shelf`, async ({ page }) => {
+  test(`${lang} recent products and favourites`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/" + lang + "#guide");
@@ -122,74 +105,53 @@ for (const lang of ["fa", "en"] as const) {
     await expect(page.locator(".recent a")).toContainText(t.catalog.onyx.name);
     await page.getByRole("button", { name: t.store.clear }).click();
     await expect(page.locator(".recent")).toHaveCount(0);
-    await page.getByRole("button", { name: t.store.openSaved }).click();
+    await page
+      .getByRole("button", { name: t.saved.title, exact: true })
+      .click();
     await expect(page.getByRole("dialog")).toContainText(t.catalog.onyx.name);
     await page.keyboard.press("Escape");
     await expect(
-      page.getByRole("button", { name: t.store.openSaved }),
+      page.getByRole("button", { name: t.saved.title, exact: true }),
     ).toBeFocused();
   });
-  test(`${lang} shop filters, sorting, zoom and product sections`, async ({
-    page,
-  }) => {
+  test(`${lang} category links, sorting and gallery`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/" + lang);
     await page.locator(".browse-link").click();
-    await expect(page).toHaveURL("/" + lang + "/products");
     const cards = page.locator(".catalog-grid article");
-    await expect(cards).toHaveCount(3);
-    await page.locator(".result-bar select").selectOption("coarse");
-    await expect(cards.first()).toContainText(t.catalog.garnet.name);
+    await expect(cards).toHaveCount(11);
+    await page.locator(".result-bar select").selectOption("cheap");
+    await expect(cards.first()).toContainText(t.catalog.classic.name);
     await page
-      .getByRole("radio", { name: t.catalog.ivory.leaf, exact: true })
+      .getByRole("radio", { name: t.catalog.categories.filters, exact: true })
       .check();
     await expect(cards).toHaveCount(2);
-    await page.getByRole("radio", { name: t.catalog.garnet.cut }).check();
-    await expect(page.locator(".empty-list")).toHaveText(t.shop.empty);
-    await page.goBack();
-    await expect(cards).toHaveCount(2);
     await page.reload();
-    await expect(cards.first()).toContainText(t.catalog.onyx.name);
     await expect(cards).toHaveCount(2);
+    await expect(cards.first()).toContainText(t.catalog.regular.name);
     await page.getByRole("button", { name: t.shop.clear }).click();
     await expect(page).toHaveURL("/" + lang + "/products");
-    await expect(cards).toHaveCount(3);
-    await cards.first().locator(".details-link").click();
+    await expect(cards).toHaveCount(11);
+    await cards.first().locator(".product-link").click();
     await expect(page).toHaveURL("/" + lang + "/products/ivory");
+    await page.locator(".thumbnails button").nth(1).click();
     await page.getByRole("button", { name: t.shop.zoom }).click();
-    await expect(page.getByRole("dialog").locator("img")).toBeVisible();
+    await expect(page.getByRole("dialog").locator("img")).toHaveAttribute(
+      "src",
+      /sepid-angle/,
+    );
     await page.keyboard.press("Escape");
     await expect(page.locator(".zoom-trigger")).toBeFocused();
-    await page.locator(".detail-sections nav a").nth(1).click();
-    await expect(page.locator("details#design p")).toBeVisible();
-    await page.locator("details#design summary").click();
-    await expect(page.locator("details#design p")).toBeHidden();
   });
-  test(`${lang} filter, preview and save from the storefront`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1024, height: 768 });
+  test(`${lang} quick view and favourites`, async ({ page }) => {
     await page.goto("/" + lang);
     const dialog = page.getByRole("dialog");
-    await page.locator(".hotspot").click();
-    await expect(dialog).toContainText(t.catalog.onyx.name);
-    await page.keyboard.press("Escape");
-    const filters = page.getByRole("group", { name: t.catalog.cut });
     const cards = page.locator("#catalog article");
-    for (const id of ["ivory", "onyx", "garnet"] as const) {
-      const filter = filters.getByRole("button", { name: t.catalog[id].cut });
-      await filter.click();
-      await expect(filter).toHaveAttribute("aria-pressed", "true");
-      await expect(cards).toHaveCount(1);
-      await expect(cards).toContainText(t.catalog[id].name);
-    }
-    await cards.locator(".quick-view").click();
-    await expect(dialog).toContainText(t.catalog.garnet.leaf);
+    await cards.last().locator(".quick-view").click();
+    await expect(dialog).toContainText(t.catalog.garnet.name);
     await dialog.locator(".save-product").click();
     await page.keyboard.press("Escape");
-    await expect(cards.locator(".quick-view")).toBeFocused();
-    await filters.getByRole("button", { name: t.catalog.all }).click();
-    await expect(cards).toHaveCount(3);
+    await expect(cards.last().locator(".quick-view")).toBeFocused();
     await expect(cards.last().locator(".save-product")).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -198,8 +160,7 @@ for (const lang of ["fa", "en"] as const) {
     await dialog.getByRole("link", { name: t.catalog.details }).click();
     await expect(page).toHaveURL("/" + lang + "/products/ivory");
   });
-
-  test(`${lang} search by leaf, cut and name on mobile`, async ({ page }) => {
+  test(`${lang} search by category and name on mobile`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/" + lang + "/about");
     await page.getByRole("button", { name: t.nav.search }).click();
@@ -209,59 +170,20 @@ for (const lang of ["fa", "en"] as const) {
     await expect(search).toBeFocused();
     await search.fill("xyz");
     await expect(dialog).toContainText(t.nav.noResults);
-    await search.fill(t.catalog.ivory.leaf);
-    await expect(results).toHaveCount(2);
-    await search.fill(t.catalog.garnet.cut);
-    await expect(results).toHaveCount(1);
-    await expect(results).toContainText(t.catalog.garnet.name);
-    await search.fill(lang === "fa" ? "اونيكس" : " ONYX ");
+    await search.fill(t.catalog.categories.papers);
+    await expect(results).toHaveCount(4);
+    await search.fill(lang === "fa" ? "سياه" : " SIAH ");
     await results.click();
     await expect(page).toHaveURL("/" + lang + "/products/onyx");
     await expect(dialog).toHaveCount(0);
   });
-
-  test(`${lang} carousel, scroll and details`, async ({ page }) => {
+  test(`${lang} product links and saved items across reload`, async ({
+    page,
+  }) => {
     await page.goto("/" + lang);
-    await expect(page.locator(".hero-frame img")).toHaveCSS(
-      "animation-name",
-      "breathe",
-    );
-    await expect(page.locator("h1")).toHaveCSS("opacity", "1");
-    await expect(page.locator(".ornament path").last()).not.toHaveCSS(
-      "transform",
-      "none",
-    );
-    const smoke = page.locator(".hero-smoke");
-    const frame = () =>
-      smoke.evaluate((el) => (el as HTMLCanvasElement).toDataURL());
-    const first = await frame();
-    await expect.poll(async () => (await frame()) !== first).toBe(true);
-    const next = page.getByRole("button", { name: t.hero.next });
-    await next.click();
-    await expect(page.locator("h1")).toHaveText(t.hero.collection);
-    await next.click();
-    await expect(page.locator("h1")).toHaveText(t.hero.craft);
-    await next.click();
-    await expect(page.locator("h1")).toHaveText(t.brand.name);
-    await page.getByRole("link", { name: t.hero.explore }).click();
-    await expect(page.locator("#catalog")).toBeInViewport();
-    await expect(page.locator("header")).toHaveAttribute(
-      "data-scrolled",
-      "true",
-    );
-    await expect(page.locator(".hero-background")).not.toHaveCSS(
-      "transform",
-      "none",
-    );
-    await expect(page.locator(".glass-bar")).toHaveCSS("box-shadow", "none");
-    await expect(page.locator(".glass-bar")).not.toHaveCSS(
-      "backdrop-filter",
-      "none",
-    );
-    const details = page.locator("#catalog .product-link").nth(1);
-    await details.click();
+    await page.locator("#catalog .product-link").nth(1).click();
     await expect(page).toHaveURL("/" + lang + "/products/onyx");
-    await expect(page.locator("article dl")).toContainText(t.catalog.onyx.leaf);
+    await expect(page.locator("article dl")).toContainText(t.catalog.onyx.pack);
     await page.locator(".product-detail .save-product").click();
     await page.reload();
     await expect(page.locator(".product-detail .save-product")).toHaveAttribute(
@@ -290,12 +212,12 @@ for (const lang of ["fa", "en"] as const) {
       await expect(page).toHaveURL("/" + lang + "/products/" + id);
       await expect(page.locator("h1")).toContainText(t.catalog[id].name);
       await expect(page.locator(".product-detail")).toContainText(
-        t.catalog[id].cut,
+        t.catalog[id].pack,
       );
       await expect(page.locator(".product-detail")).toContainText(
         t.catalog.sampleNote,
       );
-      await expect(page.locator(".catalog-grid article")).toHaveCount(2);
+      await expect(page.locator(".catalog-grid article")).toHaveCount(3);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBe(375);

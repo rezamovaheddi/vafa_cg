@@ -48,6 +48,7 @@ export function AgeGate({
   children: ReactNode;
 }) {
   const t = useTranslations("age");
+  const brand = useTranslations("brand");
   const [choice, setChoice] = useState<Choice | null>(denied ? "no" : null);
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -81,6 +82,7 @@ export function AgeGate({
         aria-modal="true"
         aria-labelledby="age-title"
       >
+        <p className="mb-5 text-gold font-bold">{brand("name")}</p>
         <h1 id="age-title" ref={title} tabIndex={-1}>
           {choice === "no" ? t("denied") : t("question")}
         </h1>

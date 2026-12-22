@@ -11,9 +11,7 @@ export function Brand({ onClick }: { onClick?: () => void }) {
       aria-label={t("name")}
     >
       <Mark className="w-12 md:w-14" />
-      <span lang="en" dir="ltr">
-        {t("latin")}
-      </span>
+      <span>{t("name")}</span>
     </Link>
   );
 }

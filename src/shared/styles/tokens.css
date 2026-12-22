@@ -1,16 +1,16 @@
 @theme {
-  --color-gold: #90551d;
-  --color-honey: #f0bc71;
-  --color-paper: #faf7f1;
+  --color-gold: #4f6145;
+  --color-honey: #e1c892;
+  --color-paper: #f7f3e8;
   --color-antique: #a68149;
-  --color-brown: #352419;
-  --color-deep: #1c130d;
+  --color-brown: #304329;
+  --color-deep: #1c1c16;
   --color-umber: #79543a;
-  --color-ivory: #f5ede0;
+  --color-ivory: #f1eee4;
   --color-ink: #0b0705;
-  --color-night: #130d09;
-  --color-line: #542e172b;
-  --color-muted: #705f53;
+  --color-night: #20281e;
+  --color-line: #525c4238;
+  --color-muted: #505747;
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
@@ -31,7 +31,7 @@
   --gutter: clamp(1.25rem, 4.4vw, 8rem);
   --section-space: clamp(3.5rem, 6vw, 7rem);
   --max: 110rem;
-  --header: clamp(5rem, 6.7vw, 6.6rem);
+  --header: clamp(4.3rem, 6vw, 5rem);
   --border: 1px solid var(--color-line);
   --fast: 220ms;
   --normal: 420ms;

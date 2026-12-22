@@ -11,7 +11,7 @@ export function Breadcrumbs({
   return (
     <nav className="crumbs" aria-label={t("shop.breadcrumbs")}>
       <Link href="/">{t("nav.home")}</Link>
-      {product && <Link href="/products">{t("nav.catalog")}</Link>}
+      {product && <Link href="/products">{t("shop.shop")}</Link>}
       <span aria-current="page">{current}</span>
     </nav>
   );

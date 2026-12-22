@@ -23,7 +23,7 @@ for (const lang of ["fa", "en"] as const) {
   const { age, cart: t } = faMode ? fa : en;
   test(
     lang +
-      " adds Onyx, validates the address, reviews and completes demo checkout",
+      " adds Siah, validates the address, reviews and completes demo checkout",
     async ({ page }) => {
       const issues: string[] = [];
       page.on("pageerror", (error) => issues.push(error.message));
@@ -64,7 +64,7 @@ for (const lang of ["fa", "en"] as const) {
       await page.fill("#code", faMode ? "۰۱۲۳۴۵۶۷۸۹" : "0123456789");
       await page.getByRole("radio", { name: new RegExp(t.express) }).check();
       await expect(page.locator(".payable dd")).toContainText(
-        faMode ? "۵۲۴٬۰۰۰" : "524,000",
+        faMode ? "۵۱۹٬۰۰۰" : "519,000",
       );
       await next.click();
       await expect(page.locator(".address-review")).toContainText(
@@ -86,7 +86,7 @@ for (const lang of ["fa", "en"] as const) {
         page.getByRole("heading", { name: t.completed }),
       ).toBeVisible();
       await expect(page.locator(".end-panel")).toContainText(
-        faMode ? "۵۲۴٬۰۰۰" : "524,000",
+        faMode ? "۵۱۹٬۰۰۰" : "519,000",
       );
       await page.reload();
       await expect(page.getByText(t.empty)).toBeVisible();
@@ -95,7 +95,7 @@ for (const lang of ["fa", "en"] as const) {
   );
 }
 
-test("cart from quick view, narrow layouts and removing the last tin", async ({
+test("cart from quick view, narrow layouts and removing the last product", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
