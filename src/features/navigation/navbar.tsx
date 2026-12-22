@@ -1,7 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Menu, LayoutGrid, ArrowLeftRight, House, Leaf } from "lucide-react";
+import { CartLink } from "@/features/cart/actions";
+import {
+  ArrowRight,
+  Menu,
+  LayoutGrid,
+  ArrowLeftRight,
+  House,
+  Leaf,
+} from "lucide-react";
 import { Link, usePathname } from "@/config/routing";
 import { IconButton } from "@/shared/ui";
 import { Drawer } from "@/shared/ui/dialog";
@@ -30,6 +38,19 @@ export function Navbar() {
     return () => observer.disconnect();
   }, [path]);
   const shop = useTranslations("shop");
+  if (path === "/cart")
+    return (
+      <header className="checkout-header">
+        <div className="shell">
+          <Brand />
+          <LanguageSwitcher />
+          <Link href="/products">
+            <ArrowRight className="ltr:rotate-180" size={18} />
+            {shop("shop")}
+          </Link>
+        </div>
+      </header>
+    );
   const links = [
     {
       href: pages.home,
@@ -79,6 +100,7 @@ export function Navbar() {
           <div className="nav-actions">
             <ProductSearch />
             <Favourites />
+            <CartLink />
             <LanguageSwitcher />
             <IconButton
               aria-label={t("menu")}

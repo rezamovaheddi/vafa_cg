@@ -5,5 +5,6 @@ export interface Product {
   cut: "fine" | "medium" | "coarse";
   leaves: readonly ("virginia" | "burley")[];
   weightGrams: number;
+  priceToman: number;
   sample: boolean;
 }

@@ -1,3 +1,4 @@
+import { AddToCart } from "@/features/cart/actions";
 import { DetailSections } from "@/features/catalog/detail-sections";
 import { RecordVisit } from "@/features/home/recent";
 import { notFound } from "next/navigation";
@@ -78,7 +79,8 @@ export default async function ProductPage({ params }: Props) {
           {item.sample && <p className="sample-note">{t("sampleNote")}</p>}
           <Specifications item={item} />
           <div className="detail-actions">
-            <SaveProduct full id={item.id} />
+            <AddToCart item={item} />
+            <SaveProduct id={item.id} />
             <Link
               className="icon-button"
               aria-label={home("all")}

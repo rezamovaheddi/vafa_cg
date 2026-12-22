@@ -1,0 +1,664 @@
+.cart-link span {
+  text-align: center;
+  padding-inline: 3px;
+}
+@media (max-width: 26rem) {
+  .site-header .brand span {
+    display: none;
+  }
+}
+.money {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.money small {
+  font-size: 0.77rem;
+  font-weight: 450;
+}
+.buy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.buy-row .button {
+  gap: 0.6rem;
+  padding-inline: 1.15rem;
+}
+.buy-row strong {
+  font-size: 1.2rem;
+}
+.preview-product .buy-row {
+  margin-top: 1rem;
+}
+.detail-actions {
+  flex-wrap: wrap;
+}
+.detail-actions .buy-row {
+  flex: 1 1 19rem;
+}
+.detail-actions .save-product {
+  border: var(--border);
+  color: var(--color-gold);
+  flex-grow: 0;
+}
+@media (max-width: 34rem) {
+  .detail-actions .buy-row {
+    display: contents;
+  }
+  .detail-actions .buy-row strong {
+    width: 100%;
+  }
+  .detail-actions .button {
+    flex: 1;
+    padding-inline: 0.6rem;
+    font-size: 0.86rem;
+  }
+  .detail-actions {
+    gap: 0.45rem;
+  }
+}
+.checkout-header {
+  background: #fffdf9;
+  border-bottom: var(--border);
+}
+.checkout-header .shell,
+.shell.checkout {
+  max-width: 72rem;
+}
+.checkout-header .shell,
+.checkout-header .shell > a:last-child,
+.checkout .row,
+.text-action,
+.checkout h1,
+.checkout h2,
+.pay-button,
+.demo,
+.quantity,
+.quantity button,
+.remove-line button {
+  display: flex;
+  align-items: center;
+}
+.checkout-header .shell {
+  min-height: 4.7rem;
+  gap: 1.5rem;
+}
+.checkout-header .language {
+  margin-inline-start: auto;
+}
+.checkout-header .shell > a:last-child {
+  gap: 0.5rem;
+  border-inline-start: var(--border);
+  padding-inline-start: 1.5rem;
+  font-size: 0.9rem;
+}
+.checkout {
+  --rule: 1px solid #e8e1d7;
+  color: var(--color-brown);
+  padding-bottom: 5rem;
+  min-height: calc(100svh - 4.7rem);
+}
+.checkout-steps {
+  display: flex;
+  max-width: 35rem;
+  margin: 2.1rem auto 2.45rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.checkout-steps li {
+  flex: 1;
+  position: relative;
+  color: #81776d;
+}
+.checkout-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(50% + 1.85rem);
+  top: 1.35rem;
+  width: calc(100% - 3.7rem);
+  border-top: 1px dashed #c5b9ab;
+}
+.checkout-steps li[data-past="true"]::after {
+  border-top: 1px solid var(--color-antique);
+}
+.checkout-steps span {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid #d6cec3;
+  margin: 0 auto 0.5rem;
+}
+.checkout-steps li[aria-current],
+.checkout-steps li[data-past="true"] {
+  color: var(--color-gold);
+}
+.checkout-steps li[aria-current] span {
+  background: var(--color-gold);
+  color: white;
+  border-color: var(--color-gold);
+}
+.checkout-steps li[data-past="true"] span {
+  border-color: var(--color-antique);
+  background: #faf0df;
+}
+.checkout form,
+.fields,
+.house,
+.birth,
+.shipping > div {
+  display: grid;
+  gap: 1.25rem;
+}
+.checkout form {
+  grid-template-columns: minmax(0, 1fr) 32%;
+  align-items: start;
+  gap: 1.6rem;
+}
+.checkout-panel {
+  background: #fffefa;
+  border: 1px solid #e3dbcf;
+  border-radius: 1rem;
+  padding: clamp(1.2rem, 2.1vw, 2rem);
+}
+.checkout h1,
+.checkout h2 {
+  font-size: 1.17rem;
+  line-height: 1.55;
+  font-weight: 730;
+  gap: 0.65rem;
+}
+.checkout :is(h1, h2):lang(fa) {
+  font-family: var(--heading-font);
+}
+.checkout :is(h1, h2) svg {
+  color: var(--color-gold);
+  width: 1.45rem;
+  stroke-width: 1.7;
+}
+.checkout-panel section + section {
+  margin-top: 1.7rem;
+  border-top: var(--rule);
+  padding-top: 1.55rem;
+}
+.fields,
+.house,
+.shipping > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fields,
+.shipping > div {
+  margin-top: 1.25rem;
+}
+.house {
+  gap: 1rem;
+}
+.birth {
+  grid-template-columns: 0.8fr 1.26fr 1fr;
+  gap: 0.5rem;
+}
+.street {
+  grid-column: 1/-1;
+}
+.field,
+.select-box {
+  min-width: 0;
+}
+.field label,
+.field legend {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 550;
+  font-size: 0.9rem;
+}
+.field label span {
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+.field em,
+.field small {
+  color: #b33329;
+  font-style: normal;
+}
+.field small {
+  display: block;
+  margin-top: 0.3rem;
+}
+.field :is(input, textarea, select) {
+  width: 100%;
+  display: block;
+  background: white;
+  border-radius: 0.52rem;
+  border: 1px solid #d8d1c7;
+  padding: 0.68rem 0.9rem;
+  min-height: 3rem;
+  color: var(--color-brown);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+.field select {
+  appearance: none;
+  cursor: pointer;
+  padding-inline: 0.7rem 1.65rem;
+}
+.field select:invalid,
+.field ::placeholder {
+  color: #807669;
+  opacity: 1;
+}
+.field option {
+  color: var(--color-brown);
+}
+.select-box {
+  position: relative;
+}
+.select-box svg {
+  position: absolute;
+  inset-inline-end: 0.63rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-muted);
+}
+.field :is(input, select, textarea):focus {
+  outline: 0;
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 2px #90551d17;
+}
+.field [aria-invalid="true"] {
+  border-color: #b33329;
+}
+.checkout .row {
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.totals {
+  position: sticky;
+  top: 1.5rem;
+  padding: clamp(1.1rem, 1.7vw, 1.6rem);
+}
+.text-action {
+  gap: 0.3rem;
+  color: var(--color-gold);
+  font-size: 0.85rem;
+  font-weight: 550;
+  min-height: 2rem;
+  width: fit-content;
+}
+.text-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+}
+.summary-lines li,
+.bag-lines li {
+  display: grid;
+  align-items: center;
+  gap: 0.8rem;
+  position: relative;
+  padding-block: 1.25rem;
+  border-top: var(--rule);
+}
+.summary-lines li {
+  grid-template-columns: 4.8rem 1fr auto;
+  font-size: 0.93rem;
+  text-align: start;
+}
+.checkout ul {
+  margin-top: 1rem;
+  border-bottom: var(--rule);
+}
+.checkout .product-photo {
+  aspect-ratio: 1;
+  border-radius: 0.7rem;
+}
+.checkout .tin {
+  transform: scale(1.25) translateY(-2%);
+}
+.checkout li p,
+.address-review p {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+.summary-lines .money {
+  font-weight: 600;
+  align-self: end;
+  font-size: 0.87rem;
+}
+.summary-lines .money small {
+  font-size: 0.72rem;
+}
+.totals dl {
+  padding-top: 1.3rem;
+  font-size: 0.91rem;
+}
+.totals dt,
+.demo {
+  color: var(--color-muted);
+}
+.totals dl .row + .row {
+  margin-top: 1rem;
+}
+.totals dd {
+  font-weight: 550;
+}
+.totals .payable {
+  border-top: 1px dashed #d9cdbf;
+  padding: 1.4rem 0;
+}
+.payable dt {
+  color: var(--color-brown);
+  font-weight: 650;
+}
+.payable dd {
+  font-size: 1.22rem;
+  font-weight: 750;
+}
+.pay-button {
+  background: var(--color-brown);
+  color: white;
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: 0.65rem;
+  gap: 0.8rem;
+  justify-content: center;
+  font-weight: 650;
+}
+.pay-button:hover {
+  background: var(--color-gold);
+}
+.demo {
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.bag-lines li {
+  grid-template-columns: 7.5rem 1fr auto;
+  column-gap: 1.3rem;
+}
+.bag-lines .product-photo {
+  grid-row: span 2;
+}
+.bag-lines a {
+  font-weight: 650;
+  font-size: 1.07rem;
+}
+.bag-lines .money {
+  grid-column: 3;
+  grid-row: 2;
+  font-weight: 700;
+}
+.bag-lines p {
+  font-size: 0.9rem;
+}
+.quantity {
+  grid-column: 2;
+  grid-row: 2;
+  width: fit-content;
+  border: var(--border);
+  border-radius: 0.6rem;
+  color: var(--color-gold);
+}
+.quantity output {
+  min-width: 1.85rem;
+  text-align: center;
+  font-weight: 600;
+}
+.quantity button,
+.remove-line button {
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.55rem;
+}
+.remove-line {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+.quantity button:hover,
+.remove-line button:hover {
+  background: var(--color-ivory);
+}
+.bag-lines + .text-action,
+.checkout-body > .text-action {
+  margin-top: 1.2rem;
+}
+.shipping {
+  margin-top: 1.25rem;
+}
+.shipping label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: var(--border);
+  border-radius: 0.7rem;
+  font-size: 0.92rem;
+  padding: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shipping input {
+  width: 1.12rem;
+  height: 1.12rem;
+  accent-color: var(--color-gold);
+}
+.shipping label:has(:checked) {
+  background: #fff9ef;
+  border-color: var(--color-antique);
+}
+.shipping span > small:not(.money small) {
+  display: block;
+  color: var(--color-muted);
+  font-weight: 400;
+  margin-top: 0.15rem;
+}
+.shipping .money {
+  margin-inline-start: auto;
+  font-size: 0.86rem;
+}
+.address-review p {
+  font-size: 0.98rem;
+  line-height: 1.9;
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+.end-panel {
+  max-width: 32rem;
+  margin: 4rem auto 0;
+  text-align: center;
+}
+.end-panel h1,
+.end-panel > svg {
+  justify-content: center;
+  margin: 1.2rem auto;
+}
+.end-panel > svg {
+  color: var(--color-gold);
+  stroke-width: 1.4;
+}
+.end-panel p {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+.end-panel > strong {
+  display: block;
+  margin: 1rem auto;
+}
+.end-panel > .button {
+  margin-top: 1.5rem;
+}
+@media (max-width: 72rem) {
+  .checkout form {
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) 19.5rem;
+  }
+  .summary-lines li {
+    grid-template-columns: 4rem 1fr;
+    gap: 0.5rem;
+  }
+  .summary-lines .money {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: 1.25rem;
+  }
+  .fields {
+    column-gap: 0.8rem;
+  }
+  .shipping > div {
+    gap: 0.7rem;
+  }
+  .shipping label {
+    padding: 0.72rem;
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 67rem) {
+  .checkout.shell {
+    width: 95%;
+  }
+  .shipping > div,
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .house {
+    column-gap: 0.8rem;
+  }
+  .bag-lines li {
+    grid-template-columns: 5rem 1fr auto;
+    gap: 0.7rem;
+  }
+  .bag-lines .product-photo {
+    grid-row: 1;
+  }
+  .quantity {
+    justify-self: start;
+    grid-column: span 2;
+  }
+}
+@media (max-width: 51rem) {
+  .checkout form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .checkout.shell {
+    max-width: 38rem;
+    width: calc(100% - 2rem);
+    padding-bottom: 2rem;
+  }
+  .checkout-header .shell {
+    min-height: 4rem;
+    gap: 0.75rem;
+  }
+  .checkout-header .brand {
+    font-size: 1rem;
+    gap: 0.4rem;
+  }
+  .checkout-header .shell > a:last-child {
+    padding-inline-start: 0.75rem;
+  }
+  .checkout-steps {
+    font-size: 0.8rem;
+    margin: 1.5rem auto;
+  }
+  .checkout-panel {
+    padding: 1.15rem;
+  }
+  .checkout h1,
+  .checkout h2 {
+    font-size: 1.04rem;
+  }
+  .field :is(input, textarea, select) {
+    font-size: 1rem;
+  }
+  .field select {
+    padding-inline: 0.5rem 1.35rem;
+  }
+  .select-box svg {
+    inset-inline-end: 0.35rem;
+  }
+  .totals {
+    position: static;
+  }
+  .bag-lines li {
+    grid-template-columns: 4.6rem 1fr auto;
+  }
+  .bag-lines li p {
+    font-size: 0.78rem;
+  }
+  .bag-lines a {
+    font-size: 0.93rem;
+  }
+  .bag-lines .money {
+    grid-column: 2/4;
+    justify-self: end;
+    font-size: 0.94rem;
+  }
+  .quantity {
+    grid-column: 1/3;
+    justify-self: start;
+  }
+  .quantity button {
+    width: 2.25rem;
+  }
+  .shipping {
+    margin-top: 1rem;
+  }
+  .checkout-body > .text-action {
+    margin-top: 0.65rem;
+  }
+  .checkout-panel section + section {
+    margin-top: 1.35rem;
+    padding-top: 1.35rem;
+  }
+  .fields {
+    gap: 1rem;
+  }
+  .checkout h1,
+  .checkout h2 {
+    gap: 0.45rem;
+  }
+}
+@media (max-width: 24rem) {
+  .checkout.shell {
+    width: calc(100% - 1.25rem);
+  }
+  .checkout-panel {
+    padding: 1rem 0.8rem;
+  }
+  .checkout-header .brand span {
+    display: none;
+  }
+  .checkout-steps {
+    font-size: 0.72rem;
+  }
+  .birth {
+    gap: 0.3rem;
+  }
+  .birth select {
+    font-size: 0.85rem;
+  }
+  .bag-lines li {
+    grid-template-columns: 3.7rem 1fr auto;
+    gap: 0.5rem;
+  }
+  .bag-lines .money,
+  .payable dd {
+    font-size: 0.9rem;
+  }
+  .demo {
+    font-size: 0.7rem;
+  }
+  .checkout .row {
+    font-size: 0.85rem;
+  }
+}

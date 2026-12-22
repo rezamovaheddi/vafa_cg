@@ -5,6 +5,7 @@
 @import "./products.css";
 @import "./storefront.css";
 @import "./shop.css";
+@import "./cart.css";
 
 @layer base {
   html {

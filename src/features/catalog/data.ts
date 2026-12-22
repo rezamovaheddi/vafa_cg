@@ -3,6 +3,7 @@ import type { Product, ProductId } from "@/entities/product";
 export const products: readonly Product[] = [
   {
     id: "ivory",
+    priceToman: 395000,
     cut: "fine",
     leaves: ["virginia"],
     image: "/images/tobacco/ivory.webp",
@@ -11,6 +12,7 @@ export const products: readonly Product[] = [
   },
   {
     id: "onyx",
+    priceToman: 425000,
     cut: "medium",
     leaves: ["virginia", "burley"],
     image: "/images/tobacco/onyx.webp",
@@ -19,6 +21,7 @@ export const products: readonly Product[] = [
   },
   {
     id: "garnet",
+    priceToman: 450000,
     cut: "coarse",
     leaves: ["burley"],
     image: "/images/tobacco/garnet.webp",
