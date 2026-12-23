@@ -54,7 +54,7 @@ for (const lang of ["fa", "en"] as const) {
         expect(
           await page.evaluate(() => document.documentElement.scrollWidth),
         ).toBe(width);
-        if (route === "/products" && width < 768) {
+        if (route === "/products") {
           const cards = page.locator(".catalog-grid article");
           const [first, second] = await cards.evaluateAll((items) =>
             items.slice(0, 2).map((card) => {
@@ -69,9 +69,34 @@ for (const lang of ["fa", "en"] as const) {
             name: t.store.shortcuts,
           });
           await expect(dock).toHaveCSS("position", "fixed");
+          await expect(page.locator(".site-header")).toHaveCount(0);
+          await expect(dock.locator(":scope > .icon-button")).toHaveCount(4);
           await expect(
-            dock.getByRole("link", { name: t.shop.shop }),
-          ).toHaveAttribute("aria-current", "page");
+            dock.getByRole("link", { name: t.nav.home }),
+          ).toHaveAttribute("href", "/" + lang);
+          await expect(
+            dock.getByRole("link", { name: t.cart.bag }),
+          ).toHaveAttribute("href", "/" + lang + "/cart");
+          const chips = await page
+            .locator(".category-chips label")
+            .evaluateAll((labels) =>
+              labels.map((label) => {
+                const { top, width, height } = label.getBoundingClientRect();
+                return [
+                  top,
+                  Math.round(width),
+                  height,
+                  getComputedStyle(label).borderWidth,
+                  label.scrollWidth - label.clientWidth,
+                ];
+              }),
+            );
+          expect(chips).toHaveLength(5);
+          for (const [top, chipWidth, chipHeight, border, overflow] of chips) {
+            expect([top, chipWidth, chipHeight]).toEqual(chips[0].slice(0, 3));
+            expect(border).toBe("0px");
+            expect(overflow).toBe(0);
+          }
           const bounds = await dock.evaluate((nav) => {
             const { left, right, bottom } = nav.getBoundingClientRect();
             return { left, right, bottom };
@@ -115,6 +140,41 @@ for (const lang of ["fa", "en"] as const) {
       }
     });
   }
+  test(`${lang} catalog menu, search, personal drawer and basket`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/" + lang + "/products");
+    const dock = page.getByRole("navigation", { name: t.store.shortcuts });
+    const dialog = page.getByRole("dialog");
+    await page.getByRole("button", { name: t.nav.menu }).click();
+    await expect(
+      dialog.getByRole("link", { name: t.shop.shop }),
+    ).toHaveAttribute("aria-current", "location");
+    await page.keyboard.press("Escape");
+    await page.locator(".listing .save-product").first().click();
+    await dock.getByRole("button", { name: t.store.personal }).click();
+    await expect(dialog).toContainText(t.catalog.ivory.name);
+    await expect(dialog.getByRole("combobox")).toHaveValue(lang);
+    await page.keyboard.press("Escape");
+    await dock.getByRole("button", { name: t.nav.search }).click();
+    await dialog.getByRole("searchbox").fill(t.catalog.onyx.name);
+    await dialog.getByRole("link").click();
+    await expect(page).toHaveURL("/" + lang + "/products/onyx");
+    await page.getByRole("button", { name: t.cart.add }).click();
+    await expect(page).toHaveURL("/" + lang + "/cart");
+    await page.goto("/" + lang + "/products");
+    await dock.getByRole("button", { name: t.store.personal }).click();
+    await expect(dialog.locator(".recent")).toContainText(t.catalog.onyx.name);
+    await page.keyboard.press("Escape");
+    await expect(dock.locator(".cart-link span")).toHaveText(
+      lang === "fa" ? "۱" : "1",
+    );
+    await dock.locator(".cart-link").click();
+    await expect(page).toHaveURL("/" + lang + "/cart");
+    await expect(page.locator(".bag-lines")).toContainText(t.catalog.onyx.name);
+  });
   test(`${lang} recent products and favourites`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });

@@ -6,7 +6,7 @@ import { Link, useRouter } from "@/config/routing";
 import type { Product } from "@/entities/product";
 import { changeQuantity, maxQuantity, useCart } from "./use-cart";
 
-export function CartLink() {
+export function CartLink({ basket = false }: { basket?: boolean }) {
   const t = useTranslations("cart");
   const fmt = useFormatter();
   const { count } = useCart();
@@ -17,7 +17,7 @@ export function CartLink() {
       aria-label={count ? t("count", { count: fmt.number(count) }) : t("bag")}
       title={t("bag")}
     >
-      <ShoppingCart />
+      {basket ? <ShoppingBasket /> : <ShoppingCart />}
       {count > 0 && <span>{fmt.number(count)}</span>}
     </Link>
   );
