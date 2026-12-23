@@ -3,9 +3,6 @@
   padding-inline: 3px;
 }
 @media (max-width: 26rem) {
-  .site-header .brand span {
-    display: none;
-  }
 }
 .money {
   white-space: nowrap;
@@ -673,9 +670,6 @@
   }
   .checkout-panel {
     padding: 1rem 0.8rem;
-  }
-  .checkout-header .brand span {
-    display: none;
   }
   .checkout-steps {
     font-size: 0.72rem;

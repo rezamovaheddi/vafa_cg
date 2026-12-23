@@ -10,9 +10,9 @@ import { Money } from "@/features/cart/actions";
 
 export function Hero() {
   const t = useTranslations();
-  const [index, setIndex] = useState(featured.length - 1);
+  const [index, setIndex] = useState(0);
   const item = featured[index];
-  const photo = item.gallery?.[0] ?? item.image;
+  const photo = item.image;
   const name = t(`catalog.${item.id}.name`);
   return (
     <section

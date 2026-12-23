@@ -133,9 +133,6 @@ nav [aria-current],
   }
 }
 @media (min-width: 48rem) and (max-width: 62rem) {
-  .site-header .brand span {
-    display: none;
-  }
   .desktop-nav {
     font-size: 0.8rem;
   }
@@ -173,9 +170,6 @@ nav [aria-current],
   }
 }
 @media (max-width: 23rem) {
-  .site-header .brand span {
-    display: none;
-  }
 }
 .store-dock {
   display: none;
