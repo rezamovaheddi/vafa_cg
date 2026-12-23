@@ -1,6 +1,9 @@
 .shop-page {
   padding-bottom: var(--section-space);
 }
+.catalog-page.inner-page {
+  padding-top: calc(var(--header) + clamp(1.1rem, 2.8vw, 2.5rem));
+}
 .crumbs {
   display: flex;
   align-items: center;
@@ -15,60 +18,163 @@
   color: var(--color-antique);
 }
 .shop-heading {
-  margin-bottom: 2.5rem;
+  margin-bottom: clamp(1rem, 2.5vw, 2rem);
 }
-.shop-heading h1.display,
+.shop-heading .copy {
+  margin-top: 0.5rem;
+  font-size: clamp(0.86rem, 1.15vw, 1rem);
+}
+.shop-heading h1.display {
+  font-size: clamp(2.2rem, 5vw, 4.1rem);
+  color: var(--color-brown);
+}
 .detail-panel h1.display {
-  font-size: clamp(2rem, 3vw, 3rem);
+  font-size: clamp(1.85rem, 4vw, 3rem);
   margin-block: 0.5rem;
 }
-.listing {
-  display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
-  gap: clamp(1rem, 3vw, 3rem);
-}
-.filters legend {
-  font-weight: 700;
-  font-size: 1.12rem;
+.category-options {
+  min-inline-size: 0;
   margin-bottom: 0.85rem;
 }
-.filters label {
+.category-chips {
   display: flex;
-  gap: 0.7rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.category-chips label {
+  position: relative;
+  display: flex;
   align-items: center;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
+  padding-inline: clamp(0.6rem, 2vw, 1.05rem);
+  border: var(--border);
+  border-radius: 2rem;
+  color: var(--color-brown);
+  font-size: clamp(0.8rem, 1.5vw, 0.92rem);
+  font-weight: 650;
   cursor: pointer;
 }
-.filters input {
-  accent-color: var(--color-brown);
-  width: 1rem;
-  height: 1rem;
+.category-chips label:has(input:checked) {
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  color: var(--color-paper);
 }
-.filters button {
-  margin-top: 1rem;
-  font-size: 0.92rem;
-  color: var(--color-gold);
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
+.category-chips label:hover:not(:has(input:checked)) {
+  background: var(--color-ivory);
+}
+.category-chips label:has(input:focus-visible) {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+.category-chips input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 .result-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.35rem 0.75rem;
   flex-wrap: wrap;
-  margin-bottom: 1.6rem;
-  padding-bottom: 1rem;
+  margin-bottom: clamp(0.8rem, 2vw, 1.25rem);
+  padding-block: 0.55rem;
+  border-top: var(--border);
   border-bottom: var(--border);
-  font-size: 0.92rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.result-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+}
+.result-summary button {
+  min-height: 2rem;
+  color: var(--color-brown);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-inline: 0.65rem 0.3rem;
+  background: var(--color-ivory);
+  border: var(--border);
+  border-radius: 2rem;
+  color: var(--color-brown);
 }
 .result-bar select {
-  margin-inline-start: 0.65rem;
-  background: var(--color-paper);
-  padding: 0.45rem;
-  border: var(--border);
-  border-radius: 0.3rem;
+  min-height: 2.25rem;
+  padding-inline: 0.2rem;
   cursor: pointer;
+}
+.listing .catalog-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.65rem, 2vw, 1.5rem);
+}
+.listing .product-card {
+  padding: clamp(0.38rem, 1vw, 0.65rem);
+  border: var(--border);
+  border-radius: 1.05rem;
+  background: color-mix(in srgb, white 50%, var(--color-paper));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--color-night) 7%, transparent);
+}
+.listing .product-photo {
+  border-radius: 0.72rem;
+}
+.listing .product-link .display {
+  margin: 0.7rem 0.3rem 0.25rem;
+  color: var(--color-brown);
+  font-size: clamp(0.92rem, 7.5cqi, 1.45rem);
+}
+.listing .card-bottom {
+  gap: 0;
+  padding-inline-start: 0.3rem;
+}
+.listing .money {
+  white-space: normal;
+  font-size: clamp(0.9rem, 6cqi, 1.08rem);
+}
+.listing .card-bottom > .save-product {
+  position: static;
+  flex-shrink: 0;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  background: transparent;
+}
+.listing .save-product:hover,
+.listing .save-product[aria-pressed="true"] {
+  background: var(--color-ivory);
+}
+.listing .quick-view {
+  position: absolute;
+  inset-block-start: clamp(0.65rem, 1.7vw, 1.2rem);
+  inset-inline-end: clamp(0.65rem, 1.7vw, 1.2rem);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: var(--border);
+  background: var(--color-paper);
+  color: var(--color-brown);
+}
+.listing .quick-view:hover {
+  background: var(--color-brown);
+  color: var(--color-paper);
+}
+@media (min-width: 48rem) {
+  .listing .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 70rem) {
+  .listing .catalog-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .product-detail,
 .about-leaf {
@@ -81,26 +187,30 @@
   display: block;
   position: relative;
   width: 100%;
+  border-radius: 1.05rem;
+  overflow: hidden;
+  border: var(--border);
+  background: var(--color-ivory);
   cursor: zoom-in;
 }
 .zoom-trigger > img {
   width: 100%;
   height: auto;
-  max-height: 68svh;
+  max-height: min(65svh, 36rem);
   object-fit: contain;
-  background: #ede9dd;
 }
 .zoom-label {
   position: absolute;
   inset-block-start: 1rem;
   inset-inline-start: 1rem;
-  background: #fffdf5e8;
+  background: var(--color-paper);
   padding: 0.5rem 0.85rem;
   display: flex;
   gap: 0.5rem;
   align-items: center;
   font-size: 0.84rem;
-  border-radius: 0.3rem;
+  border-radius: 2rem;
+  color: var(--color-brown);
 }
 .zoom-photo {
   width: 100%;
@@ -121,13 +231,20 @@
   width: 4.5rem;
   height: 5.5rem;
   object-fit: cover;
+  border-radius: 0.5rem;
+}
+.thumbnails button {
+  border-radius: 0.5rem;
 }
 .thumbnails button[aria-pressed="true"] {
   outline: 2px solid var(--color-brown);
   outline-offset: 3px;
 }
 .detail-panel {
-  padding-top: 1.5rem;
+  border: var(--border);
+  border-radius: 1.05rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: color-mix(in srgb, white 50%, var(--color-paper));
 }
 .detail-panel .sample-note a {
   color: var(--color-gold);
@@ -175,31 +292,32 @@
   text-underline-offset: 0.4rem;
 }
 @media (max-width: 49rem) {
-  .listing,
   .product-detail,
   .about-leaf {
     grid-template-columns: minmax(0, 1fr);
   }
-  .filters fieldset {
-    display: flex;
+  .product-detail {
+    gap: 1rem;
+  }
+  .product-page .crumbs {
+    margin-block: 1.05rem;
     flex-wrap: wrap;
-    gap: 0.25rem 1rem;
   }
-  .filters label {
-    min-height: 2rem;
-    font-size: 0.9rem;
+  .zoom-trigger > img {
+    height: min(94vw, 53svh);
   }
-  .filters button {
-    margin-top: 0.6rem;
-  }
-  .detail-panel {
-    padding-top: 0;
-  }
-  .shop-heading {
-    margin-bottom: 1.5rem;
+  .thumbnails img {
+    width: 3.2rem;
+    height: 3.7rem;
   }
   .contact-panel {
     align-items: start;
     flex-direction: column;
+  }
+}
+@media (max-width: 47.99rem) {
+  .catalog-page,
+  .product-page {
+    --gutter: clamp(0.75rem, 4vw, 1.25rem);
   }
 }

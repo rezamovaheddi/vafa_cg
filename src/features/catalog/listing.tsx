@@ -1,6 +1,7 @@
 "use client";
 import { pushFilters, useLocationPart } from "@/shared/hooks/use-location";
 import { useLocale, useTranslations, useFormatter } from "next-intl";
+import { SlidersHorizontal } from "lucide-react";
 import { categories } from "@/entities/product";
 import { ProductGrid } from "./catalog";
 import { products } from "./data";
@@ -37,9 +38,9 @@ export function Listing() {
     );
   return (
     <div className="listing">
-      <aside className="filters">
-        <fieldset>
-          <legend>{t("catalog.category")}</legend>
+      <fieldset className="category-options">
+        <legend className="sr-only">{t("catalog.category")}</legend>
+        <div className="category-chips">
           {(["", ...categories] as const).map((value) => (
             <label key={value}>
               <input
@@ -51,35 +52,38 @@ export function Listing() {
               {value ? t(`catalog.categories.${value}`) : t("catalog.all")}
             </label>
           ))}
-        </fieldset>
-        <button type="button" onClick={() => update("reset")}>
-          {t("shop.clear")}
-        </button>
-      </aside>
-      <div>
-        <div className="result-bar">
+        </div>
+      </fieldset>
+      <div className="result-bar">
+        <div className="result-summary">
           <span role="status">
             {t("shop.total", {
               count: fmt.number(items.length),
               total: fmt.number(products.length),
             })}
           </span>
-          <label>
-            {t("shop.sort")}
-            <select
-              value={order}
-              onChange={(e) => update("sort", e.target.value)}
-            >
-              {sortOptions.map((o) => (
-                <option key={o} value={o}>
-                  {t(`shop.${o}`)}
-                </option>
-              ))}
-            </select>
-          </label>
+          {(category || order !== "default") && (
+            <button type="button" onClick={() => update("reset")}>
+              {t("shop.clear")}
+            </button>
+          )}
         </div>
-        <ProductGrid items={items} />
+        <label className="sort-control">
+          <SlidersHorizontal size={16} aria-hidden="true" />
+          <span className="sr-only">{t("shop.sort")}</span>
+          <select
+            value={order}
+            onChange={(e) => update("sort", e.target.value)}
+          >
+            {sortOptions.map((o) => (
+              <option key={o} value={o}>
+                {t(`shop.${o}`)}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
+      <ProductGrid items={items} shop />
     </div>
   );
 }

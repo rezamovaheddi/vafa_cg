@@ -99,7 +99,4 @@ footer nav {
   .recent .display {
     font-size: 1.15rem;
   }
-  footer {
-    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
-  }
 }

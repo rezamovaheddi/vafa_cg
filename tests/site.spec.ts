@@ -54,6 +54,32 @@ for (const lang of ["fa", "en"] as const) {
         expect(
           await page.evaluate(() => document.documentElement.scrollWidth),
         ).toBe(width);
+        if (route === "/products" && width < 768) {
+          const cards = page.locator(".catalog-grid article");
+          const [first, second] = await cards.evaluateAll((items) =>
+            items.slice(0, 2).map((card) => {
+              const { x, y } = card.getBoundingClientRect();
+              return { x, y };
+            }),
+          );
+          expect(first.y).toBe(second.y);
+          expect(first.x).not.toBe(second.x);
+
+          const dock = page.getByRole("navigation", {
+            name: t.store.shortcuts,
+          });
+          await expect(dock).toHaveCSS("position", "fixed");
+          await expect(
+            dock.getByRole("link", { name: t.shop.shop }),
+          ).toHaveAttribute("aria-current", "page");
+          const bounds = await dock.evaluate((nav) => {
+            const { left, right, bottom } = nav.getBoundingClientRect();
+            return { left, right, bottom };
+          });
+          expect(bounds.left).toBeGreaterThan(0);
+          expect(bounds.right).toBeLessThan(width);
+          expect(bounds.bottom).toBeLessThan(height);
+        }
         if (!route) {
           await expect(page.locator(".hero-banner img")).toBeVisible();
           await expect(page.locator(".hero-banner h1")).toHaveText(

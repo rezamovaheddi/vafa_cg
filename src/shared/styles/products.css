@@ -110,7 +110,7 @@
   min-width: 2.65rem;
   border-radius: 50%;
 }
-.product-card > .save-product {
+.card-bottom > .save-product {
   position: absolute;
   inset-block-start: 0.8rem;
   inset-inline-end: 0.8rem;
@@ -139,7 +139,7 @@
     min-width: 2.2rem;
     min-height: 2.2rem;
   }
-  .product-card > .save-product {
+  .card-bottom > .save-product {
     inset-block-start: 0.45rem;
     inset-inline-end: 0.45rem;
   }

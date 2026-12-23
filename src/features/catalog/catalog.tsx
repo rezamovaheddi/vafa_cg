@@ -40,7 +40,13 @@ export function Catalog() {
   ));
 }
 
-export function ProductGrid({ items }: { items: readonly Product[] }) {
+export function ProductGrid({
+  items,
+  shop = false,
+}: {
+  items: readonly Product[];
+  shop?: boolean;
+}) {
   const t = useTranslations("catalog");
   return (
     <div className="catalog-grid" aria-live="polite">
@@ -53,14 +59,14 @@ export function ProductGrid({ items }: { items: readonly Product[] }) {
               className="product-link"
               aria-label={name}
             >
-              <ProductArt item={item} />
-              <Typography as="h3">{name}</Typography>
+              <ProductArt item={item} shop={shop} />
+              <Typography as={shop ? "h2" : "h3"}>{name}</Typography>
             </Link>
             <div className="card-bottom">
               <Money amount={item.priceToman} />
-              <QuickView item={item} />
+              <QuickView item={item} compact={shop} />
+              <SaveProduct id={item.id} />
             </div>
-            <SaveProduct id={item.id} />
           </Card>
         );
       })}
