@@ -169,6 +169,40 @@ for (const lang of ["fa", "en"] as const) {
     await page.keyboard.press("Escape");
     await expect(page.locator(".zoom-trigger")).toBeFocused();
   });
+  test(`${lang} product card opens a borderless gallery and adds the selected quantity`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/" + lang + "/products");
+    const card = page.locator(".product-card").nth(1);
+    await expect(card).toHaveCSS("border-width", "0px");
+    await card.locator(".money").click({ force: true });
+    await expect(page).toHaveURL("/" + lang + "/products/onyx");
+    await expect(page.locator(".zoom-trigger")).toHaveCSS(
+      "border-width",
+      "0px",
+    );
+    const quantity = page.locator(".product-detail .quantity");
+    await expect(quantity.getByRole("button").first()).toBeDisabled();
+    await quantity.getByRole("button").last().click();
+    await expect(page.locator(".buy-row .money bdi")).toHaveText(
+      lang === "fa" ? "۸۴۰٬۰۰۰" : "840,000",
+    );
+    const add = page.getByRole("button", { name: t.cart.add });
+    await expect(add).toHaveCSS("background-color", "rgb(0, 0, 0)");
+    const icon = add.locator(".basket-icon");
+    await expect(icon).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(icon.locator("svg")).toHaveCSS("color", "rgb(0, 0, 0)");
+    expect((await icon.boundingBox())!.x).toBeGreaterThan(
+      (await add.getByText(t.cart.add).boundingBox())!.x,
+    );
+    await add.click();
+    await expect(page).toHaveURL("/" + lang + "/cart");
+    await expect(page.locator(".bag-lines output")).toHaveText(
+      lang === "fa" ? "۲" : "2",
+    );
+  });
   test(`${lang} quick view and favourites`, async ({ page }) => {
     await page.goto("/" + lang);
     const dialog = page.getByRole("dialog");

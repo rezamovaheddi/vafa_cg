@@ -117,7 +117,9 @@ export function Navbar() {
       <nav
         className="store-dock"
         aria-label={store("shortcuts")}
-        data-visible={scrolled || path !== "/"}
+        data-visible={
+          !path.startsWith("/products/") && (scrolled || path !== "/")
+        }
       >
         <Link href="/" aria-current={path === "/" ? "page" : undefined}>
           <House />

@@ -166,6 +166,7 @@
     "bag": "Cart",
     "count": "Cart, {count} items",
     "add": "Add to cart",
+    "totalPrice": "Total price",
     "currency": "toman",
     "delivery": "Delivery",
     "review": "Payment",
