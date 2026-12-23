@@ -1,7 +1,8 @@
 "use client";
 import { pushFilters, useLocationPart } from "@/shared/hooks/use-location";
 import { useLocale, useTranslations, useFormatter } from "next-intl";
-import { SlidersHorizontal } from "lucide-react";
+import { MenuButton } from "../navigation/navbar";
+import { SlidersVertical } from "lucide-react";
 import { categories } from "@/entities/product";
 import { ProductGrid } from "./catalog";
 import { products } from "./data";
@@ -38,25 +39,10 @@ export function Listing() {
     );
   return (
     <div className="listing">
-      <fieldset className="category-options">
-        <legend className="sr-only">{t("catalog.category")}</legend>
-        <div className="category-chips">
-          {(["", ...categories] as const).map((value) => (
-            <label key={value}>
-              <input
-                type="radio"
-                name="category"
-                checked={(category ?? "") === value}
-                onChange={() => update("category", value)}
-              />
-              {value ? t(`catalog.categories.${value}`) : t("catalog.all")}
-            </label>
-          ))}
-        </div>
-      </fieldset>
       <div className="result-bar">
+        <MenuButton standalone />
         <div className="result-summary">
-          <span role="status">
+          <span role="status" className="sr-only">
             {t("shop.total", {
               count: fmt.number(items.length),
               total: fmt.number(products.length),
@@ -68,8 +54,12 @@ export function Listing() {
             </button>
           )}
         </div>
-        <label className="sort-control">
-          <SlidersHorizontal size={16} aria-hidden="true" />
+        <label
+          className="sort-control"
+          title={t("shop.sort")}
+          data-sorted={order !== "default"}
+        >
+          <SlidersVertical size={23} strokeWidth={1.7} aria-hidden="true" />
           <span className="sr-only">{t("shop.sort")}</span>
           <select
             value={order}
@@ -83,6 +73,29 @@ export function Listing() {
           </select>
         </label>
       </div>
+      <fieldset className="category-options">
+        <legend className="sr-only">{t("catalog.category")}</legend>
+        <div className="category-chips">
+          {(["", ...categories] as const).map((value) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="category"
+                aria-label={
+                  value ? t(`catalog.categories.${value}`) : t("catalog.all")
+                }
+                checked={(category ?? "") === value}
+                onChange={() => update("category", value)}
+              />
+              {value === "papers" || value === "tools"
+                ? t(`shop.${value}`)
+                : value
+                  ? t(`catalog.categories.${value}`)
+                  : t("catalog.all")}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <ProductGrid items={items} shop />
     </div>
   );

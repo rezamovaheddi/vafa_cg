@@ -132,11 +132,14 @@
     "hint": "Tap the heart on a product to save it here."
   },
   "store": {
+    "personal": "My Vafa",
     "recent": "Recently viewed",
     "clear": "Clear history",
     "shortcuts": "Quick links"
   },
   "shop": {
+    "papers": "Papers",
+    "tools": "Tools",
     "shop": "Shop",
     "browse": "Browse all products",
     "filters": "Filter products",
@@ -166,6 +169,7 @@
     "bag": "Cart",
     "count": "Cart, {count} items",
     "add": "Add to cart",
+    "totalPrice": "Total price",
     "currency": "toman",
     "delivery": "Delivery",
     "review": "Payment",

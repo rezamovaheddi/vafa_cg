@@ -5,6 +5,7 @@ import { CartLink } from "@/features/cart/actions";
 import {
   ArrowRight,
   Menu,
+  UserRound,
   LayoutGrid,
   ArrowLeftRight,
   House,
@@ -17,7 +18,8 @@ import { pages } from "@/shared/constants/brand";
 import { useScrolled } from "@/shared/hooks/use-scrolled";
 import { LanguageSwitcher } from "../localization/language-switcher";
 import { ProductSearch } from "../catalog/search";
-import { Favourites } from "../saved/favourites";
+import { Favourites, SavedItems } from "../saved/favourites";
+import { RecentlyViewed } from "../home/recent";
 import { Brand } from "./brand";
 
 export function Navbar() {
@@ -25,7 +27,6 @@ export function Navbar() {
     path = usePathname(),
     scrolled = useScrolled();
   const store = useTranslations("store");
-  const [open, setOpen] = useState(false);
   const [catalog, setCatalog] = useState(false);
   useEffect(() => {
     const section = document.getElementById("catalog");
@@ -38,6 +39,15 @@ export function Navbar() {
     return () => observer.disconnect();
   }, [path]);
   const shop = useTranslations("shop");
+  if (path === "/products")
+    return (
+      <>
+        <a href="#main" className="skip">
+          {t("skip")}
+        </a>
+        <CatalogDock />
+      </>
+    );
   if (path === "/cart")
     return (
       <header className="checkout-header">
@@ -51,43 +61,12 @@ export function Navbar() {
         </div>
       </header>
     );
-  const links = [
-    {
-      href: pages.home,
-      label: t("home"),
-      active: path === "/" && !(scrolled && catalog),
-    },
-    {
-      href: pages.catalog,
-      label: t("catalog"),
-      active: path === "/" && scrolled && catalog,
-    },
-    {
-      href: "/products",
-      label: shop("shop"),
-      active: path.startsWith("/products"),
-    },
-    {
-      href: pages.collection,
-      label: t("collection"),
-      active: path === pages.collection,
-    },
-    { href: pages.about, label: t("about"), active: path === pages.about },
-  ].map(({ href, label, active }) => (
-    <Link
-      href={href}
-      key={href}
-      aria-current={active ? "location" : undefined}
-      onClick={() => setOpen(false)}
-    >
-      {label}
-    </Link>
-  ));
   return (
     <>
       <a href="#main" className="skip">
         {t("skip")}
       </a>
+
       <header className="site-header" data-scrolled={scrolled || path !== "/"}>
         <div className="header-bar shell">
           <Brand />
@@ -95,44 +74,29 @@ export function Navbar() {
             aria-label={t("menu")}
             className="desktop-nav label hidden md:flex"
           >
-            {links}
+            <MenuLinks catalog={scrolled && catalog} />
           </nav>
           <div className="nav-actions">
             <ProductSearch />
             <Favourites />
             <CartLink />
             <LanguageSwitcher />
-            <IconButton
-              aria-label={t("menu")}
-              aria-expanded={open}
-              aria-haspopup="dialog"
-              className="menu-toggle md:hidden!"
-              onClick={() => setOpen(true)}
-            >
-              <Menu strokeWidth={1.4} />
-            </IconButton>
+            <MenuButton catalog={scrolled && catalog} />
           </div>
         </div>
       </header>
       <nav
         className="store-dock"
         aria-label={store("shortcuts")}
-        data-visible={scrolled || path !== "/"}
+        data-visible={
+          !path.startsWith("/products/") && (scrolled || path !== "/")
+        }
       >
         <Link href="/" aria-current={path === "/" ? "page" : undefined}>
           <House />
           {t("home")}
         </Link>
-        <Link
-          href="/products"
-          aria-current={
-            path === "/products"
-              ? "page"
-              : path.startsWith("/products/")
-                ? "location"
-                : undefined
-          }
-        >
+        <Link href="/products">
           <LayoutGrid />
           {shop("shop")}
         </Link>
@@ -151,6 +115,89 @@ export function Navbar() {
           {t("about")}
         </Link>
       </nav>
+    </>
+  );
+}
+
+function MenuLinks({
+  catalog,
+  onClick,
+}: {
+  catalog: boolean;
+  onClick?: () => void;
+}) {
+  const t = useTranslations("nav");
+  const shop = useTranslations("shop");
+  const path = usePathname();
+  return [
+    {
+      href: pages.home,
+      label: t("home"),
+      active: path === "/" && !catalog,
+    },
+    {
+      href: pages.catalog,
+      label: t("catalog"),
+      active: path === "/" && catalog,
+    },
+    {
+      href: "/products",
+      label: shop("shop"),
+      active: path.startsWith("/products"),
+    },
+    {
+      href: pages.collection,
+      label: t("collection"),
+      active: path === pages.collection,
+    },
+    { href: pages.about, label: t("about"), active: path === pages.about },
+  ].map(({ href, label, active }) => (
+    <Link
+      href={href}
+      key={href}
+      aria-current={active ? "location" : undefined}
+      onClick={onClick}
+    >
+      {label}
+    </Link>
+  ));
+}
+
+export function MenuButton({
+  catalog = false,
+  standalone = false,
+}: {
+  catalog?: boolean;
+  standalone?: boolean;
+}) {
+  const t = useTranslations("nav");
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <IconButton
+        aria-label={t("menu")}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        className={standalone ? "catalog-menu" : "menu-toggle md:hidden!"}
+        onClick={() => setOpen(true)}
+      >
+        {standalone ? (
+          <svg
+            width="26"
+            height="24"
+            viewBox="0 0 26 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M2 6h11M2 12h22M13 18h11" />
+          </svg>
+        ) : (
+          <Menu strokeWidth={1.4} />
+        )}
+      </IconButton>
       <Drawer
         label={t("menu")}
         closeLabel={t("close")}
@@ -163,8 +210,46 @@ export function Navbar() {
             className="mobile-nav flex flex-col mt-14"
             aria-label={t("menu")}
           >
-            {links}
+            <MenuLinks catalog={catalog} onClick={() => setOpen(false)} />
           </nav>
+        </div>
+      </Drawer>
+    </>
+  );
+}
+
+function CatalogDock() {
+  const t = useTranslations();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  return (
+    <>
+      <nav className="catalog-dock" aria-label={t("store.shortcuts")}>
+        <Link href="/" className="icon-button" aria-label={t("nav.home")}>
+          <House />
+        </Link>
+        <ProductSearch />
+        <CartLink basket />
+        <IconButton
+          aria-label={t("store.personal")}
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+        >
+          <UserRound />
+        </IconButton>
+      </nav>
+      <Drawer
+        label={t("store.personal")}
+        open={open}
+        onClose={close}
+        closeLabel={t("nav.close")}
+      >
+        <div className="personal-panel">
+          <h2 className="display">{t("store.personal")}</h2>
+          <LanguageSwitcher />
+          <SavedItems onClose={close} />
+          <RecentlyViewed />
         </div>
       </Drawer>
     </>

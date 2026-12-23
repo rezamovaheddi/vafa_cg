@@ -65,55 +65,61 @@ export function Favourites() {
         onClose={close}
       >
         <div className="px-6 pt-6 pb-12">
-          <Typography className="saved-title pe-12 mb-9">
-            {t("saved.title")}
-          </Typography>
-          {!items.length ? (
-            <EmptyState>
-              <Heart
-                className="mx-auto mb-6 text-gold"
-                size={40}
-                strokeWidth={1}
-              />
-              {t("saved.empty")}
-              <p className="text-sm text-muted mt-2">{t("saved.hint")}</p>
-            </EmptyState>
-          ) : (
-            <ul>
-              {items.map((item) => (
-                <li
-                  className="flex items-center border-t border-line py-4"
-                  key={item.id}
-                >
-                  <Link
-                    href={productPath(item.id)}
-                    className="flex items-center gap-4 grow"
-                    onClick={close}
-                  >
-                    <Image
-                      src={item.image}
-                      className="rounded-xl"
-                      width={78}
-                      height={78}
-                      alt=""
-                    />
-                    <span>
-                      {t(`catalog.${item.id}.name`)}
-                      <small className="block text-muted">
-                        {t(`catalog.${item.id}.pack`)}
-                      </small>
-                    </span>
-                  </Link>
-                  <SaveProduct id={item.id} />
-                </li>
-              ))}
-            </ul>
-          )}
+          <SavedItems onClose={close} />
           <ButtonLink className="w-full mt-6" href="/products" onClick={close}>
             {t("hero.explore")}
           </ButtonLink>
         </div>
       </Drawer>
+    </>
+  );
+}
+
+export function SavedItems({ onClose }: { onClose: () => void }) {
+  const t = useTranslations();
+  const { items } = useSaved();
+  return (
+    <>
+      <Typography className="saved-title pe-12 mb-9">
+        {t("saved.title")}
+      </Typography>
+      {!items.length ? (
+        <EmptyState>
+          <Heart className="mx-auto mb-6 text-gold" size={40} strokeWidth={1} />
+          {t("saved.empty")}
+          <p className="text-sm text-muted mt-2">{t("saved.hint")}</p>
+        </EmptyState>
+      ) : (
+        <ul>
+          {items.map((item) => (
+            <li
+              className="flex items-center border-t border-line py-4"
+              key={item.id}
+            >
+              <Link
+                href={productPath(item.id)}
+                className="flex items-center gap-4 grow"
+                onClick={onClose}
+              >
+                <Image
+                  src={item.image}
+                  className="rounded-xl"
+                  width={78}
+                  height={78}
+                  alt=""
+                />
+                <span>
+                  {t(`catalog.${item.id}.name`)}
+                  <small className="block text-muted">
+                    {t(`catalog.${item.id}.pack`)}
+                  </small>
+                </span>
+              </Link>
+              <SaveProduct id={item.id} />
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   );
 }

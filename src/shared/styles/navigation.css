@@ -233,3 +233,72 @@ nav [aria-current],
     stroke-width: 1.6;
   }
 }
+
+html:has(.catalog-dock) {
+  --dock-offset: calc(1.1rem + env(safe-area-inset-bottom));
+  scroll-padding-block: 1rem calc(4.5rem + var(--dock-offset));
+}
+body:has(.catalog-dock) footer {
+  padding-bottom: calc(5.5rem + var(--dock-offset));
+}
+.catalog-dock {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: var(--dock-offset);
+  margin-inline: auto;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: clamp(14.5rem, 70vw, 20rem);
+  padding: 0.45rem 0.55rem;
+  background: var(--color-night);
+  border-radius: 1.55rem;
+  box-shadow:
+    inset 0 1px 1px #ffffff36,
+    0 3px 6px #151c1326,
+    0 12px 25px -5px #151c1359;
+}
+.catalog-dock > .icon-button {
+  position: relative;
+  border: none;
+  color: var(--color-paper);
+  width: 2.8rem;
+  height: 2.8rem;
+}
+.catalog-dock > .icon-button svg {
+  width: 1.55rem;
+  height: 1.55rem;
+  stroke-width: 1.7;
+}
+.catalog-dock > .icon-button:focus-visible {
+  outline-offset: 0;
+  outline-color: var(--color-honey);
+}
+.catalog-dock .search-trigger span {
+  display: none;
+}
+.catalog-dock .cart-link span {
+  inset-inline-end: auto;
+  right: 0;
+  background: var(--color-honey);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.personal-panel {
+  padding: 1.6rem;
+}
+.personal-panel .display {
+  font-size: 1.4rem;
+}
+.personal-panel > h2:first-child {
+  font-size: 1.85rem;
+  padding-inline-end: 3rem;
+}
+.personal-panel .language {
+  width: fit-content;
+  margin-block: 1rem 2rem;
+}
+.personal-panel .recent {
+  margin-block: 2rem;
+}
