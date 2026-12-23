@@ -57,10 +57,8 @@
   }
 }
 body:has(.hero-banner) main {
-  background-image:
-    linear-gradient(#f7f3e8ec, #f7f3e8ec),
-    url("/images/tobacco/tobacco-wallpaper.svg");
-  background-size: 420px 520px;
+  background: #fffdf9;
+  display: flow-root;
 }
 .shell {
   width: min(calc(100% - var(--gutter) * 2), var(--max));
