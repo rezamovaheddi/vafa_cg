@@ -49,7 +49,14 @@ for (const lang of ["fa", "en"] as const) {
           "dir",
           lang === "fa" ? "rtl" : "ltr",
         );
-        await expect(page.locator("h1")).toBeInViewport();
+        if (route === "/products") {
+          await expect(
+            page.getByRole("heading", { name: t.shop.selection, level: 1 }),
+          ).toHaveCount(1);
+          await expect(page.locator(".category-chips")).toBeInViewport();
+        } else {
+          await expect(page.locator("h1")).toBeInViewport();
+        }
         await page.evaluate(() => document.fonts.ready);
         expect(
           await page.evaluate(() => document.documentElement.scrollWidth),
