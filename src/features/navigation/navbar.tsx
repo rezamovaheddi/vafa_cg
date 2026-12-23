@@ -119,19 +119,34 @@ export function Navbar() {
         aria-label={store("shortcuts")}
         data-visible={scrolled || path !== "/"}
       >
-        <Link href="/">
+        <Link href="/" aria-current={path === "/" ? "page" : undefined}>
           <House />
           {t("home")}
         </Link>
-        <Link href="/products">
+        <Link
+          href="/products"
+          aria-current={
+            path === "/products"
+              ? "page"
+              : path.startsWith("/products/")
+                ? "location"
+                : undefined
+          }
+        >
           <LayoutGrid />
           {shop("shop")}
         </Link>
-        <Link href={pages.collection}>
+        <Link
+          href={pages.collection}
+          aria-current={path === pages.collection ? "page" : undefined}
+        >
           <ArrowLeftRight />
           {t("collection")}
         </Link>
-        <Link href={pages.about}>
+        <Link
+          href={pages.about}
+          aria-current={path === pages.about ? "page" : undefined}
+        >
           <Leaf />
           {t("about")}
         </Link>

@@ -180,36 +180,52 @@ nav [aria-current],
 .store-dock {
   display: none;
 }
-@media (max-width: 47.99rem) and (min-height: 34rem) {
-  html {
-    scroll-padding-bottom: 5rem;
+@media (max-width: 47.99rem) {
+  html:has(.store-dock[data-visible="true"]) {
+    --dock-offset: calc(0.75rem + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(4.5rem + var(--dock-offset));
   }
-  footer {
-    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  body:has(.store-dock[data-visible="true"]) footer {
+    padding-bottom: calc(5.5rem + var(--dock-offset));
   }
   .store-dock[data-visible="true"] {
     position: fixed;
-    bottom: 0;
+    inset-block-end: var(--dock-offset);
     inset-inline: 0;
+    width: min(86%, 21rem);
+    margin-inline: auto;
     z-index: var(--z-header);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: #fffefaf7;
-    border-top: var(--border);
-    box-shadow: 0 -4px 20px #3524190a;
-    padding: 0.35rem 0.2rem calc(0.35rem + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.2rem;
+    background: var(--color-night);
+    color: var(--color-paper);
+    border: 1px solid var(--color-gold);
+    border-radius: 2.25rem;
+    box-shadow: 0 8px 26px
+      color-mix(in srgb, var(--color-night) 26%, transparent);
+    padding: 0.3rem;
   }
   .store-dock a {
     display: flex;
     flex-direction: column;
-    gap: 0.37rem;
+    gap: 0.24rem;
     align-items: center;
     justify-content: center;
     min-height: 3.4rem;
-    font-size: clamp(0.65rem, 2.85vw, 0.8rem);
-    font-weight: 550;
+    border-radius: 1.75rem;
+    font-size: clamp(0.65rem, 2.85vw, 0.76rem);
+    font-weight: 650;
     text-align: center;
     line-height: 1.1;
+  }
+  .store-dock a:is([aria-current], :hover) {
+    background: var(--color-gold);
+    color: var(--color-paper);
+  }
+  .store-dock a:focus-visible {
+    outline-color: var(--color-honey);
+    outline-offset: -2px;
   }
   .store-dock svg {
     width: 1.35rem;

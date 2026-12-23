@@ -2,7 +2,7 @@
 import { AddToCart } from "@/features/cart/actions";
 import { useState } from "react";
 import Image from "next/image";
-import { Eye } from "lucide-react";
+import { Eye, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ButtonLink, Typography } from "@/shared/ui";
 import { Modal } from "@/shared/ui/dialog";
@@ -11,7 +11,13 @@ import type { Product } from "@/entities/product";
 import { Specifications } from "./specifications";
 import { productPath } from "./data";
 
-export function QuickView({ item }: { item: Product }) {
+export function QuickView({
+  item,
+  compact = false,
+}: {
+  item: Product;
+  compact?: boolean;
+}) {
   const t = useTranslations("catalog");
   const nav = useTranslations("nav");
   const [open, setOpen] = useState(false);
@@ -27,8 +33,8 @@ export function QuickView({ item }: { item: Product }) {
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        <Eye size={18} />
-        <span>{t("quick")}</span>
+        {compact ? <Plus size={19} /> : <Eye size={18} />}
+        {!compact && <span>{t("quick")}</span>}
       </button>
       <Modal
         open={open}

@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Listing } from "@/features/catalog/listing";
-import { Breadcrumbs } from "@/features/catalog/breadcrumbs";
 import { Container, Typography } from "@/shared/ui";
 import { localizedMetadata } from "@/shared/lib/metadata";
 import type { PageProps } from "@/shared/types/i18n";
@@ -14,8 +13,7 @@ export default async function Products({ params }: PageProps) {
   setRequestLocale(locale);
   const t = await getTranslations();
   return (
-    <Container className="inner-page shop-page">
-      <Breadcrumbs current={t("shop.shop")} />
+    <Container className="inner-page shop-page catalog-page">
       <div className="shop-heading">
         <Typography as="h1">{t("shop.selection")}</Typography>
         <p className="copy">{t("catalog.sampleNote")}</p>
