@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- The standalone Next.js entry point uses CommonJS. */
 process.env.NODE_ENV='production';
 process.env.HOSTNAME='127.0.0.1';
 process.env.NEXT_PUBLIC_SITE_URL='https://doodlands.ir';

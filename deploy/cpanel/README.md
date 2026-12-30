@@ -4,7 +4,7 @@ This deployment serves the standalone Next.js build of 21da6df with CloudLinux N
 
 ## Layout
 
-- Extract the Next standalone bundle with its public and .next/static directories in ~/vafa-web-21da6df. Put site.cjs beside server.js. Check the Node binary path in index.php when changing hosts.
+- Extract the Next standalone bundle with its public and .next/static directories in ~/vafa-web-current. Put site.cjs beside server.js. Check the Node binary path in index.php when changing hosts.
 - Put index.php in public_html and append rules.conf to the existing .htaccess. Preserve cPanel directives. Require HTTPS on the domain.
 - Keep db.php, vafa-api.php, checkout.php and store.php in the account home outside public_html. Import schema.sql into a dedicated MariaDB 11 database. This creates tables and does not migrate PostgreSQL rows.
 - Set ~/.vafa.env to a single line of the form DATABASE_URL=mysql://USER:URL_ENCODED_PASSWORD@localhost:3306/DATABASE and restrict permissions to 0600. Keep credentials and the separate initial admin login outside Git. Change the initial password after sign-in and remove the bootstrap login file.

@@ -1,6 +1,6 @@
 <?php
 ini_set('display_errors','0');
-$dir=dirname(__DIR__).'/vafa-web-21da6df';
+$dir=dirname(__DIR__).'/vafa-web-current';
 $uri=$_SERVER['REQUEST_URI'];
 if(!preg_match('~^/(?!/)[^\x00-\x20]*$~D',$uri)){http_response_code(400);exit;}
 if(str_starts_with($uri,'/api/')){require dirname(__DIR__).'/vafa-api.php';exit;}
