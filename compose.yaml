@@ -1,0 +1,93 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: vafa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vafa-dev}
+      POSTGRES_DB: vafa
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vafa"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    hostname: rabbitmq
+    volumes: [broker:/var/lib/rabbitmq]
+    environment:
+      RABBITMQ_DEFAULT_USER: vafa
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-vafa-dev}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-}
+      SMTP_ADDR: ${SMTP_ADDR:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_ALLOW_PLAIN: ${SMTP_ALLOW_PLAIN:-}
+      ZARINPAL_MERCHANT_ID: ${ZARINPAL_MERCHANT_ID:-}
+      ZARINPAL_MODE: ${ZARINPAL_MODE:-}
+      APP_ENV: ${APP_ENV:-development}
+      APP_ORIGINS: ${APP_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      JWT_SECRET: ${JWT_SECRET:-development-vafa-change-before-deploying}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@vafa.test}
+      DATABASE_URL: postgres://vafa:${POSTGRES_PASSWORD:-vafa-dev}@postgres:5432/vafa?sslmode=disable
+      REDIS_ADDR: redis:6379
+      RABBITMQ_URL: amqp://vafa:${RABBITMQ_PASSWORD:-vafa-dev}@rabbitmq:5672/
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-Y",
+          "off",
+          "-qO-",
+          "http://127.0.0.1:8090/health/ready",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  web:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      VAFA_API_URL: http://api:8090
+    depends_on:
+      api: { condition: service_started }
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/account').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  database:
+  broker:
