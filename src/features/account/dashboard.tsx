@@ -31,7 +31,7 @@ import { products, productPath } from "@/features/catalog/data";
 import { useSaved } from "@/features/saved/use-saved";
 import { SaveProduct } from "@/features/saved/favourites";
 import type { Product } from "@/entities/product";
-import { useAccount, changeQuantity, samplePrices, cartLines } from "./store";
+import { useAccount, changeQuantity, cartLines } from "./store";
 import { EmptyPanel } from "./empty-panel";
 import { CartView, OrdersView, DeliveryForm } from "./purchases";
 
@@ -132,10 +132,7 @@ function ProductTiles({ items }: { items: readonly Product[] }) {
             </div>
             <div className="card-content">
               <small>
-                {t(`catalog.${p.id}.cut`)} <span>·</span>{" "}
-                {t("catalog.grams", {
-                  value: p.weightGrams.toLocaleString(locale),
-                })}
+                {t(`catalog.${p.id}.pack`)}
               </small>
               <h3>
                 <Link href={productPath(p.id)}>
@@ -145,7 +142,7 @@ function ProductTiles({ items }: { items: readonly Product[] }) {
               <div className="tile-base">
                 <span>
                   {t("account.money", {
-                    amount: samplePrices[p.id].toLocaleString(locale),
+                    amount: p.priceToman.toLocaleString(locale),
                   })}
                 </span>
                 <button

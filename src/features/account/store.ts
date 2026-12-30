@@ -3,11 +3,6 @@ import { useMemo, useSyncExternalStore } from "react";
 import { products } from "@/features/catalog/data";
 import type { ProductId } from "@/entities/product";
 
-export const samplePrices: Record<ProductId, number> = {
-  ivory: 320000,
-  onyx: 380000,
-  garnet: 350000,
-};
 export type Cart = Partial<Record<ProductId, number>>;
 export type Delivery = { name: string; address: string };
 export type Order = {
@@ -79,7 +74,7 @@ export function cartLines(cart: Cart) {
     .filter((p) => (cart[p.id] ?? 0) > 0)
     .map((p) => ({
       id: p.id,
-      price: samplePrices[p.id],
+      price: p.priceToman,
       quantity: cart[p.id]!,
     }));
 }
