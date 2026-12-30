@@ -33,6 +33,7 @@ export function Footer() {
           <a dir="ltr" href={`tel:${phone}`}>
             {t("about.phone")}
           </a>
+          <Link href="/account">{t("account.title")}</Link>
           <Link href="/about">{t("nav.about")}</Link>
           <a href={whatsapp}>{t("about.chat")}</a>
         </nav>

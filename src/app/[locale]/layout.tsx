@@ -1,3 +1,4 @@
+import { StorefrontChrome } from "@/features/navigation/storefront-chrome";
 import { cookies } from "next/headers";
 import { AgeGate } from "@/features/age/age-gate";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -40,11 +41,15 @@ export default async function Layout({
           <AgeGate denied={denied}>
             {!denied && (
               <MotionProvider>
-                <Navbar />
+                <StorefrontChrome>
+                  <Navbar />
+                </StorefrontChrome>
                 <main id="main" tabIndex={-1}>
                   {children}
                 </main>
-                <Footer />
+                <StorefrontChrome>
+                  <Footer />
+                </StorefrontChrome>
               </MotionProvider>
             )}
           </AgeGate>
