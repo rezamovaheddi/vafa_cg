@@ -191,6 +191,12 @@ export function CartView() {
             }
             setBusy(true);
             try {
+    const eligibility = await fetch("/api/v1/purchase-eligibility", {cache:"no-store"}).catch(() => null);
+    if (!eligibility?.ok) {
+      if(eligibility?.status===401) window.location.assign("/account");
+      else setError(locale==="fa"?"خرید به تاریخ تولد ثبت‌شده و ۱۸ سال تمام نیاز دارد.":"Purchases require a registered date of birth and a minimum age of 18.");
+      return;
+    }
               if (await placeOrder(review, recipient)) {
                 setReview(null);
                 router.replace("/account?view=orders");

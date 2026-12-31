@@ -3,12 +3,15 @@ export type User = {
   name: string;
   email: string;
   phone: string;
+  birth_date?: string | null;
   role: "admin" | "seller" | "customer";
 };
 
 const messages: Record<string, string> = {
   recovery_unavailable: "ارسال ایمیل بازیابی در دسترس نیست.",
   invalid_reset: "لینک بازیابی منقضی یا استفاده شده است.",
+  age_restricted: "خرید فقط برای افراد ۱۸ سال تمام مجاز است. اگر تاریخ تولدتان ثبت نشده، پروفایل را تکمیل کنید.",
+  invalid_birth_date: "تاریخ تولد معتبر وارد کنید.",
   invalid_coupon: "کد تخفیف معتبر نیست یا سقف استفاده تمام شده است.",
   payment_unavailable: "درگاه آنلاین تنظیم نشده است.",
   payment_in_progress: "درخواست پرداخت برخط برای این سفارش ثبت شده است.",

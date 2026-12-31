@@ -358,6 +358,7 @@ export function Workspace({
                 value={user.phone}
                 required={false}
               />
+              {!user.birth_date && <Field name="birth_date" type="date" label="تاریخ تولد (میلادی)" required={false} />}
               <p dir="ltr">{user.email}</p>
               <button className="vp-primary" disabled={busy}>
                 ذخیره پروفایل

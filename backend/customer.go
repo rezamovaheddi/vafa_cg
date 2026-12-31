@@ -21,7 +21,7 @@ func (a *app) customerRoutes(r *gin.RouterGroup) {
 		a.query(c, list+"SELECT id,status,total,created_at FROM orders WHERE user_id=$1 ORDER BY id DESC LIMIT 30 OFFSET $2) row", current(c).ID, offset(c))
 	})
 	r.GET("/orders/:id", a.orderDetails)
-	r.POST("/orders", a.checkout)
+	r.POST("/orders", a.purchaseAge,a.checkout)
 	r.GET("/cart", func(c *gin.Context) {
 		id := current(c).ID
 		a.cached(c, userKey("cart", id), list+`SELECT i.product_id,concat_ws(' — ',p.name,nullif(p.edition,'')) AS name,p.status,p.stock,i.quantity,coalesce(p.discount_price,p.price) AS price FROM cart_items i JOIN products p ON p.id=i.product_id WHERE i.user_id=$1 ORDER BY p.id) row`, id)
@@ -269,4 +269,11 @@ func record(ctx context.Context, tx *sql.Tx, topic string, subject, actor, recip
 	}
 	_, err := tx.ExecContext(ctx, "INSERT INTO outbox_events(topic,subject_id,user_id,message) VALUES($1,$2,$3,$4)", topic, subject, recipient, message)
 	return err
+}
+
+func (a *app) purchaseAge(c *gin.Context){
+ var eligible bool
+ err:=a.db.QueryRowContext(c.Request.Context(),"SELECT COALESCE(birth_date <= (now() AT TIME ZONE 'UTC')::date - interval '18 years',false) FROM users WHERE id=$1",current(c).ID).Scan(&eligible)
+ if err!=nil||!eligible {c.Abort(); fail(c,403,"age_restricted");return}
+ c.Next()
 }

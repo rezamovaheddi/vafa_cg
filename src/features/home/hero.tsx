@@ -26,7 +26,7 @@ export function Hero() {
           fill
           sizes="(max-width: 700px) 100vw, 52vw"
           preload
-          quality={88}
+          quality={75}
         />
       </div>
       <div className="hero-copy">

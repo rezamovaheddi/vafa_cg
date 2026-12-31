@@ -186,6 +186,7 @@ export function Checkout() {
   const cart = useCart();
   const requested = useSearchParams().get("step");
   const [data, setData] = useState(blank);
+  const [purchaseError,setPurchaseError]=useState("");
   const [reviewed, setReviewed] = useState(false);
   const [attempted, setAttempted] = useState(false);
   const [method, setMethod] = useState<Method>("post");
@@ -203,7 +204,7 @@ export function Checkout() {
         : "bag";
   const fee = step === "bag" ? 0 : shipping[method];
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (step === "bag") return go("delivery");
     if (!valid) {
@@ -217,6 +218,12 @@ export function Checkout() {
     if (step === "delivery") {
       setReviewed(true);
       return go("review");
+    }
+    const eligibility = await fetch("/api/v1/purchase-eligibility", {cache:"no-store"}).catch(() => null);
+    if (!eligibility?.ok) {
+      if(eligibility?.status===401) window.location.assign("/account");
+      else setPurchaseError(t("ageError"));
+      return;
     }
     setReceipt({
       reference: "VF-" + Date.now().toString().slice(-8),
@@ -261,6 +268,7 @@ export function Checkout() {
     <Container className="checkout">
       <Progress step={step} />
       <form noValidate onSubmit={submit}>
+        {purchaseError && <p role="alert">{purchaseError} <a href="/account#profile">{t("birth")}</a></p>}
         <div className="checkout-body">
           <div className="checkout-panel">
             {step === "bag" ? (

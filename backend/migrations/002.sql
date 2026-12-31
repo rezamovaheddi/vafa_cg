@@ -27,3 +27,5 @@ CREATE TABLE IF NOT EXISTS payment_attempts (
  amount_rial bigint NOT NULL CHECK (amount_rial > 0),
  created_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS birth_date DATE;

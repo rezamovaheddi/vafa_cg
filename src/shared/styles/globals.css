@@ -239,3 +239,5 @@ dialog[open]::backdrop {
 .age-options button:focus-visible {
   outline-color: var(--color-honey);
 }
+
+.route-progress { display: block; width: min(12rem, 60vw); height: .25rem; margin: 3rem auto; accent-color: currentColor; }

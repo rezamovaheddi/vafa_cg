@@ -142,3 +142,5 @@ CREATE TABLE IF NOT EXISTS login_limits (
  expires_at datetime NOT NULL,
  INDEX(expires_at)
 );
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS birth_date DATE;

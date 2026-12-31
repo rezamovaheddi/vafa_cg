@@ -12,6 +12,7 @@ test.describe("Vafa panels over the live API", () => {
     await page
       .getByRole("button", { name: "حساب ندارید؟ ثبت‌نام کنید" })
       .click();
+    await page.locator("input[name=birth_date]").fill("1990-01-01");
     await page.getByLabel("نام و نام خانوادگی").fill("کاربر تست");
     await page
       .getByLabel("ایمیل", { exact: true })

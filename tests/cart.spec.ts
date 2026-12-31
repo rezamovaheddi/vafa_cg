@@ -20,17 +20,17 @@ test("Solar Hijri leap day, eighteenth birthday and postal digits", () => {
 
 for (const lang of ["fa", "en"] as const) {
   const faMode = lang === "fa";
-  const { age, cart: t } = faMode ? fa : en;
+  const { cart: t } = faMode ? fa : en;
   test(
     lang +
       " adds Siah, validates the address, reviews and completes demo checkout",
     async ({ page }) => {
+      await page.route("**/api/v1/purchase-eligibility",route=>route.fulfill({json:{eligible:true}}));
       const issues: string[] = [];
       page.on("pageerror", (error) => issues.push(error.message));
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize({ width: faMode ? 390 : 1280, height: 844 });
       await page.goto("/" + lang + "/products/onyx");
-      await page.getByRole("button", { name: age.yes, exact: true }).click();
       await page.getByRole("button", { name: t.add }).click();
       await expect(page).toHaveURL("/" + lang + "/cart");
       await page.locator(".quantity button").first().click();
@@ -100,7 +100,6 @@ test("cart from quick view, narrow layouts and removing the last product", async
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/fa");
-  await page.getByRole("button", { name: fa.age.yes }).click();
   await page.locator(".quick-view").first().click();
   await page.getByRole("button", { name: fa.cart.add }).click();
   await page.locator(".pay-button").click();

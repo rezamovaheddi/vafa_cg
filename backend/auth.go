@@ -34,6 +34,7 @@ type credentials struct {
 	Remember bool   `json:"remember"`
 }
 type registration struct {
+ BirthDate string `json:"birth_date" binding:"required"`
 	credentials
 	Name    string `json:"name" binding:"required,max=120"`
 	Phone   string `json:"phone" binding:"max=40"`
@@ -80,7 +81,9 @@ func (a *app) register(c *gin.Context) {
 		fail(c, 400, "invalid_registration")
 		return
 	}
-	in.Email = strings.ToLower(strings.TrimSpace(in.Email))
+	dob, dateErr := time.Parse("2006-01-02", in.BirthDate)
+ if dateErr != nil || dob.After(time.Now().UTC()) || dob.Year()<1900 {fail(c,400,"invalid_birth_date");return}
+ in.Email = strings.ToLower(strings.TrimSpace(in.Email))
 	address, err := mail.ParseAddress(in.Email)
 	if err != nil || address.Address != in.Email {
 		fail(c, 400, "invalid_email")
@@ -92,7 +95,7 @@ func (a *app) register(c *gin.Context) {
 		return
 	}
 	var u user
-	err = a.db.QueryRowContext(c.Request.Context(), `INSERT INTO users(email,name,phone,password_hash) VALUES($1,$2,$3,$4) RETURNING id,name,email,phone,role`, in.Email, strings.TrimSpace(in.Name), in.Phone, string(hash)).Scan(&u.ID, &u.Name, &u.Email, &u.Phone, &u.Role)
+	err = a.db.QueryRowContext(c.Request.Context(), `INSERT INTO users(email,name,phone,password_hash,birth_date) VALUES($1,$2,$3,$4,$5) RETURNING id,name,email,phone,role`, in.Email, strings.TrimSpace(in.Name), in.Phone, string(hash),in.BirthDate).Scan(&u.ID, &u.Name, &u.Email, &u.Phone, &u.Role)
 	if err != nil {
 		databaseError(c, err)
 		return
@@ -252,6 +255,7 @@ func (a *app) logout(c *gin.Context) {
 
 func (a *app) profile(c *gin.Context) {
 	var in struct {
+ BirthDate string `json:"birth_date"`
 		Name  string `json:"name" binding:"required,max=120"`
 		Phone string `json:"phone" binding:"max=40"`
 	}
@@ -259,7 +263,8 @@ func (a *app) profile(c *gin.Context) {
 		fail(c, 400, "invalid_data")
 		return
 	}
-	a.query(c, `UPDATE users SET name=$1,phone=$2 WHERE id=$3 RETURNING jsonb_build_object('id',id,'name',name,'email',email,'phone',phone,'role',role)`, strings.TrimSpace(in.Name), in.Phone, current(c).ID)
+	if in.BirthDate!="" {d,err:=time.Parse("2006-01-02",in.BirthDate); if err!=nil||d.After(time.Now().UTC())||d.Year()<1900 {fail(c,400,"invalid_birth_date");return}}
+ a.query(c, `UPDATE users SET birth_date=coalesce(birth_date,NULLIF($4,'')::date),name=$1,phone=$2 WHERE id=$3 RETURNING jsonb_build_object('id',id,'name',name,'email',email,'phone',phone,'role',role,'birth_date',birth_date)`, strings.TrimSpace(in.Name), in.Phone, current(c).ID,in.BirthDate)
 }
 
 func (a *app) password(c *gin.Context) {

@@ -50,7 +50,13 @@ $limit=" LIMIT 30 OFFSET $offset";
 if($route==='/products'&&$m==='GET')products("SELECT p.id,p.name,p.parent_id,p.edition,p.slug,p.brand,p.summary,p.description,p.images,p.attributes,p.variants,p.price,p.discount_price,p.stock,c.name category FROM products p LEFT JOIN categories c ON c.id=p.category_id WHERE p.status='published' ORDER BY p.id DESC".$limit);
 $cookie=['secure'=>true,'httponly'=>true,'samesite'=>'Lax','path'=>'/'];
 $hash=hash('sha256',$_COOKIE['__Host-vafa']??'',true);
-$fields='u.id,u.name,u.email,u.phone,u.role';
+function birthDate(){
+    $value=field('birth_date',10);
+    $date=DateTimeImmutable::createFromFormat('!Y-m-d',$value,new DateTimeZone('UTC'));
+    if(!$date||$date->format('Y-m-d')!==$value||$value<'1900-01-01'||$value>gmdate('Y-m-d'))fail(400,'invalid_birth_date');
+    return $value;
+}
+$fields='u.id,u.name,u.email,u.phone,u.role,u.birth_date';
 if($m==='POST'&&in_array($route,['/auth/login','/auth/register'],true)){
     $bucket=hash('sha256',$_SERVER['REMOTE_ADDR'].':'.intdiv(time(),60),true);
     run('INSERT INTO login_limits VALUES(?,1,NOW()+INTERVAL 1 MINUTE) ON DUPLICATE KEY UPDATE attempts=attempts+1',$bucket);
@@ -62,7 +68,7 @@ if($m==='POST'&&in_array($route,['/auth/login','/auth/register'],true)){
     if(!is_string($pass)||strlen($pass)>72||str_contains($pass,chr(0)))fail();
     if($route==='/auth/register'){
         if(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($pass)<10||$pass!==($b['confirm']??''))fail(400,'invalid_registration');
-        run('INSERT INTO users(name,email,phone,password_hash) VALUES(?,?,?,?)',field('name',120),$email,field('phone',40,false),password_hash($pass,PASSWORD_BCRYPT));
+        run('INSERT INTO users(name,email,phone,password_hash,birth_date) VALUES(?,?,?,?,?)',field('name',120),$email,field('phone',40,false),password_hash($pass,PASSWORD_BCRYPT),birthDate());
     }
     $user=one("SELECT $fields,password_hash FROM users u WHERE email=? OR username=?",$email,$email);
     if(!$user||!password_verify($pass,$user['password_hash']))fail(401,'invalid_credentials');
@@ -79,6 +85,10 @@ $user=one("SELECT $fields FROM users u JOIN web_sessions s ON s.user_id=u.id WHE
 if(!$user)fail(401,'unauthorized');
 $uid=$user['id'];
 $admin=$user['role']==='admin';
+if(($route==='/purchase-eligibility'&&$m==='GET')||($route==='/orders'&&$m==='POST')){
+    if(!$user['birth_date']||!one('SELECT id FROM users WHERE id=? AND birth_date<=DATE_SUB(UTC_DATE(),INTERVAL 18 YEAR)',$uid))fail(403,'age_restricted');
+    if($m==='GET')out(['eligible'=>true]);
+}
 if($route==='/auth/logout'&&$m==='POST'){
     run('DELETE FROM web_sessions WHERE digest=?',$hash);
     setcookie('__Host-vafa','',$cookie+['expires'=>1]);
@@ -86,7 +96,7 @@ if($route==='/auth/logout'&&$m==='POST'){
 }
 if($route==='/me'&&$m==='GET')out($user);
 if($route==='/me'&&$m==='PATCH'){
-    run('UPDATE users SET name=?, phone=? WHERE id=?',field('name',120),field('phone',40,false),$uid);
+    run('UPDATE users SET birth_date=coalesce(birth_date,?), name=?, phone=? WHERE id=?',empty($b['birth_date'])?null:birthDate(),field('name',120),field('phone',40,false),$uid);
     out(one("SELECT $fields FROM users u WHERE id=?",$uid));
 }
 if($route==='/me/password'&&$m==='PUT'){

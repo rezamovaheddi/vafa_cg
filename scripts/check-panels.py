@@ -42,7 +42,7 @@ def register(label):
     email = f"{label}-{TAG}@example.test"
     user = account.request(
         "/auth/register", "POST",
-        {"name": label, "email": email, "password": PASSWORD, "confirm": PASSWORD},
+        {"birth_date":"1990-01-01","name": label, "email": email, "password": PASSWORD, "confirm": PASSWORD},
         201,
     )
     return account, user["id"], email

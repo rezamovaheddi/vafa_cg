@@ -378,6 +378,7 @@ function Auth({
           </label>
           {register && (
             <>
+              <Field name="birth_date" type="date" label="تاریخ تولد (میلادی)" />
               <Field name="confirm" label="تکرار رمز عبور" type="password" />
               <Field
                 name="phone"
