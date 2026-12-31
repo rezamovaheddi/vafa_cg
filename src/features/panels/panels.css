@@ -629,3 +629,38 @@
     display: none !important;
   }
 }
+
+/* The customer sign-in uses the storefront palette with a quiet paper surface. */
+.vp:has(.vp-auth):not(:has(.vp-auth-art)) {
+  background:
+    radial-gradient(ellipse at 82% 10%, rgb(225 200 146 / 24%), transparent 36%),
+    var(--color-paper);
+}
+.vp-auth:not(:has(.vp-auth-art)) {
+  max-width: 470px;
+  min-height: calc(100dvh - 9rem);
+  align-content: center;
+  margin: 0 auto;
+}
+.vp-auth:not(:has(.vp-auth-art)) .vp-auth-form {
+  border-radius: 2rem;
+  border-color: rgb(82 92 66 / 16%);
+  background: rgb(255 254 250 / 91%);
+  box-shadow: 0 24px 80px rgb(34 40 27 / 9%);
+}
+.vp-auth:not(:has(.vp-auth-art)) .vp-kicker {
+  color: var(--color-gold);
+  letter-spacing: .04em;
+}
+.vp-auth:not(:has(.vp-auth-art)) .vp-primary {
+  min-height: 3.2rem;
+  border-radius: 999px;
+  background: var(--color-gold);
+}
+.vp-auth:not(:has(.vp-auth-art)) .vp-field input {
+  border-radius: 1rem;
+  min-height: 3rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vp-auth *, .vp-auth *::before, .vp-auth *::after { animation-duration: .01ms !important; }
+}

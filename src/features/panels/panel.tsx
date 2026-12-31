@@ -327,7 +327,7 @@ function Auth({
   }
   return (
     <main className="vp-auth">
-      <section className="vp-auth-art">
+      {admin && <section className="vp-auth-art">
         <div className="vp-orbit vp-orbit-a" />
         <div className="vp-orbit vp-orbit-b" />
         <div className="vp-orbit vp-orbit-c" />
@@ -336,7 +336,7 @@ function Auth({
           <span>VAFA STUDIO</span>
           <h2>{admin ? "فروشگاه در یک نگاه" : "کتاب‌های بعدی شما"}</h2>
         </div>
-      </section>
+      </section>}
       <section className="vp-auth-form vp-glass">
         <span className="vp-kicker">
           {admin ? "پنل مدیریت" : "فضای شخصی وفا"}
