@@ -1,7 +1,7 @@
 "use client";
 import SiteLink from "next/link";
 import { useRouter as useSiteRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   useMessages,
@@ -84,7 +84,7 @@ function Progress({ step }: { step: Step }) {
   );
 }
 
-function Summary({ cart, step, fee }: { cart: Cart; step: Step; fee: number }) {
+function Summary({ cart, step, fee, authenticated }: { cart: Cart; step: Step; fee: number; authenticated: boolean | null }) {
   const t = useTranslations("cart");
   const fmt = useFormatter();
   const bag = step === "bag";
@@ -122,8 +122,8 @@ function Summary({ cart, step, fee }: { cart: Cart; step: Step; fee: number }) {
           </dd>
         </div>
       </dl>
-      <button type="submit" className="pay-button">
-        {t(bag ? "next" : step === "delivery" ? "toReview" : "submit")}
+      <button type="submit" className="pay-button" disabled={authenticated===null}>
+        {authenticated === null ? "در حال بررسی حساب…" : authenticated ? t(bag ? "next" : step === "delivery" ? "toReview" : "submit") : "ورود برای ادامه خرید"}
         <ArrowRight size={19} className="rtl:rotate-180" />
       </button>
       <p className="demo">
@@ -184,7 +184,7 @@ function AddressReview({ data }: { data: Details }) {
 }
 
 export function Checkout() {
- const siteRouter=useSiteRouter();
+  const siteRouter = useSiteRouter();
   const t = useTranslations("cart");
   const cart = useCart();
   const requested = useSearchParams().get("step");
@@ -206,9 +206,27 @@ export function Checkout() {
         ? "delivery"
         : "bag";
   const fee = step === "bag" ? 0 : shipping[method];
-
+  const [authenticated, setAuthenticated] = useState<boolean | null>(null);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/v1/me", { cache: "no-store" })
+      .then((response) => {
+        if (active) setAuthenticated(response.ok);
+      })
+      .catch(() => {
+        if (active) setAuthenticated(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (authenticated === null) return;
+    if (authenticated === false) {
+      siteRouter.push("/account");
+      return;
+    }
     if (step === "bag") return go("delivery");
     if (!valid) {
       setAttempted(true);
@@ -271,7 +289,11 @@ export function Checkout() {
     <Container className="checkout">
       <Progress step={step} />
       <form noValidate onSubmit={submit}>
-        {purchaseError && <p role="alert">{purchaseError} <SiteLink href="/account#profile">{t("birth")}</SiteLink></p>}
+        {purchaseError && (
+          <p role="alert">
+            {purchaseError} <SiteLink href="/account#profile">{t("birth")}</SiteLink>
+          </p>
+        )}
         <div className="checkout-body">
           <div className="checkout-panel">
             {step === "bag" ? (
@@ -331,7 +353,7 @@ export function Checkout() {
             </>
           )}
         </div>
-        <Summary cart={cart} step={step} fee={fee} />
+        <Summary cart={cart} step={step} fee={fee} authenticated={authenticated} />
       </form>
     </Container>
   );

@@ -664,3 +664,23 @@
 @media (prefers-reduced-motion: reduce) {
   .vp-auth *, .vp-auth *::before, .vp-auth *::after { animation-duration: .01ms !important; }
 }
+
+.home-login-wrap {
+  padding: clamp(2rem, 5vw, 5rem) var(--gutter);
+  background: var(--color-paper);
+}
+.vp-home-login {
+  width: min(100%, 29rem);
+  margin-inline: auto;
+  padding: clamp(1.35rem, 4vw, 2rem);
+  border: 1px solid rgb(82 92 66 / 16%);
+  border-radius: 1.7rem;
+  background: rgb(255 254 250 / 92%);
+  color: var(--color-deep);
+  box-shadow: 0 22px 72px rgb(34 40 27 / 9%);
+}
+.vp-home-login h2 { margin: .3rem 0 .8rem; font-size: 1.6rem; }
+.vp-home-login .vp-primary { width: 100%; min-height: 3rem; border-radius: 999px; background: var(--color-gold); }
+.vp-login-register { margin-top: .8rem; color: var(--color-muted); font-size: .9rem; }
+.vp-login-register a { color: var(--color-gold); text-decoration: underline; text-underline-offset: .2em; }
+.vp-home-login .vp-password input { min-width: 0; flex: 1; }

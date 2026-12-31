@@ -80,6 +80,7 @@ export function Navbar() {
             <ProductSearch />
             <Favourites />
             <CartLink />
+            <Link href="/#login" className="icon-button" aria-label="ورود به حساب" title="ورود به حساب"><UserRound size={19}/></Link>
             <LanguageSwitcher />
             <MenuButton catalog={scrolled && catalog} />
           </div>
