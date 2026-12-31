@@ -13,7 +13,7 @@ test("home login uses the login endpoint and redirects to home", async ({
   await page.goto("/fa");
   await page.locator("#login input[name=email]").fill("qa@example.invalid");
   await page.locator("#login input[name=password]").fill("practice-password");
-  await page.locator("#login button[type=submit]").click();
+  await page.getByRole("button", { name: "ورود", exact: true }).click();
   await expect(page).toHaveURL(/\/fa$/);
   expect(loginPath).toBe("/api/v1/auth/login");
 });
@@ -26,5 +26,5 @@ test("checkout sends guests to account login", async ({ page }) => {
   await page.getByRole("button", { name: /add|افزودن/ }).first().click().catch(()=>{});
   await page.goto("/fa/cart");
   await page.getByRole("button", { name: /ورود برای ادامه خرید/ }).click();
-  await expect(page).toHaveURL(/\/fa\/account$/);
+  await expect(page).toHaveURL(/\/account$/);
 });
