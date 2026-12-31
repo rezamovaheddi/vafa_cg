@@ -1,4 +1,6 @@
 "use client";
+import SiteLink from "next/link";
+import { useRouter as useSiteRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import {
@@ -182,6 +184,7 @@ function AddressReview({ data }: { data: Details }) {
 }
 
 export function Checkout() {
+ const siteRouter=useSiteRouter();
   const t = useTranslations("cart");
   const cart = useCart();
   const requested = useSearchParams().get("step");
@@ -221,7 +224,7 @@ export function Checkout() {
     }
     const eligibility = await fetch("/api/v1/purchase-eligibility", {cache:"no-store"}).catch(() => null);
     if (!eligibility?.ok) {
-      if(eligibility?.status===401) window.location.assign("/account");
+      if(eligibility?.status===401) siteRouter.push("/account");
       else setPurchaseError(t("ageError"));
       return;
     }
@@ -268,7 +271,7 @@ export function Checkout() {
     <Container className="checkout">
       <Progress step={step} />
       <form noValidate onSubmit={submit}>
-        {purchaseError && <p role="alert">{purchaseError} <a href="/account#profile">{t("birth")}</a></p>}
+        {purchaseError && <p role="alert">{purchaseError} <SiteLink href="/account#profile">{t("birth")}</SiteLink></p>}
         <div className="checkout-body">
           <div className="checkout-panel">
             {step === "bag" ? (

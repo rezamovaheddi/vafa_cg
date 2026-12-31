@@ -1,4 +1,5 @@
 "use client";
+import { useRouter as useSiteRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
@@ -93,6 +94,7 @@ export function CartView() {
     router = useRouter();
   const { cart, delivery } = useAccount();
   const [review, setReview] = useState<Cart | null>(null);
+  const siteRouter=useSiteRouter();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const money = (n: number) => t("money", { amount: n.toLocaleString(locale) });
@@ -193,7 +195,7 @@ export function CartView() {
             try {
     const eligibility = await fetch("/api/v1/purchase-eligibility", {cache:"no-store"}).catch(() => null);
     if (!eligibility?.ok) {
-      if(eligibility?.status===401) window.location.assign("/account");
+      if(eligibility?.status===401) siteRouter.push("/account");
       else setError(locale==="fa"?"خرید به تاریخ تولد ثبت‌شده و ۱۸ سال تمام نیاز دارد.":"Purchases require a registered date of birth and a minimum age of 18.");
       return;
     }
