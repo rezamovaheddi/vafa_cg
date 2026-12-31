@@ -195,7 +195,13 @@ export function Panel({ area }: { area: "account" | "admin" }) {
       ) : !user ? (
         <Auth
           admin={admin}
-          onUser={setUser}
+          onUser={(value) => {
+            setUser(value);
+            if (!admin) {
+              const requested = new URLSearchParams(location.search).get("next");
+              window.location.assign(requested?.startsWith("/") ? requested : "/");
+            }
+          }}
           offline={offline}
           onForgot={() => setForgot(true)}
         />

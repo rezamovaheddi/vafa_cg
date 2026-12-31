@@ -21,7 +21,8 @@ export function HomeLogin() {
         method: "POST",
         data: { email: fields.get("email"), password: fields.get("password"), remember: fields.has("remember") },
       }));
-      router.push("/");
+      const returnTo = new URLSearchParams(window.location.search).get("next");
+      router.push(returnTo?.startsWith("/") ? returnTo : "/");
     } catch (cause) {
       setError((cause as Error).message);
     } finally {

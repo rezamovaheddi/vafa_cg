@@ -224,7 +224,7 @@ export function Checkout() {
     event.preventDefault();
     if (authenticated === null) return;
     if (authenticated === false) {
-      siteRouter.push("/account");
+      siteRouter.push("/account?next=/fa/cart?step=delivery");
       return;
     }
     if (step === "bag") return go("delivery");
@@ -242,7 +242,7 @@ export function Checkout() {
     }
     const eligibility = await fetch("/api/v1/purchase-eligibility", {cache:"no-store"}).catch(() => null);
     if (!eligibility?.ok) {
-      if(eligibility?.status===401) siteRouter.push("/account");
+      if(eligibility?.status===401) siteRouter.push("/account?next=/fa/cart?step=delivery");
       else setPurchaseError(t("ageError"));
       return;
     }
